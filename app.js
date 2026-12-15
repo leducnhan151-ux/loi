@@ -1226,7 +1226,7 @@
   }
 
   // ================= khởi động =================
-  app = { renderVals: renderVals };
+  app = { renderVals: renderVals, afterRender: function () { if (window.LoiFX) window.LoiFX.afterRender(); } };
   var tpl = document.getElementById('tpl');
   window.LoiRuntime.mount(document.getElementById('app'), tpl, app);
   boot();

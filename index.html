@@ -39,6 +39,27 @@ mark.w{background:#F6E7C8;color:#7A4A12;padding:0 4px;border-radius:4px;font-sty
 sc-b{display:contents}
 .demo .dl{line-height:1.35}
 textarea{font-family:inherit}
+section:has(> [data-ext].fx-on) > svg.fx-fb,div:has(> [data-ext].fx-on) > svg.fx-fb{visibility:hidden}
+[data-ext="map"]{cursor:grab;touch-action:pan-y}
+[data-ext="map"] canvas{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 84%,transparent 100%);mask-composite:intersect}
+[data-ext="map"] ~ button{transition:none;will-change:left,top}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.lift,.nv{transition:transform .2s ease,box-shadow .2s ease,background .2s,color .2s,translate .4s cubic-bezier(.2,.8,.2,1)}
+html.fx-cursor,html.fx-cursor *{cursor:none!important}
+html.fx-cursor input,html.fx-cursor textarea,html.fx-cursor [contenteditable=true]{cursor:text!important}
+.fx-dot,.fx-ring{position:fixed;left:0;top:0;pointer-events:none;mix-blend-mode:difference;z-index:9999;transition:opacity .2s}
+.fx-dot::before,.fx-ring::before{content:"";position:absolute;border-radius:50%}
+.fx-dot::before{width:6px;height:6px;left:-3px;top:-3px;background:#fff}
+.fx-ring::before{width:36px;height:36px;left:-18px;top:-18px;border:1.5px solid #fff;box-sizing:border-box;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.fx-ring.hot::before{transform:scale(1.6);background:rgba(255,255,255,.14)}
+.fx-ring.down::before{transform:scale(.75)}
+html.fx-text .fx-dot,html.fx-text .fx-ring{opacity:0}
+.fx-curtain{position:fixed;top:0;bottom:0;left:0;width:100%;z-index:90;background:linear-gradient(160deg,#1F3A32,#14271F);display:grid;place-items:center;transform:translateY(105%);pointer-events:none}
+.fx-curtain.go{animation:fxCurt .85s cubic-bezier(.7,0,.25,1) both}
+.fx-curtain svg{animation:fxSpin .85s ease both}
+@keyframes fxCurt{0%{transform:translateY(0)}30%{transform:translateY(0)}100%{transform:translateY(-105%)}}
+@keyframes fxSpin{0%{opacity:1;transform:rotate(-40deg)}40%{opacity:1;transform:rotate(0)}100%{opacity:0;transform:rotate(10deg) translateY(-30px)}}
 input[type=date]{font-family:inherit}
 </style>
 </head>
@@ -170,7 +191,8 @@ input[type=date]{font-family:inherit}
     </div>
   </section>
   <section aria-label="Bầu trời lúc {{sky.hourLabel}}, {{sky.name}}" style="position: relative; overflow: hidden; border-radius: 28px; min-height: {{heroH}}; box-shadow: 0 18px 40px -22px rgba(31, 43, 39, 0.45); background: {{sky.bot}}">
-    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+    <div data-ext="hero" data-top="{{sky.top}}" data-bot="{{sky.bot}}" data-sun="{{sky.sun}}" data-sunx="{{sky.sunX}}" data-suny="{{sky.sunY}}" data-far="{{sky.far}}" data-mid="{{sky.mid}}" data-near="{{sky.near}}" data-star="{{sky.starOp}}" data-cloud="{{sky.cloud}}" data-cloudop="{{sky.cloudOp}}" aria-hidden="true" style="position: absolute; inset: 0"></div>
+    <svg class="fx-fb" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
       <defs>
         <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{sky.top}}"></stop><stop offset="1" stop-color="{{sky.bot}}"></stop></linearGradient>
         <linearGradient id="hazeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{sky.bot}}" stop-opacity="0"></stop><stop offset="1" stop-color="{{sky.bot}}" stop-opacity="0.55"></stop></linearGradient>
@@ -686,7 +708,8 @@ input[type=date]{font-family:inherit}
 
   <section style="background: linear-gradient(180deg, #FBEFD9 0%, #F3EFE5 75%); border: 1px solid rgba(31, 58, 50, 0.06); border-radius: 28px; padding: 20px; box-shadow: 0 18px 40px -24px rgba(31, 43, 39, 0.4); display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
     <div style="flex: 3 1 460px; min-width: 0; position: relative; align-self: center">
-      <svg viewBox="0 0 800 520" style="width: 100%; height: auto; display: block" aria-hidden="true">
+      <div data-ext="map" data-tier="{{tier.n}}" data-color="{{chain.color}}" title="Kéo để xoay núi" style="position: absolute; inset: 0"></div>
+      <svg class="fx-fb" viewBox="0 0 800 520" style="width: 100%; height: auto; display: block" aria-hidden="true">
         <defs><linearGradient id="mHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EEDD" stop-opacity="0"></stop><stop offset="1" stop-color="#F7EEDD" stop-opacity="0.6"></stop></linearGradient><linearGradient id="mFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient><clipPath id="mClip"><path d="M0 520 L0 466 C 60 440, 120 430, 170 438 C 220 418, 252 372, 300 330 C 340 296, 362 250, 390 208 C 420 160, 440 112, 468 72 C 480 56, 490 46, 500 40 C 512 46, 526 58, 540 72 C 570 110, 600 160, 640 205 C 680 250, 720 300, 770 330 C 785 340, 795 346, 800 350 L800 520 Z"></path></clipPath></defs>
         <circle cx="660" cy="95" r="46" fill="#F3D9A8" opacity="0.8"></circle>
         <g class="cloud" fill="#FFFFFF" opacity="0.85"><path d="M120 120 a18 18 0 0 1 33 -8 a23 23 0 0 1 43 6 a15 15 0 0 1 4 28 h-80 a13 13 0 0 1 0 -26 z"></path></g>
@@ -710,7 +733,7 @@ input[type=date]{font-family:inherit}
         <path d="M500 40 V10 L526 17 L500 24" fill="#E8A86B" stroke="#9A3F15" stroke-width="2" stroke-linejoin="round"></path>
       </svg>
       <sc-for list="{{tiers}}" as="t" hint-placeholder-count="4">
-        <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" aria-label="Tầng {{t.n}}: {{t.name}}" style="position: absolute; left: {{t.x}}; top: {{t.y}}; transform: translate(-20px, -50%); display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent">
+        <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" aria-label="Tầng {{t.n}}: {{t.name}}" data-tb="{{t.n}}" style="position: absolute; left: {{t.x}}; top: {{t.y}}; transform: translate(-20px, -50%); display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent">
           <span class="{{t.ping}}" style="width: 40px; height: 40px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; background: {{t.dotBg}}; color: {{t.dotFg}}; border: 3px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 2px 6px rgba(31, 43, 39, 0.25)">{{t.n}}</span>
           <span style="padding: 6px 12px; border-radius: 999px; background: {{t.pillBg}}; color: {{t.pillFg}}; font-size: 13.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 8px rgba(31, 43, 39, 0.14)">{{t.name}}</span>
         </button>
@@ -1467,5 +1490,6 @@ input[type=date]{font-family:inherit}
 <script src="config.js"></script>
 <script src="runtime.js"></script>
 <script src="app.js"></script>
+<script src="fx.js"></script>
 </body>
 </html>

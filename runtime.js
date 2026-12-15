@@ -119,6 +119,7 @@
       el.__a = v.attrs;
       el.__on = v.on;
       if (v.value !== undefined && el.value !== v.value) el.value = v.value;
+      if ('data-ext' in v.attrs) return; // nội dung do fx.js tự quản (canvas 3D)
     }
     patchKids(el, v.kids);
   }
