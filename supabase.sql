@@ -7,6 +7,10 @@ create table if not exists public.loi_docs (
   primary key (user_id, key)
 );
 
+-- Cho phép người đã đăng nhập dùng bảng qua Data API (cần khi tắt "Grant API access to new tables automatically").
+grant select, insert, update, delete on public.loi_docs to authenticated;
+revoke all on public.loi_docs from anon;
+
 -- Mỗi người chỉ đọc và ghi được dữ liệu của chính mình.
 alter table public.loi_docs enable row level security;
 
