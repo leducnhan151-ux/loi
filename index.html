@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lối – mục tiêu và nhật ký</title>
+<meta name="description" content="Lối – theo dõi mục tiêu và ghi nhật ký mỗi ngày.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3A32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231F3A32'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23E8A86B' stroke-width='2'/%3E%3Cpath d='M16 7 L19 16 L16 25 L13 16 Z' fill='%23E8A86B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:#1D5E42}a:hover{color:#1F3A32}input,textarea{font-family:inherit}
+button{font-family:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #E8A86B;outline-offset:2px}
+.serif{font-family:Lora,Georgia,serif}@media (max-width:760px){.mtn{display:none}}
+mark.w{background:#F6E7C8;color:#7A4A12;padding:0 4px;border-radius:4px;font-style:normal;font-weight:600}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page{animation:pageIn .32s ease-out both}.page2{animation:pageIn .36s .07s ease-out both}.fadeup{animation:pageIn .26s ease-out both}
+.lift{transition:transform .2s ease,box-shadow .2s ease}.lift:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(31,58,50,.14)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,168,107,.75)}100%{box-shadow:0 0 0 14px rgba(232,168,107,0)}}.ping{animation:ping 1.8s ease-out infinite}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+.cloud{animation:drift 28s ease-in-out infinite alternate}.cloud2{animation:drift 36s ease-in-out infinite alternate-reverse}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.2}}
+.star{animation:tw 3.4s ease-in-out infinite}.star:nth-child(3n){animation-delay:1.2s}.star:nth-child(3n+1){animation-delay:2.1s}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(150px) rotate(320deg);opacity:0}}.cf{animation:fall 1.7s ease-out both}
+@keyframes drop{0%{transform:translateY(-46px);opacity:0}60%{transform:translateY(4px);opacity:1}80%{transform:translateY(-3px)}100%{transform:translateY(0)}}.drop{animation:drop .75s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{from{transform:translate(-50%,18px);opacity:0}to{transform:translate(-50%,0);opacity:1}}.toast{animation:pop .35s ease-out both}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.bob{animation:bob 2.4s ease-in-out infinite}
+.topo{background:#F1EEE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cg fill='none' stroke='%231F3A32' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M-20 70 C 80 20, 160 120, 280 70 S 470 20, 580 80'/%3E%3Cpath d='M-20 150 C 90 100, 180 200, 290 150 S 460 100, 580 160'/%3E%3Cpath d='M-20 240 C 70 200, 170 290, 280 240 S 480 190, 580 250'/%3E%3Cpath d='M-20 330 C 100 280, 200 380, 300 330 S 470 280, 580 340'/%3E%3Cpath d='M-20 420 C 80 380, 180 470, 290 420 S 460 370, 580 430'/%3E%3Cpath d='M-20 505 C 90 465, 170 550, 280 505 S 470 460, 580 515'/%3E%3Cellipse cx='420' cy='250' rx='60' ry='26'/%3E%3Cellipse cx='420' cy='250' rx='30' ry='12'/%3E%3C/g%3E%3C/svg%3E") repeat;background-size:560px}
+.shell{display:flex;align-items:flex-start;min-height:100vh}.mainc{flex:1 1 auto;min-width:0;padding:32px 40px 120px;box-sizing:border-box}.side{background:linear-gradient(180deg,#22423A 0%,#1A322B 100%);position:sticky;top:0;z-index:30;height:100vh;width:252px;flex:none;box-sizing:border-box;padding:26px 16px 18px;display:flex;flex-direction:column;gap:26px;overflow-y:auto;scrollbar-width:none}.side::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 170'%3E%3Cpath d='M0 170 L0 110 C 30 96, 46 70, 70 64 C 92 58, 104 92, 128 80 C 150 68, 160 34, 184 30 C 206 26, 222 60, 240 66 L240 170Z' fill='%23ffffff' fill-opacity='.05'/%3E%3Cpath d='M0 170 L0 136 C 40 120, 80 132, 120 118 C 160 104, 200 120, 240 110 L240 170Z' fill='%23ffffff' fill-opacity='.06'/%3E%3Cpath d='M178 34 V14 L194 19 L178 24' fill='%23E8A86B' fill-opacity='.7'/%3E%3C/svg%3E") no-repeat bottom/100% auto;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
+.nvs{display:flex;flex-direction:column;gap:4px;position:relative;z-index:1}.nv{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:12px;font-size:14.5px;font-weight:500;text-align:left;white-space:nowrap;background:transparent;color:#C5D2CB;transition:background .2s,color .2s}.nv:hover{background:rgba(255,255,255,.05);color:#fff}.nv[aria-current=page]{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 3px 0 0 #E8A86B}.nv .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);flex:none}.nv .sm{display:none}.demo{margin-top:auto;position:relative;z-index:1}.demob{min-height:38px;width:100%;padding:0 12px;border:1px dashed rgba(201,214,207,.35);border-radius:12px;background:transparent;color:#B9C8C0;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px}.demob:hover{color:#fff}
+@media (max-width:1000px){.shell{flex-direction:column;align-items:stretch}.side{height:auto;width:auto;flex-direction:row;align-items:center;gap:16px;padding:10px 18px;overflow:visible;box-shadow:0 8px 22px -12px rgba(0,0,0,.45)}.side::after,.tagl,.nv .lg,.nv .bdg,.demob .dl,.demob .chev{display:none}.logo{font-size:22px!important}.nvs{flex:1;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none}.nv{min-height:38px;padding:0 14px 0 6px;border-radius:999px;font-size:13.5px;gap:8px}.nv .sm{display:inline}.nv .ic{width:26px;height:26px;border-radius:50%}.nv[aria-current=page]{background:#E8A86B;color:#1F2B27;box-shadow:none}.nv[aria-current=page] .ic{background:rgba(255,255,255,.45)}.nv[aria-current=page] svg{stroke:#1F2B27}.demo{margin:0}.demob{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%}.demop{position:absolute;right:0;top:calc(100% + 12px);width:300px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}}@media (max-width:640px){.side{flex-wrap:wrap;gap:8px 10px;padding:10px 12px 8px}.nvs{order:3;flex:1 1 100%;margin:0 -12px;padding:0 12px 2px}.demo{margin-left:auto}.mainc{padding:20px 16px 72px}}
+.card{background:#FFFDF8;border:1px solid rgba(31,58,50,.06);box-shadow:0 1px 2px rgba(31,58,50,.04),0 14px 34px -18px rgba(31,58,50,.22)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{color-scheme:light}
+sc-b{display:contents}
+.demo .dl{line-height:1.35}
+textarea{font-family:inherit}
+input[type=date]{font-family:inherit}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl"><sc-if value="{{auth.need}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 80; background: linear-gradient(180deg, #16302A 0%, #1F3A32 55%, #2B4A40 100%); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; overflow: hidden">
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38vh"><path d="M0 300 L0 190 L180 120 L330 170 L520 70 L700 160 L860 100 L1040 150 L1200 90 L1200 300 Z" fill="#284A3F"></path><path d="M0 300 L0 240 L220 190 L420 230 L640 170 L860 225 L1060 185 L1200 210 L1200 300 Z" fill="#30574A"></path><path d="M120 280 Q420 240 640 255 T1100 220" fill="none" stroke="#E8A86B" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.8"></path></svg>
+  <div class="fadeup" style="position: relative; width: 100%; max-width: 420px; background: #FBFBF7; border-radius: 24px; padding: 34px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.5)">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1F3A32"></circle><circle cx="16" cy="16" r="11" fill="none" stroke="#E8A86B" stroke-width="2"></circle><path d="M16 7 L19 16 L16 25 L13 16 Z" fill="#E8A86B"></path></svg>
+      <div><div class="serif" style="font-size: 28px; font-weight: 600; line-height: 1.1; color: #1F2B27">Lối</div><div style="font-size: 13.5px; color: #56625C">Mỗi ngày một bước</div></div>
+    </div>
+    <sc-if value="{{auth.sent}}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="padding: 14px 16px; border-radius: 14px; background: #DDEFE6; color: #1D5E42; font-size: 14.5px; line-height: 1.5">Đã gửi link tới <b>{{auth.email}}</b>. Mở email trên máy này và bấm vào link để vào.</div>
+    </sc-if>
+    <label for="auth-email" style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #1F2B27">Email
+      <input id="auth-email" type="email" autocomplete="email" value="{{auth.email}}" onChange="{{onAuthEmail}}" placeholder="ban@vidu.com" style="min-height: 48px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF; box-sizing: border-box; font-weight: 400">
+    </label>
+    <sc-if value="{{authHasErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size: 14px; color: #8E2F22">{{auth.err}}</div></sc-if>
+    <button type="button" onClick="{{sendLink}}" disabled="{{authCantSend}}" style="min-height: 50px; border: 0; border-radius: 12px; background: #1F3A32; color: #FFFFFF; font-size: 16px; font-weight: 600">{{authBtn}}</button>
+    <div style="font-size: 13px; line-height: 1.5; color: #56625C">Không cần mật khẩu. Dữ liệu của bạn chỉ tài khoản này đọc được.</div>
+  </div>
+</div>
+</sc-if>
+
+<div class="topo shell" style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1F2B27">
+
+<!-- ================= SIDEBAR ================= -->
+<nav aria-label="Điều hướng chính" class="side" style="color: #E8EEE9">
+  <div style="display: flex; align-items: center; gap: 11px; padding: 0 6px; flex: none">
+    <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="rgba(232,168,107,0.12)" stroke="#E8A86B" stroke-width="2"></circle><path d="M18 6 L22 18 L18 30 L14 18 Z" fill="#E8A86B"></path><path d="M18 18 L22 18 L18 30 L14 18 Z" fill="#C98A50"></path><circle cx="18" cy="18" r="2.5" fill="#1F3A32"></circle></svg>
+    <div>
+      <div class="serif logo" style="font-size: 26px; font-weight: 600; line-height: 1; color: #FFFFFF">Lối</div>
+      <div class="tagl" style="font-size: 12px; color: #9FB3A9; margin-top: 5px; letter-spacing: .02em">Mỗi ngày một bước</div>
+    </div>
+  </div>
+  <div class="nvs">
+    <sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+      <button type="button" class="nv" onClick="{{n.go}}" aria-current="{{n.current}}" aria-label="{{n.label}}">
+        <span class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="{{n.dot}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.icon}}"></path></svg></span>
+        <span class="lg" style="flex: 1">{{n.label}}</span><span class="sm">{{n.short}}</span>
+        <sc-if value="{{n.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="bdg" style="padding: 2px 8px; border-radius: 999px; background: {{n.badgeBg}}; color: #1F2B27; font-size: 11px; font-weight: 700">{{n.badge}}</span></sc-if>
+      </button>
+    </sc-for>
+  </div>
+  <div class="demo">
+    <div role="status" title="{{sync.title}}" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); font-size: 12.5px; color: #C9D6CF">
+      <span style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: {{sync.dot}}"></span><span class="dl">{{sync.label}}</span>
+    </div>
+    <sc-if value="{{authCan}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{signOut}}" title="{{auth.email}}" style="margin-top: 8px; width: 100%; min-height: 36px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.18); background: transparent; color: #C9D6CF; font-size: 12.5px; font-weight: 600">Đăng xuất</button></sc-if>
+  </div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<main class="mainc">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{sync.banner}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 18px; border-radius: 14px; background: {{sync.bannerBg}}; color: {{sync.bannerFg}}; font-size: 14px; font-weight: 600">{{sync.bannerText}}</div></sc-if>
+
+<!-- ========== HÔM NAY · BẦU TRỜI + CÂU NÓI ========== -->
+<sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
+<div class="page" style="display: flex; flex-direction: column; gap: 20px">
+  <section aria-label="Bầu trời lúc {{sky.hourLabel}}, {{sky.name}}" style="position: relative; overflow: hidden; border-radius: 28px; min-height: {{heroH}}; box-shadow: 0 18px 40px -22px rgba(31, 43, 39, 0.45); background: {{sky.bot}}">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{sky.top}}"></stop><stop offset="1" stop-color="{{sky.bot}}"></stop></linearGradient>
+        <linearGradient id="hazeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{sky.bot}}" stop-opacity="0"></stop><stop offset="1" stop-color="{{sky.bot}}" stop-opacity="0.55"></stop></linearGradient>
+        <radialGradient id="glowG"><stop offset="0" stop-color="{{sky.sun}}" stop-opacity="0.55"></stop><stop offset="1" stop-color="{{sky.sun}}" stop-opacity="0"></stop></radialGradient>
+      </defs>
+      <rect width="1200" height="300" fill="url(#skyG)"></rect>
+      <g opacity="{{sky.starOp}}">
+      <circle class="star" cx="80" cy="40" r="1.2" fill="#FFFFFF"></circle>
+      <circle class="star" cx="150" cy="90" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="230" cy="30" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="310" cy="70" r="1.2" fill="#FFFFFF"></circle>
+      <circle class="star" cx="390" cy="25" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="470" cy="95" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="540" cy="45" r="1.2" fill="#FFFFFF"></circle>
+      <circle class="star" cx="620" cy="20" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="700" cy="80" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="770" cy="35" r="1.2" fill="#FFFFFF"></circle>
+      <circle class="star" cx="840" cy="110" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="900" cy="25" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="1010" cy="60" r="1.2" fill="#FFFFFF"></circle>
+      <circle class="star" cx="1080" cy="30" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="1140" cy="95" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="1170" cy="50" r="1.2" fill="#FFFFFF"></circle>
+      <circle class="star" cx="60" cy="120" r="1.8" fill="#FFFFFF"></circle>
+      <circle class="star" cx="430" cy="130" r="1.8" fill="#FFFFFF"></circle>
+      </g>
+      <circle cx="{{sky.sunX}}" cy="{{sky.sunY}}" r="95" fill="url(#glowG)"></circle>
+      <circle cx="{{sky.sunX}}" cy="{{sky.sunY}}" r="{{sky.sunR}}" fill="{{sky.sun}}"></circle>
+      <g opacity="{{sky.cloudOp}}" fill="{{sky.cloud}}">
+        <g class="cloud"><path d="M180 92 a22 22 0 0 1 40 -10 a28 28 0 0 1 52 8 a18 18 0 0 1 6 34 h-96 a16 16 0 0 1 -2 -32 z"></path></g>
+        <g class="cloud2"><path d="M640 62 a18 18 0 0 1 32 -8 a24 24 0 0 1 44 6 a15 15 0 0 1 4 28 h-80 a13 13 0 0 1 0 -26 z"></path><path d="M1010 120 a14 14 0 0 1 26 -6 a19 19 0 0 1 34 5 a12 12 0 0 1 3 22 h-62 a11 11 0 0 1 -1 -21 z" opacity="0.8"></path></g>
+      </g>
+      <path d="M0 300 L0 196 C 80 168, 140 150, 210 166 C 280 182, 320 118, 400 110 C 480 102, 520 158, 600 148 C 680 138, 740 88, 820 94 C 900 100, 960 150, 1040 140 C 1110 132, 1160 108, 1200 116 L1200 300 Z" fill="{{sky.far}}"></path>
+      <rect x="0" y="120" width="1200" height="180" fill="url(#hazeG)"></rect>
+      <path d="M0 300 L0 234 C 120 212, 200 194, 300 212 C 400 230, 470 184, 580 194 C 690 204, 760 234, 880 220 C 1000 206, 1080 194, 1200 212 L1200 300 Z" fill="{{sky.mid}}"></path>
+      <g fill="none" stroke="{{sky.bird}}" stroke-width="2" stroke-linecap="round"><path d="M820 96 q 7 -6 14 0 q 7 -6 14 0"></path><path d="M856 80 q 5 -4 10 0 q 5 -4 10 0"></path><path d="M890 102 q 4 -3 8 0 q 4 -3 8 0"></path></g>
+      <path d="M0 300 L0 272 C 200 250, 360 262, 520 256 S 820 236, 1000 252 S 1150 262, 1200 258 L1200 300 Z" fill="{{sky.near}}"></path>
+      <path d="M560 300 C 600 286, 660 284, 700 276 S 800 262, 860 252" fill="none" stroke="#E8A86B" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"></path>
+      <path d="M860 252 V224 L882 231 L860 238" fill="#E8A86B" stroke="#E8A86B" stroke-width="2.5" stroke-linejoin="round"></path>
+    </svg>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 0% 30%, {{sky.scrim}} 0%, rgba(0, 0, 0, 0) 75%)"></div>
+    <div style="position: relative; padding: 28px 32px 30px; max-width: 640px; display: flex; flex-direction: column; gap: 10px; color: {{sky.ink}}">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: {{sky.sub}}">{{dayLabel}} · {{sky.hourLabel}}
+        <span style="padding: 3px 10px; border-radius: 999px; background: {{sky.modeBg}}; color: {{sky.modeFg}}; font-size: 12px; font-weight: 700">{{sky.mode}}</span>
+      </div>
+      <sc-if value="{{isWeekdayToday}}" hint-placeholder-val="{{ true }}">
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.2; text-wrap: balance">Sáng chạy, tối học. Phần còn lại cứ để trống.</h1>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+          <button type="button" class="lift" onClick="{{heroRun.act}}" disabled="{{heroRun.off}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: {{heroRun.bg}}; color: {{heroRun.fg}}; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45)">{{heroRun.label}}</button>
+          <button type="button" class="lift" onClick="{{heroIe.act}}" disabled="{{heroIe.off}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: {{heroIe.bg}}; color: {{heroIe.fg}}; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45)">{{heroIe.label}}</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.2; text-wrap: balance">Một ngày trọn vẹn. Hôm nay bạn đã lát <span style="color: {{sky.accent}}">{{stones}} viên đá</span>.</h1>
+      </sc-if>
+      <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px">
+          <span style="font-size: 14px; color: {{sky.sub}}; margin-right: 4px">Năng lượng hôm nay</span>
+          <sc-for list="{{energyOpts}}" as="o" hint-placeholder-count="5">
+            <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" aria-label="Năng lượng {{o.v}} trên 5" style="width: 44px; height: 44px; border-radius: 50%; font-size: 15px; font-weight: 600; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.v}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+</div>
+</sc-if>
+
+<!-- ========== HÔM NAY · NGÀY THƯỜNG ========== -->
+<sc-if value="{{isWeekdayToday}}" hint-placeholder-val="{{ true }}">
+<div class="page2" style="display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <div style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+      <!-- Buổi sáng -->
+      <section style="position: relative; overflow: hidden; background: linear-gradient(135deg, #FFEBD6 0%, #FBCB9F 100%); color: #3B1F0E; border-radius: 26px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 14px 34px -16px rgba(217, 98, 43, 0.55)">
+        <svg viewBox="0 0 300 150" style="position: absolute; right: 0; bottom: 0; width: 300px; max-width: 55%; height: auto; pointer-events: none" aria-hidden="true">
+          <circle cx="190" cy="104" r="30" fill="#FFF4E6" opacity="0.9"></circle>
+          <circle cx="190" cy="104" r="46" fill="#FFF4E6" opacity="0.25"></circle>
+          <path d="M0 150 C 60 110, 110 96, 170 112 C 220 124, 260 92, 300 96 L300 150 Z" fill="#F6B484" opacity="0.75"></path>
+          <path d="M0 150 C 70 132, 150 120, 220 134 C 250 140, 280 132, 300 130 L300 150 Z" fill="#EE9A62" opacity="0.8"></path>
+          <path d="M40 150 C 90 136, 140 128, 196 118" fill="none" stroke="#B94B1C" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"></path>
+        </svg>
+        <div style="position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 40px; height: 40px; border-radius: 14px; background: rgba(255, 255, 255, 0.6); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4.5" fill="#D9622B"></circle><path d="M12 3.5v2.5M4.5 13H2.5M21.5 13h-2M6 7l1.6 1.6M18 7l-1.6 1.6M3 19.5h18" stroke="#D9622B" stroke-width="2" stroke-linecap="round"></path></svg></span>
+            <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Buổi sáng · Chạy bộ</h2>
+          </div>
+          <span style="padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); font-size: 13px; font-weight: 600; color: #7A3412">Tuần này {{runsWeekday}}/{{planRuns}}</span>
+        </div>
+        <sc-if value="{{runPending}}" hint-placeholder-val="{{ true }}">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+            <button type="button" class="lift" onClick="{{logRun}}" style="min-height: 54px; padding: 0 24px; border: 0; border-radius: 16px; background: #D9622B; color: #FFFFFF; font-size: 16px; font-weight: 700; box-shadow: 0 8px 18px -8px rgba(185, 75, 28, 0.8)">✓ Đã chạy sáng nay</button>
+            <button type="button" onClick="{{restRun}}" style="min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 14px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hôm nay nghỉ</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{runDone}}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+            <span style="width: 46px; height: 46px; border-radius: 50%; background: #D9622B; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px -6px rgba(185, 75, 28, 0.8)"><svg width="20" height="20" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <div style="flex: 1; min-width: 180px"><div style="font-size: 18px; font-weight: 700">{{runDoneLabel}}</div></div>
+            <button type="button" onClick="{{undoRun}}" style="min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 14px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hoàn tác</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{runRested}}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+            <div style="flex: 1; min-width: 200px"><div style="font-size: 18px; font-weight: 700">Hôm nay nghỉ chạy</div></div>
+            <button type="button" onClick="{{undoRun}}" style="min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 14px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Đổi ý</button>
+          </div>
+        </sc-if>
+      </section>
+
+      <!-- Buổi tối IELTS -->
+      <section style="position: relative; overflow: hidden; background: linear-gradient(140deg, #14264A 0%, #2B4B8C 100%); color: #F2F5FA; border-radius: 26px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 14px 34px -16px rgba(27, 53, 94, 0.7)">
+        <svg viewBox="0 0 300 150" style="position: absolute; right: 0; bottom: 0; width: 300px; max-width: 55%; height: auto; pointer-events: none" aria-hidden="true">
+          <circle cx="236" cy="104" r="40" fill="#F3EBD3" opacity="0.08"></circle>
+          <circle cx="236" cy="104" r="22" fill="#F3EBD3"></circle>
+          <circle cx="246" cy="97" r="20" fill="#284887"></circle>
+          <g fill="#FFFFFF"><circle class="star" cx="120" cy="30" r="1.6"></circle><circle class="star" cx="160" cy="80" r="1.2"></circle><circle class="star" cx="270" cy="110" r="1.6"></circle><circle class="star" cx="80" cy="70" r="1.1"></circle><circle class="star" cx="190" cy="20" r="1.3"></circle><circle class="star" cx="290" cy="30" r="1.2"></circle></g>
+        </svg>
+        <div style="position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="width: 40px; height: 40px; border-radius: 14px; background: rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h6z" fill="none" stroke="#F3D9A8" stroke-width="1.8" stroke-linejoin="round"></path></svg></span>
+            <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Buổi tối · {{eng.name}}</h2>
+          </div>
+          <span style="padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font-size: 13px; font-weight: 600; color: #DCE6F7">Tuần này {{ieltsWeek}}/{{ieltsTarget}}</span>
+        </div>
+        <div style="position: relative; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+          <span style="padding: 4px 12px; border-radius: 999px; background: #F3D9A8; color: #2B2113; font-size: 13px; font-weight: 700">{{todayPlan.skill}}</span>
+          <span style="font-size: 15px; line-height: 1.45; color: #E6ECF7">{{todayPlan.task}}</span>
+        </div>
+        <sc-if value="{{ieltsPending}}" hint-placeholder-val="{{ true }}">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+            <div role="group" aria-label="Thời lượng" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255, 255, 255, 0.1)">
+              <sc-for list="{{minOpts}}" as="m" hint-placeholder-count="3">
+                <button type="button" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 12px; font-size: 14px; font-weight: 600; border: 0; background: {{m.bg}}; color: {{m.fg}}">{{m.label}}</button>
+              </sc-for>
+            </div>
+            <button type="button" class="lift" onClick="{{logIelts}}" style="min-height: 52px; padding: 0 22px; border: 0; border-radius: 16px; background: #F3D9A8; color: #2B2113; font-size: 16px; font-weight: 700">✓ Đã học tối nay</button>
+            <button type="button" onClick="{{restIelts}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: transparent; color: #E2E9F5; font-size: 14px; font-weight: 600">Tối nay nghỉ</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ieltsDone}}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+            <span style="width: 46px; height: 46px; border-radius: 50%; background: #F3D9A8; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#2B2113" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            <div style="flex: 1; min-width: 180px"><div style="font-size: 18px; font-weight: 700">{{ieltsDoneLabel}}</div></div>
+            <button type="button" onClick="{{undoIelts}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: transparent; color: #E2E9F5; font-size: 14px; font-weight: 600">Hoàn tác</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ieltsRested}}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+            <div style="flex: 1; min-width: 200px"><div style="font-size: 18px; font-weight: 700">Tối nay nghỉ học</div></div>
+            <button type="button" onClick="{{undoIelts}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: transparent; color: #E2E9F5; font-size: 14px; font-weight: 600">Đổi ý</button>
+          </div>
+        </sc-if>
+      </section>
+
+      <!-- Việc hôm nay -->
+      <section class="card" style="border-radius: 26px; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+          <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Việc hôm nay</h2>
+          <span style="font-size: 13px; font-weight: 600; color: #56625C">{{tasksDone}}/{{tasksTotal}} xong</span>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{todayTasks}}" as="t" hint-placeholder-count="3">
+            <li>
+              <button type="button" onClick="{{t.toggle}}" aria-pressed="{{t.done}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border: 0; border-radius: 14px; background: #F5F2EA; text-align: left; color: #1F2B27">
+                <span style="flex: 0 0 24px; height: 24px; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid {{t.boxBorder}}; background: {{t.boxBg}}; box-sizing: border-box">
+                  <sc-if value="{{t.done}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                </span>
+                <span style="flex: 1; font-size: 15px; line-height: 1.4; text-decoration: {{t.deco}}; color: {{t.fg}}">{{t.text}}</span>
+                <sc-if value="{{t.hasGoal}}" hint-placeholder-val="{{ true }}"><span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{t.chipBg}}; color: {{t.chipFg}}">{{t.chip}}</span></sc-if>
+              </button>
+            </li>
+          </sc-for>
+        </ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <label for="new-task" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Thêm việc mới</label>
+          <input id="new-task" type="text" value="{{newTask}}" onChange="{{onNewTask}}" placeholder="+ Thêm việc mới" style="flex: 1 1 260px; min-height: 48px; padding: 0 16px; border: 1.5px dashed #C9C4B6; border-radius: 14px; font-size: 15px; background: transparent">
+          <sc-if value="{{newTaskHasGoal}}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: {{newTaskChipBg}}; color: {{newTaskChipFg}}">{{newTaskGoal}}</span></sc-if>
+          <button type="button" onClick="{{addTask}}" disabled="{{cantAddTask}}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: #1F3A32; color: #FFFFFF; font-size: 15px; font-weight: 600">Thêm</button>
+        </div>
+      </section>
+
+      <section class="card" style="border-radius: 26px; padding: 20px 26px; display: flex; flex-direction: column; gap: 10px">
+        <label for="evening" class="serif" style="font-size: 18px; font-weight: 600">Một câu cho buổi tối</label>
+        <input id="evening" type="text" value="{{eveningText}}" onChange="{{onEvening}}" placeholder="Hôm nay thế nào? Một câu là đủ." style="min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; font-size: 15px; background: #F5F2EA">
+      </section>
+    </div>
+
+    <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section class="card" style="border-radius: 26px; padding: 22px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px">
+          <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Nhịp tuần này</h2>
+          
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+          <sc-for list="{{strip}}" as="d" hint-placeholder-count="7">
+            <div title="{{d.runTitle}} · {{d.ieTitle}}" style="display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 10px 0 12px; border-radius: 16px; background: {{d.colBg}}">
+              <span style="font-size: 12px; font-weight: 700; color: {{d.headFg}}">{{d.short}}</span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{d.runFill}}; border: 2px {{d.runStyle}} {{d.runLine}}; box-sizing: border-box"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="{{d.runCheck}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+              <span style="width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: {{d.ieFill}}; border: 2px {{d.ieStyle}} {{d.ieLine}}; box-sizing: border-box"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="{{d.ieCheck}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 12.5px; color: #3F4A45">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #D9622B"></span>Sáng chạy</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #3A6FC4"></span>Tối học</span>
+        </div>
+      </section>
+
+      <section style="position: relative; overflow: hidden; background: linear-gradient(160deg, #FCEED6 0%, #F4DDB3 100%); border-radius: 26px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 30px -16px rgba(154, 108, 36, 0.5)">
+        <svg width="70" height="70" viewBox="0 0 70 70" style="position: absolute; right: 16px; top: 14px; transform: rotate(10deg)" aria-hidden="true">
+          <circle cx="35" cy="35" r="31" fill="none" stroke="#C98A3E" stroke-width="2" stroke-dasharray="3 4" opacity="0.7"></circle>
+          <circle cx="35" cy="35" r="24" fill="none" stroke="#C98A3E" stroke-width="1.5" opacity="0.6"></circle>
+          <path d="M20 44 L30 30 L36 38 L41 32 L50 44 Z" fill="#C98A3E" opacity="0.7"></path>
+          <text x="35" y="54" text-anchor="middle" font-size="7" font-weight="700" fill="#9A6C24" font-family="Be Vietnam Pro, sans-serif" letter-spacing="1">T7 · CN</text>
+        </svg>
+        <div style="font-size: 12.5px; font-weight: 700; color: #7A4A12; letter-spacing: .05em; text-transform: uppercase">Để dành cho cuối tuần</div>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; max-width: 75%">
+          <sc-for list="{{planList}}" as="p" hint-placeholder-count="3"><li class="serif" style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #2B2113"><span style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: #D9622B"></span>{{p}}</li></sc-for>
+        </ul>
+      </section>
+
+      <section class="card" style="border-radius: 26px; padding: 22px">
+        <h2 class="serif" style="margin: 0 0 14px; font-weight: 600; font-size: 22px">Hành trình đang đi</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
+            <button type="button" class="lift" onClick="{{g.open}}" aria-label="{{g.name}}: {{g.pctLabel}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 18px; background: {{g.soft}}; text-align: left; color: #1F2B27">
+              <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true" style="flex: none">
+                <circle cx="27" cy="27" r="22" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.8"></circle>
+                <circle cx="27" cy="27" r="22" fill="none" stroke="{{g.color}}" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="{{g.dash}}" transform="rotate(-90 27 27)"></circle>
+                <text x="27" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="{{g.ink}}" font-family="Be Vietnam Pro, sans-serif">{{g.pctLabel}}</text>
+              </svg>
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14.5px; font-weight: 700; color: {{g.ink}}">{{g.short}}</span><span style="font-size: 12px; color: #56625C">Nhịp tuần {{g.weekLabel}}</span></span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ========== HÔM NAY · CUỐI TUẦN ========== -->
+<sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
+<div class="page2" style="display: flex; flex-direction: column; gap: 24px">
+  <sc-if value="{{isSunday}}" hint-placeholder-val="{{ false }}">
+    <section style="background: #F6E7C8; border-radius: 22px; padding: 22px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px; max-width: 640px">
+        <div style="font-size: 13px; font-weight: 700; color: #7A4A12; letter-spacing: .03em; text-transform: uppercase">Sáng Chủ nhật · giờ nhìn lại</div>
+      </div>
+      <button type="button" onClick="{{toReviewWeek}}" style="min-height: 50px; padding: 0 22px; border: 0; border-radius: 14px; background: #1F3A32; color: #FFFFFF; font-size: 15px; font-weight: 700">Bắt đầu nhìn lại →</button>
+    </section>
+  </sc-if>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <section style="flex: 3 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 22px; padding: 24px 28px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px">
+        <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Dòng thời gian hôm nay</h2>
+        
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <sc-for list="{{timeline}}" as="e" hint-placeholder-count="4">
+          <li style="display: grid; grid-template-columns: 56px 22px minmax(0, 1fr); gap: 10px; padding-bottom: 18px">
+            <div style="font-size: 14px; font-weight: 600; color: #56625C; padding-top: 2px">{{e.time}}</div>
+            <div style="display: flex; flex-direction: column; align-items: center">
+              <span style="width: 14px; height: 14px; border-radius: 50%; margin-top: 4px; background: {{e.dot}}; box-shadow: 0 0 0 4px #FBFBF7, 0 0 0 5px #D5D9CF"></span>
+              <span style="flex: 1; width: 2px; background: #D5D9CF; margin-top: 6px"></span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <div style="font-size: 16px; line-height: 1.45">{{e.text}}</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px">
+                <span style="padding: 4px 10px; border-radius: 999px; font-weight: 600; background: {{e.chipBg}}; color: {{e.chipFg}}">{{e.chip}}</span>
+                <sc-if value="{{e.hasMood}}" hint-placeholder-val="{{ true }}"><span style="padding: 4px 10px; border-radius: 999px; background: #E6E8E2; color: #3F4A45">{{e.mood}}</span></sc-if>
+              </div>
+            </div>
+          </li>
+        </sc-for>
+        <li style="display: grid; grid-template-columns: 56px 22px minmax(0, 1fr); gap: 10px">
+          <div style="font-size: 14px; color: #56625C; padding-top: 12px">Tiếp</div>
+          <div style="display: flex; justify-content: center; padding-top: 14px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px dashed #8A948E"></span></div>
+          <button type="button" onClick="{{openBlank}}" style="min-height: 48px; text-align: left; padding: 0 16px; border: 1.5px dashed #AEB6AA; border-radius: 12px; background: transparent; color: #3F4A45; font-size: 15px">+ Ghi lại khoảnh khắc tiếp theo…</button>
+        </li>
+      </ol>
+    </section>
+
+    <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section style="background: #1B355E; color: #F2F5FA; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; font-weight: 700; color: #8FB3EA; letter-spacing: .03em; text-transform: uppercase">Buổi tối · {{eng.name}}</div>
+        <div class="serif" style="font-size: 19px; line-height: 1.4">{{todayPlan.skill}}: {{todayPlan.task}}</div>
+        <sc-if value="{{ieltsPending}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" onClick="{{logIelts}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #8FB3EA; color: #10223F; font-size: 15px; font-weight: 700">✓ Đã học {{ieltsMinLabel}}</button>
+            <button type="button" onClick="{{restIelts}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #4E6B98; border-radius: 12px; background: transparent; color: #E2E9F5; font-size: 14px">Tối nay nghỉ</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ieltsDone}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; font-weight: 700">✓ {{ieltsDoneLabel}}</div></sc-if>
+        <sc-if value="{{ieltsRested}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; font-weight: 700">Tối nay nghỉ học</div></sc-if>
+      </section>
+
+      <section class="card" style="border-radius: 22px; padding: 22px">
+        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Kế hoạch cuối tuần</h2>
+        <sc-if value="{{planChecksEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14.5px; line-height: 1.5; color: #56625C">Chưa chọn việc nào. Chọn ở phần lên kế hoạch, sáng Chủ nhật.</div></sc-if>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{planChecks}}" as="p" hint-placeholder-count="3">
+            <li>
+              <button type="button" onClick="{{p.toggle}}" aria-pressed="{{p.done}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 14px; background: #F5F2EA; text-align: left; color: #1F2B27; font-size: 15px">
+                <span style="flex: 0 0 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; border: 2px solid {{p.boxBorder}}; background: {{p.boxBg}}">
+                  <sc-if value="{{p.done}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                </span>
+                <span style="text-decoration: {{p.deco}}">{{p.text}}</span>
+              </button>
+            </li>
+          </sc-for>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ========== HÔM NAY · CÂU NÓI ========== -->
+<sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
+<div class="page2">
+  <section aria-label="Câu nói hôm nay" style="background: #FFFDF6; border: 1px solid #E6DCC3; border-radius: 22px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+    <div style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18 V11 C2 5 5 2 10 1 L11 4 C8 5 6.5 7 6.5 10 H11 V18 Z M15 18 V11 C15 5 18 2 23 1 L24 4 C21 5 19.5 7 19.5 10 H24 V18 Z" fill="#E8A86B"></path></svg>
+        <span style="padding: 2px 10px; border-radius: 999px; background: {{tq.catSoft}}; color: {{tq.catInk}}; font-size: 12.5px; font-weight: 600">{{tq.catLabel}}</span>
+      </div>
+      <p class="serif" lang="en" style="margin: 0; font-size: 24px; line-height: 1.45; font-style: italic; color: #1F2B27">“{{tq.pre}}<sc-if value="{{tq.hasWord}}" hint-placeholder-val="{{ true }}"><mark class="w" title="{{tq.wv}}">{{tq.word}}</mark></sc-if>{{tq.post}}”</p>
+      <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3F4A45">{{tq.vi}}</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: #1F2B27">
+        <b title="{{tq.note}}">— {{tq.byLine}}</b>
+        <sc-if value="{{tq.noSrc}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 9px; border-radius: 999px; background: #F8E3D7; color: #9A3F15; font-size: 12px; font-weight: 700">Chưa có nguồn</span></sc-if>
+      </div>
+    </div>
+    <div style="flex: 0 1 auto; display: flex; flex-direction: column; justify-content: flex-end">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" onClick="{{tq.toggleSave}}" aria-pressed="{{tq.saved}}" aria-label="{{tq.saveAria}}" style="display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #D98A7A; background: {{tq.heartBg}}; color: #8E2F22; font-size: 14px; font-weight: 600">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C 5 15.5 2.5 12 2.5 8.5 A 4.8 4.8 0 0 1 12 6.6 A 4.8 4.8 0 0 1 21.5 8.5 C 21.5 12 19 15.5 12 20.5 Z" fill="{{tq.heartFill}}" stroke="#C0503F" stroke-width="2" stroke-linejoin="round"></path></svg>{{tq.saveLabel}}
+        </button>
+        <button type="button" onClick="{{nextQuote}}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #D9C39A; background: transparent; color: #2B2113; font-size: 14px; font-weight: 600">Câu khác</button>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!-- ========== IELTS 7.0 ========== -->
+<sc-if value="{{isIelts}}" hint-placeholder-val="{{ false }}">
+<div class="page" style="display: flex; flex-direction: column; gap: 24px">
+  <section style="background: #1B355E; color: #F2F5FA; border-radius: 24px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; color: #8FB3EA; letter-spacing: .04em; text-transform: uppercase">{{ie.examLabel}}</span><button type="button" onClick="{{ieEditExam}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.3); background: transparent; color: #E2E9F5; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 38px">{{eng.name}}</h1>
+      </div>
+      <div style="display: flex; gap: 28px; align-items: flex-end">
+        <div><div style="font-size: 13px; color: #C3D1E8">Ước tính hiện tại</div><div class="serif" style="font-size: 44px; font-weight: 600; line-height: 1">{{ie.estimate}}</div></div>
+        <svg width="40" height="20" viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10 H34 M26 3 L35 10 L26 17" fill="none" stroke="#8FB3EA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <div><div style="font-size: 13px; color: #C3D1E8">Đích đến</div><div class="serif" style="font-size: 44px; font-weight: 600; line-height: 1; color: #8FB3EA">{{ie.goal}}</div></div>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
+      <sc-for list="{{stages}}" as="st" hint-placeholder-count="4">
+        <div style="padding: 14px 16px; border-radius: 14px; display: flex; flex-direction: column; gap: 6px; background: {{st.bg}}; border: 1.5px solid {{st.border}}">
+          <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: {{st.tagFg}}"><span>Chặng {{st.n}}</span><span>{{st.state}}</span></div>
+          <div style="font-size: 16px; font-weight: 700">{{st.name}}</div>
+          <div style="font-size: 13px; line-height: 1.45; color: #C3D1E8">{{st.focus}}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div>
+      <div style="display: flex; justify-content: space-between; font-size: 13px; color: #C3D1E8; margin-bottom: 6px"><span>{{eng.progress}} đã học</span><span>{{eng.pctLabel}}</span></div>
+      <div style="height: 10px; border-radius: 999px; background: #2D4D80; overflow: hidden"><div style="height: 100%; border-radius: 999px; background: #8FB3EA; width: {{eng.pctLabel}}"></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="climb-h" style="background: linear-gradient(180deg, #DDE8F8 0%, #F7F9FD 100%); border: 1px solid rgba(27, 53, 94, 0.08); box-shadow: 0 18px 40px -24px rgba(27, 53, 94, 0.45); border-radius: 22px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-end">
+      <div>
+        <h2 id="climb-h" class="serif" style="margin: 0; font-size: 22px; font-weight: 600; color: #1B355E">Đường lên đỉnh {{ie.goal}}</h2>
+      </div>
+      <div style="font-size: 14.5px; font-weight: 600; color: #1B355E">{{climb.label}}</div>
+    </div>
+    <svg viewBox="0 0 1000 330" role="img" aria-label="{{climb.aria}}" style="width: 100%; height: auto; display: block">
+      <defs><linearGradient id="iM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EA2DB"></stop><stop offset="1" stop-color="#3F6FBF"></stop></linearGradient></defs>
+      <path d="M0 330 L0 240 L160 180 L260 210 L420 110 L540 140 L640 80 L760 120 L860 60 L1000 120 L1000 330 Z" fill="#C9D8EE" stroke="#C9D8EE" stroke-width="18" stroke-linejoin="round"></path>
+      <path d="M0 330 L0 300 L140 285 L300 220 L380 240 L520 150 L600 170 L720 100 L800 110 L930 30 L1000 80 L1000 330 Z" fill="url(#iM)" stroke="url(#iM)" stroke-width="12" stroke-linejoin="round"></path>
+      <path d="M0 330 L0 316 L200 306 L420 296 L700 280 L1000 262 L1000 330 Z" fill="#3A6FC4"></path>
+      <path d="M886 57 L930 30 L972 59 L956 62 L942 54 L927 66 L911 57 Z" fill="#F5F8FC"></path>
+      <polyline points="70,305 220,265 330,265 450,200 560,215 660,150 760,160 850,95 930,40" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      <polyline points="{{climb.donePts}}" fill="none" stroke="#E8A86B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      <circle cx="70" cy="305" r="7" fill="#E8A86B"></circle>
+      <g fill="#F2F5FA" stroke="#1B355E" stroke-width="2" stroke-linejoin="round">
+        <path d="M288 265 L300 245 L312 265 Z"></path><path d="M506 209 L518 189 L530 209 Z"></path><path d="M721 157 L733 137 L745 157 Z"></path>
+      </g>
+      <path d="M930 40 V8 L956 16 L930 24" fill="#E8A86B" stroke="#9A3F15" stroke-width="2" stroke-linejoin="round"></path>
+      <g font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1B355E">
+        <rect x="246" y="273" width="108" height="24" rx="12" fill="#FFFFFF" opacity="0.92"></rect><text x="300" y="289" text-anchor="middle">{{climb.c1}}</text>
+        <rect x="458" y="217" width="120" height="24" rx="12" fill="#FFFFFF" opacity="0.92"></rect><text x="518" y="233" text-anchor="middle">{{climb.c2}}</text>
+        <rect x="673" y="165" width="120" height="24" rx="12" fill="#FFFFFF" opacity="0.92"></rect><text x="733" y="181" text-anchor="middle">{{climb.c3}}</text>
+        <rect x="808" y="4" width="112" height="24" rx="12" fill="#1B355E"></rect><text x="864" y="20" text-anchor="middle" fill="#FFFFFF">{{climb.top}}</text>
+      </g>
+      <g transform="translate({{climb.x}} {{climb.y}})">
+        <g class="bob">
+          <ellipse cx="0" cy="1" rx="10" ry="2.5" fill="#1B355E" opacity="0.3"></ellipse>
+          <rect x="-11" y="-24" width="8" height="13" rx="2.5" fill="#E8A86B" stroke="#7A4A12" stroke-width="1.2"></rect>
+          <path d="M-1 -8 L-6 0 M-1 -8 L4 0" stroke="#1F2B27" stroke-width="3.2" stroke-linecap="round"></path>
+          <path d="M-1 -22 L-1 -8" stroke="#D9622B" stroke-width="5" stroke-linecap="round"></path>
+          <path d="M-1 -18 L8 -12" stroke="#1F2B27" stroke-width="2.6" stroke-linecap="round"></path>
+          <path d="M9 -20 L11 1" stroke="#7A4A12" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="-1" cy="-28" r="5.5" fill="#F2C9A0" stroke="#1F2B27" stroke-width="1.2"></circle>
+          <path d="M-7 -29 Q -1 -38 5 -29 Z" fill="#1B355E"></path>
+        </g>
+      </g>
+      <g transform="translate({{climb.bx}} {{climb.by}})">
+        <rect x="0" y="0" width="190" height="28" rx="14" fill="#1F2B27"></rect>
+        <text x="95" y="19" text-anchor="middle" font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">{{climb.bubble}}</text>
+      </g>
+    </svg>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #3F4A45">
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 5px; border-radius: 3px; background: #E8A86B"></span>Đã đi: {{climb.doneLabel}}</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 18px; height: 0; border-top: 3px dotted #7C97C4"></span>Còn lại: {{climb.leftLabel}}</span>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+    <section style="flex: 3 1 440px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px"><h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">4 kỹ năng</h2><button type="button" onClick="{{ieEditBands}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
+      <sc-if value="{{ie.noBands}}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 16px; border-radius: 14px; border: 1.5px dashed #D5D9CF; text-align: center; font-size: 14px; line-height: 1.5; color: #56625C">Chưa có band. Bấm Sửa để nhập band hiện tại của 4 kỹ năng.</div></sc-if>
+      <sc-if value="{{ie.hasBands}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <sc-for list="{{bands}}" as="b" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 118px; gap: 12px; align-items: center" title="{{b.title}}">
+            <span style="font-size: 15px; font-weight: 700">{{b.skill}}</span>
+            <span style="position: relative; height: 14px; border-radius: 999px; background: #E1E4DB">
+              <span style="position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: #3A6FC4; width: {{b.nowW}}"></span>
+              <span style="position: absolute; top: -5px; bottom: -5px; width: 3px; border-radius: 2px; background: #1F2B27; left: {{b.targetX}}"></span>
+            </span>
+            <span style="font-size: 13.5px; color: #3F4A45"><b style="color: #1F2B27; font-size: 15px">{{b.now}}</b> → {{b.target}} <span style="color: #9A3F15; font-weight: 700">{{b.gapLabel}}</span></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-size: 12px; color: #3F4A45">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 10px; border-radius: 3px; background: #3A6FC4"></span>Band hiện tại</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 3px; height: 14px; border-radius: 2px; background: #1F2B27"></span>Band cần đạt</span>
+      </div>
+      </sc-if>
+    </section>
+    <section style="flex: 2 1 320px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px"><h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Điểm thi thử</h2><button type="button" onClick="{{ieEditMocks}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Thêm</button></div>
+      <sc-if value="{{mock.empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 16px; border-radius: 14px; border: 1.5px dashed #D5D9CF; text-align: center; font-size: 14px; line-height: 1.5; color: #56625C">Chưa có lần thi thử nào.</div></sc-if>
+      <sc-if value="{{mock.has}}" hint-placeholder-val="{{ true }}">
+      <svg viewBox="0 0 400 190" style="width: 100%; height: auto; display: block" role="img" aria-label="{{mock.aria}}">
+        <line x1="40" y1="{{mock.goalY}}" x2="390" y2="{{mock.goalY}}" stroke="#1F2B27" stroke-width="1.5" stroke-dasharray="5 5"></line>
+        <text x="390" y="{{mock.goalTextY}}" text-anchor="end" font-size="12" fill="#3F4A45" font-family="Be Vietnam Pro, sans-serif">Đích {{ie.goal}}</text>
+        <line x1="40" y1="150" x2="390" y2="150" stroke="#C9CFC3" stroke-width="1"></line>
+        <text x="32" y="154" text-anchor="end" font-size="11" fill="#56625C" font-family="Be Vietnam Pro, sans-serif">{{mock.minLabel}}</text>
+        <polyline points="{{mock.pts}}" fill="none" stroke="#3A6FC4" stroke-width="2.5" stroke-linejoin="round"></polyline>
+        <sc-for list="{{mock.dots}}" as="p" hint-placeholder-count="3">
+          <circle cx="{{p.x}}" cy="{{p.y}}" r="6" fill="#3A6FC4" stroke="#FBFBF7" stroke-width="2"><title>{{p.title}}</title></circle>
+          <text x="{{p.x}}" y="{{p.ly}}" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2B27" font-family="Be Vietnam Pro, sans-serif">{{p.v}}</text>
+          <text x="{{p.x}}" y="176" text-anchor="middle" font-size="11.5" fill="#3F4A45" font-family="Be Vietnam Pro, sans-serif">{{p.d}}</text>
+        </sc-for>
+      </svg>
+      </sc-if>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+    <section style="flex: 3 1 440px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px"><h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Lịch học buổi tối</h2><button type="button" onClick="{{ieEditPlan}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{schedule}}" as="r" hint-placeholder-count="7">
+          <li style="display: grid; grid-template-columns: 34px 70px minmax(0, 1fr) 62px 92px; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: {{r.rowBg}}">
+            <span style="font-size: 13px; font-weight: 700">{{r.short}}</span>
+            <span style="font-size: 13px; font-weight: 700; color: #234E91">{{r.skill}}</span>
+            <span style="font-size: 14px; line-height: 1.4">{{r.task}}</span>
+            <span style="font-size: 13px; color: #3F4A45">{{r.minLabel}}</span>
+            <span style="justify-self: end; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: {{r.stBg}}; color: {{r.stFg}}">{{r.status}}</span>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+    <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <section class="card" style="border-radius: 20px; padding: 24px 26px">
+        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Thời gian luyện 4 tuần qua</h2>
+        <sc-if value="{{skillMinsEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 16px; border-radius: 14px; border: 1.5px dashed #D5D9CF; text-align: center; font-size: 14px; line-height: 1.5; color: #56625C">Chưa có buổi học nào trong 4 tuần qua.</div></sc-if>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{skillMins}}" as="m" hint-placeholder-count="5">
+            <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; align-items: center" title="{{m.title}}">
+              <span style="font-size: 13.5px; font-weight: 600">{{m.skill}}</span>
+              <span style="display: flex; align-items: center; gap: 8px"><span style="height: 12px; border-radius: 0 4px 4px 0; background: {{m.bg}}; width: {{m.w}}"></span><span style="font-size: 12.5px; color: #3F4A45; white-space: nowrap">{{m.min}} phút</span></span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="background: #DFE8F7; border-radius: 20px; padding: 24px 26px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px"><h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px; color: #10223F">Sổ lỗi hay gặp</h2><button type="button" onClick="{{ieEditErrors}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
+        <sc-if value="{{errEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: #3F4A5E">Chưa ghi lỗi nào.</div></sc-if>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.5; color: #1B2A44">
+          <sc-for list="{{errList}}" as="er" hint-placeholder-count="3"><li><b>{{er.skill}}:</b> {{er.text}}</li></sc-for>
+        </ul>
+        <button type="button" onClick="{{openEng}}" style="margin-top: 14px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #234E91; color: #FFFFFF; font-size: 14.5px; font-weight: 600">+ Ghi một buổi học</button>
+      </section>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ========== BẢN ĐỒ 4 TẦNG ========== -->
+<sc-if value="{{isGoals}}" hint-placeholder-val="{{ false }}">
+<div class="page" style="display: flex; flex-direction: column; gap: 24px">
+  <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 34px">Bản đồ 4 tầng</h1>
+    </div>
+    <div role="group" aria-label="Chọn hành trình để xem" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{chainPick}}" as="c" hint-placeholder-count="4">
+        <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 14px; font-weight: 600">{{c.label}}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <section style="background: linear-gradient(180deg, #FBEFD9 0%, #F3EFE5 75%); border: 1px solid rgba(31, 58, 50, 0.06); border-radius: 28px; padding: 20px; box-shadow: 0 18px 40px -24px rgba(31, 43, 39, 0.4); display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+    <div style="flex: 3 1 460px; min-width: 0; position: relative; align-self: center">
+      <svg viewBox="0 0 800 520" style="width: 100%; height: auto; display: block" aria-hidden="true">
+        <defs><linearGradient id="mHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EEDD" stop-opacity="0"></stop><stop offset="1" stop-color="#F7EEDD" stop-opacity="0.6"></stop></linearGradient><linearGradient id="mFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></linearGradient><clipPath id="mClip"><path d="M0 520 L0 466 C 60 440, 120 430, 170 438 C 220 418, 252 372, 300 330 C 340 296, 362 250, 390 208 C 420 160, 440 112, 468 72 C 480 56, 490 46, 500 40 C 512 46, 526 58, 540 72 C 570 110, 600 160, 640 205 C 680 250, 720 300, 770 330 C 785 340, 795 346, 800 350 L800 520 Z"></path></clipPath></defs>
+        <circle cx="660" cy="95" r="46" fill="#F3D9A8" opacity="0.8"></circle>
+        <g class="cloud" fill="#FFFFFF" opacity="0.85"><path d="M120 120 a18 18 0 0 1 33 -8 a23 23 0 0 1 43 6 a15 15 0 0 1 4 28 h-80 a13 13 0 0 1 0 -26 z"></path></g>
+        <path d="M0 520 L0 352 C 50 318, 90 290, 130 296 C 170 302, 200 330, 240 300 C 280 270, 300 236, 340 244 C 380 252, 400 196, 440 190 C 480 184, 520 214, 560 170 C 600 128, 640 210, 690 196 C 740 182, 770 200, 800 230 L800 520 Z" fill="#DCE3D6"></path>
+        <rect x="0" y="180" width="800" height="340" fill="url(#mHaze)"></rect>
+        <g clip-path="url(#mClip)">
+          <rect x="0" y="0" width="800" height="150" fill="#E3EBE2"></rect>
+          <rect x="0" y="150" width="800" height="120" fill="#BCD1C1"></rect>
+          <rect x="0" y="270" width="800" height="120" fill="#93B39F"></rect>
+          <rect x="0" y="390" width="800" height="130" fill="#739E87"></rect>
+          <rect x="0" y="0" width="800" height="520" fill="url(#mFace)"></rect>
+          <rect x="0" y="{{tier.by}}" width="800" height="{{tier.bh}}" fill="#FFFFFF" opacity="0.3"></rect>
+          <path d="M500 40 C 512 46, 526 58, 540 72 C 570 110, 600 160, 640 205 C 680 250, 720 300, 770 330 L800 350 L800 520 L570 520 C 548 400, 530 250, 500 40 Z" fill="#1F3A32" opacity="0.12"></path>
+          <path d="M0 150 H800 M0 270 H800 M0 390 H800" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="4 8"></path>
+        </g>
+        <path d="M452 100 C 470 70, 488 48, 500 40 C 514 48, 530 62, 550 86 L538 94 L522 86 L508 102 L492 90 L474 104 Z" fill="#FFFDF8"></path>
+        <g class="cloud2" fill="#FFFFFF" opacity="0.75"><path d="M600 300 a14 14 0 0 1 26 -6 a19 19 0 0 1 35 5 a12 12 0 0 1 3 23 h-64 a11 11 0 0 1 0 -22 z"></path></g>
+        <g fill="#2E5246"><path d="M40 505 l14 -30 l14 30 z"></path><path d="M70 510 l11 -24 l11 24 z"></path><path d="M690 505 l14 -32 l14 32 z"></path><path d="M722 510 l11 -24 l11 24 z"></path><path d="M754 506 l12 -27 l12 27 z"></path></g>
+        <path d="M250 520 C 330 505, 360 490, 310 470 C 250 445, 300 410, 380 395 C 470 380, 560 365, 520 340 C 480 310, 380 300, 400 260 C 410 240, 400 228, 420 215 C 460 190, 520 170, 480 130 C 450 100, 470 70, 500 52" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-opacity="0.8"></path>
+        <path d="M250 520 C 330 505, 360 490, 310 470 C 250 445, 300 410, 380 395 C 470 380, 560 365, 520 340 C 480 310, 380 300, 400 260 C 410 240, 400 228, 420 215 C 460 190, 520 170, 480 130 C 450 100, 470 70, 500 52" fill="none" stroke="{{chain.color}}" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"></path>
+        <path d="M500 40 V10 L526 17 L500 24" fill="#E8A86B" stroke="#9A3F15" stroke-width="2" stroke-linejoin="round"></path>
+      </svg>
+      <sc-for list="{{tiers}}" as="t" hint-placeholder-count="4">
+        <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" aria-label="Tầng {{t.n}}: {{t.name}}" style="position: absolute; left: {{t.x}}; top: {{t.y}}; transform: translate(-20px, -50%); display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent">
+          <span class="{{t.ping}}" style="width: 40px; height: 40px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; background: {{t.dotBg}}; color: {{t.dotFg}}; border: 3px solid #FFFFFF; box-sizing: border-box; box-shadow: 0 2px 6px rgba(31, 43, 39, 0.25)">{{t.n}}</span>
+          <span style="padding: 6px 12px; border-radius: 999px; background: {{t.pillBg}}; color: {{t.pillFg}}; font-size: 13.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 8px rgba(31, 43, 39, 0.14)">{{t.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="flex: 2 1 300px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+        <span style="font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: {{chain.ink}}">Tầng {{tier.n}} / 4 · {{chain.short}}</span>
+        <div style="display: flex; gap: 6px">
+          <button type="button" onClick="{{tierUp}}" disabled="{{tierTop}}" aria-label="Lên tầng trên" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10 L8 5 L13 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          <button type="button" onClick="{{tierDown}}" disabled="{{tierBottom}}" aria-label="Xuống tầng dưới" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        </div>
+      </div>
+      <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 24px">{{tier.name}}</h2>
+      <sc-if value="{{isT1}}" hint-placeholder-val="{{ false }}">
+        <div class="fadeup" style="display: flex; flex-direction: column; gap: 14px">
+          <sc-if value="{{visionView}}" hint-placeholder-val="{{ true }}">
+            <p class="serif" style="margin: 0; font-size: 20px; line-height: 1.55; font-style: italic; color: #1F2B27">{{vision}}</p>
+            <button type="button" onClick="{{editVision}}" style="align-self: flex-start; display: flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13.5px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button>
+          </sc-if>
+          <sc-if value="{{visionEditing}}" hint-placeholder-val="{{ false }}">
+            <label for="vision-in" style="font-size: 13px; font-weight: 600; color: #56625C">Tầm nhìn của bạn</label>
+            <input id="vision-in" type="text" value="{{visionDraft}}" onChange="{{onVision}}" style="min-height: 48px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF">
+            <div style="display: flex; gap: 8px">
+              <button type="button" onClick="{{saveVision}}" style="min-height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: #1F3A32; color: #FFFFFF; font-size: 14px; font-weight: 600">Lưu</button>
+              <button type="button" onClick="{{cancelVision}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px; background: #E6E8E2; color: #1F2B27; font-size: 14px; font-weight: 600">Hủy</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{isT2}}" hint-placeholder-val="{{ false }}">
+        <div class="fadeup" style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{chainGoals}}" as="g" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 8px">
+                          <button type="button" onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-radius: 14px; border: 1.5px solid {{g.border}}; background: {{g.bg}}; color: #1F2B27; text-align: left">
+              <span style="width: 10px; height: 10px; flex: none; border-radius: 50%; background: {{g.color}}"></span>
+              <span style="flex: 1; font-size: 14.5px; font-weight: 600">{{g.name}}</span>
+              <span style="font-size: 14px; font-weight: 700; color: {{g.ink}}">{{g.pctLabel}}</span>
+            </button>
+              <button type="button" onClick="{{g.edit}}" aria-label="{{g.editAria}}" title="Sửa" style="width: 36px; height: 36px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #D5D9CF; background: #FFFFFF; color: #3F4A45; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg></button>
+            </div>
+          </sc-for>
+          <button type="button" onClick="{{addYear}}" style="align-self: flex-start; margin-top: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px dashed {{chain.color}}; background: transparent; color: {{chain.ink}}; font-size: 13.5px; font-weight: 600">+ Thêm mục tiêu năm</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{isT3}}" hint-placeholder-val="{{ false }}">
+        <div class="fadeup" style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+              <span style="font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: {{chain.ink}}">{{mapMonthLabel}}</span>
+              <button type="button" onClick="{{addMonth}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px dashed {{chain.color}}; background: transparent; color: {{chain.ink}}; font-size: 13.5px; font-weight: 600">+ Thêm</button>
+            </div>
+            <sc-if value="{{monthEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px; border-radius: 12px; border: 1.5px dashed #D5D9CF; font-size: 13.5px; color: #56625C; text-align: center">Chưa có</div></sc-if>
+            <sc-for list="{{subMonth}}" as="sm" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border-radius: 14px; background: {{chain.soft}}">
+                <sc-if value="{{sm.isDone}}" hint-placeholder-val="{{ true }}">
+                  <button type="button" onClick="{{sm.toggle}}" aria-pressed="{{sm.done}}" aria-label="{{sm.checkAria}}" style="width: 26px; height: 26px; flex: none; padding: 0; border-radius: 8px; border: 2px solid {{sm.boxBorder}}; background: {{sm.boxBg}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="visibility: {{sm.tick}}"><path d="M3 7.5 L6 10 L11 4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                </sc-if>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+                  <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px">
+                    <span style="font-size: 15px; font-weight: 600; line-height: 1.4; color: {{sm.fg}}; text-decoration: {{sm.strike}}">{{sm.name}}</span>
+                    <sc-if value="{{sm.hasDue}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #56625C">{{sm.due}}</span></sc-if>
+                  </div>
+                  <sc-if value="{{sm.isCount}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); overflow: hidden"><div style="height: 100%; width: {{sm.w}}; border-radius: 999px; background: {{chain.color}}"></div></div><span style="font-size: 12.5px; font-weight: 600; color: {{chain.ink}}; white-space: nowrap">{{sm.prog}}</span></div>
+                  </sc-if>
+                </div>
+                <button type="button" onClick="{{sm.edit}}" aria-label="{{sm.editAria}}" title="Sửa" style="width: 36px; height: 36px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #D5D9CF; background: #FFFFFF; color: #3F4A45; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg></button>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+              <span style="font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: {{chain.ink}}">{{mapWeekLabel}}</span>
+              <button type="button" onClick="{{addWeek}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px dashed {{chain.color}}; background: transparent; color: {{chain.ink}}; font-size: 13.5px; font-weight: 600">+ Thêm</button>
+            </div>
+            <sc-if value="{{weekEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px; border-radius: 12px; border: 1.5px dashed #D5D9CF; font-size: 13.5px; color: #56625C; text-align: center">Chưa có</div></sc-if>
+            <sc-for list="{{subWeek}}" as="sw" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border-radius: 14px; background: {{chain.soft}}">
+                <sc-if value="{{sw.isDone}}" hint-placeholder-val="{{ true }}">
+                  <button type="button" onClick="{{sw.toggle}}" aria-pressed="{{sw.done}}" aria-label="{{sw.checkAria}}" style="width: 26px; height: 26px; flex: none; padding: 0; border-radius: 8px; border: 2px solid {{sw.boxBorder}}; background: {{sw.boxBg}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="visibility: {{sw.tick}}"><path d="M3 7.5 L6 10 L11 4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                </sc-if>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+                  <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px">
+                    <span style="font-size: 15px; font-weight: 600; line-height: 1.4; color: {{sw.fg}}; text-decoration: {{sw.strike}}">{{sw.name}}</span>
+                    <sc-if value="{{sw.hasDue}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #56625C">{{sw.due}}</span></sc-if>
+                  </div>
+                  <sc-if value="{{sw.isCount}}" hint-placeholder-val="{{ false }}">
+                    <div style="display: flex; align-items: center; gap: 8px"><div style="flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); overflow: hidden"><div style="height: 100%; width: {{sw.w}}; border-radius: 999px; background: {{chain.color}}"></div></div><span style="font-size: 12.5px; font-weight: 600; color: {{chain.ink}}; white-space: nowrap">{{sw.prog}}</span></div>
+                  </sc-if>
+                </div>
+                <button type="button" onClick="{{sw.edit}}" aria-label="{{sw.editAria}}" title="Sửa" style="width: 36px; height: 36px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #D5D9CF; background: #FFFFFF; color: #3F4A45; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg></button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{isT4}}" hint-placeholder-val="{{ true }}">
+        <div class="fadeup" style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 13px; color: #56625C">{{dayShortLabel}}</div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: {{chain.soft}}">
+            <span style="flex: 1; font-size: 15.5px; font-weight: 600; line-height: 1.45">{{chain.today}}</span>
+            <span style="padding: 4px 10px; border-radius: 999px; background: {{chain.stBg}}; color: {{chain.stFg}}; font-size: 12.5px; font-weight: 700; white-space: nowrap">{{chain.status}}</span>
+          </div>
+          <button type="button" onClick="{{chain.action}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1.5px solid {{chain.color}}; background: transparent; color: {{chain.ink}}; font-size: 14.5px; font-weight: 600">{{chain.actionLabel}}</button>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px">
+    <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Tất cả hành trình</h2>
+    <button type="button" onClick="{{addYear}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: #1F3A32; color: #FFFFFF; font-size: 14.5px; font-weight: 600">+ Thêm mục tiêu</button>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px">
+    <sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
+      <article class="lift" style="position: relative; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start">
+          <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: {{g.ink}}">{{g.name}}</h3>
+          <span class="serif" style="font-size: 24px; font-weight: 600; color: {{g.ink}}">{{g.pctLabel}}</span>
+        </div>
+        <p class="serif" style="margin: 0; font-style: italic; font-size: 14.5px; line-height: 1.5; color: #3F4A45">“{{g.why}}”</p>
+        <svg viewBox="0 0 620 120" style="width: 100%; height: auto; display: block" aria-hidden="true">
+          <path d="M14 96 C 90 96, 110 36, 200 44 S 300 104, 390 80 S 500 20, 590 26" fill="none" stroke="#C3C9BD" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"></path>
+          <path d="M14 96 C 90 96, 110 36, 200 44 S 300 104, 390 80 S 500 20, 590 26" fill="none" stroke="{{g.color}}" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="{{g.dash}}"></path>
+          <circle cx="14" cy="96" r="8" fill="{{g.color}}"></circle>
+          <path d="M590 26 V2 L612 9 L590 16" fill="{{g.color}}" stroke="{{g.color}}" stroke-width="3" stroke-linejoin="round"></path>
+        </svg>
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13.5px; color: #3F4A45">
+          <span style="font-weight: 600">{{g.progress}}</span><span>Nhịp tuần {{g.weekLabel}}</span>
+        </div>
+        <button type="button" onClick="{{g.open}}" aria-label="Mở hành trình {{g.name}}" style="position: absolute; inset: 0; border: 0; border-radius: 20px; background: transparent"></button>
+      </article>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px">
+    <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Huy hiệu dọc đường</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px">
+    <sc-for list="{{badges}}" as="b" hint-placeholder-count="6">
+      <div title="{{b.title}}" class="card" style="border-radius: 18px; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+        <div style="width: 104px; height: 104px; border-radius: 50%; border: 2.5px dashed {{b.ring}}; display: flex; align-items: center; justify-content: center; transform: rotate({{b.rot}}); background: {{b.bg}}; box-sizing: border-box">
+          <div style="width: 82px; height: 82px; border-radius: 50%; border: 1.5px solid {{b.ring}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: {{b.ink}}; box-sizing: border-box">
+            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="{{b.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span style="font-size: 10.5px; font-weight: 700; letter-spacing: .06em">{{b.stamp}}</span>
+          </div>
+        </div>
+        <div style="font-size: 14.5px; font-weight: 700; color: #1F2B27">{{b.name}}</div>
+        <div style="font-size: 12.5px; line-height: 1.4; color: #56625C">{{b.sub}}</div>
+        <sc-if value="{{b.locked}}" hint-placeholder-val="{{ false }}">
+          <div style="width: 100%; height: 6px; border-radius: 999px; background: #E1E4DB; overflow: hidden"><div style="height: 100%; border-radius: 999px; width: {{b.pW}}; background: {{b.bar}}"></div></div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ========== CHI TIẾT MỤC TIÊU ========== -->
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div class="page" style="display: flex; flex-direction: column; gap: 24px">
+  <nav aria-label="Đường dẫn" style="display: flex; align-items: center; gap: 8px; font-size: 14.5px">
+    <button type="button" onClick="{{toGoals}}" style="min-height: 40px; padding: 0 4px; border: 0; background: transparent; color: #1D5E42; font-size: 14.5px; font-weight: 600; text-decoration: underline">Bản đồ 4 tầng</button>
+    <span aria-hidden="true" style="color: #8A948E">›</span>
+    <span aria-current="page" style="font-weight: 600; color: #1F2B27">{{dg.short}}</span>
+  </nav>
+  <section class="card" style="border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: {{dg.ink}}">{{dg.deadlineLabel}}</div>
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 34px">{{dg.name}}</h1>
+      </div>
+      <div style="text-align: right">
+        <div class="serif" style="font-size: 44px; font-weight: 600; line-height: 1; color: {{dg.ink}}">{{dg.pctLabel}}</div>
+        <div style="font-size: 14px; color: #56625C; margin-top: 6px">{{dg.progress}}</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 620 130" style="width: 100%; height: auto; display: block" role="img" aria-label="Con đường tới đỉnh: đã đi {{dg.pctLabel}}">
+      <path d="M0 130 L120 60 L200 100 L330 30 L450 95 L540 50 L620 80 L620 130 Z" fill="#E3E7DE"></path>
+      <path d="M14 106 C 90 106, 110 46, 200 54 S 300 114, 390 90 S 500 30, 590 36" fill="none" stroke="#C3C9BD" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 18"></path>
+      <path d="M14 106 C 90 106, 110 46, 200 54 S 300 114, 390 90 S 500 30, 590 36" fill="none" stroke="{{dg.color}}" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="{{dg.dash}}"></path>
+      <circle cx="14" cy="106" r="9" fill="{{dg.color}}"></circle>
+      <path d="M590 36 V8 L614 15 L590 22" fill="{{dg.color}}" stroke="{{dg.color}}" stroke-width="3" stroke-linejoin="round"></path>
+    </svg>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><div style="font-size: 15px; font-weight: 600; color: #3F4A45">{{dg.remain}}</div>
+      <sc-if value="{{dg.isDoneKind}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{dg.toggleDone}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; border: 1.5px solid {{dg.color}}; background: {{dg.doneBg}}; color: {{dg.doneFg}}; font-size: 14.5px; font-weight: 600">{{dg.doneBtn}}</button></sc-if>
+      <span style="flex: 1"></span><button type="button" onClick="{{dg.edit}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
+  </section>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <div style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <section style="background: {{dg.soft}}; border-radius: 20px; padding: 26px 28px">
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: {{dg.ink}}; margin-bottom: 10px">Vì sao</div>
+        <p class="serif" style="margin: 0; font-style: italic; font-size: 24px; line-height: 1.45">“{{dg.why}}”</p>
+      </section>
+      <section class="card" style="border-radius: 20px; padding: 24px 28px">
+        <h2 class="serif" style="margin: 0 0 14px; font-weight: 600; font-size: 22px">Những bước gần đây</h2>
+        <sc-if value="{{recentEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14.5px; color: #56625C">Chưa có bước nào.</div></sc-if>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{recent}}" as="r" hint-placeholder-count="3">
+            <li style="display: flex; gap: 14px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid #E6E8E2">
+              <span style="flex: 0 0 96px; font-size: 13px; font-weight: 600; color: #56625C">{{r.when}}</span>
+              <span style="flex: 1; font-size: 15px; line-height: 1.45">{{r.text}}</span>
+              <span style="font-size: 13px; font-weight: 600; color: {{dg.ink}}">{{r.amount}}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <button type="button" onClick="{{openDetail}}" style="margin-top: 16px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: {{dg.ink}}; color: #FFFFFF; font-size: 15px; font-weight: 600">+ Ghi một bước cho mục tiêu này</button>
+      </section>
+    </div>
+    <div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <section class="card" style="border-radius: 20px; padding: 24px">
+        <h2 class="serif" style="margin: 0 0 6px; font-weight: 600; font-size: 22px">Nhịp tuần này</h2>
+        <div style="display: flex; gap: 8px; align-items: center">
+          <sc-for list="{{dg.dots}}" as="d" hint-placeholder-count="5"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{d.bg}}"></span></sc-for>
+          <span style="margin-left: 8px; font-size: 15px; font-weight: 600">{{dg.weekLabel}}</span>
+        </div>
+      </section>
+      <section class="card" style="border-radius: 20px; padding: 24px">
+        <h2 class="serif" style="margin: 0 0 14px; font-weight: 600; font-size: 22px">Các trạm dừng chân</h2>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{milestones}}" as="m" hint-placeholder-count="4">
+            <li style="display: flex; gap: 12px; align-items: center; font-size: 14.5px">
+              <button type="button" onClick="{{m.toggle}}" disabled="{{m.fixed}}" aria-pressed="{{m.done}}" aria-label="{{m.aria}}" style="flex: 0 0 30px; height: 30px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{m.bg}}; border: 2px solid {{m.border}}; opacity: 1">
+                <sc-if value="{{m.done}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+              </button>
+              <span style="color: {{m.fg}}">{{m.t}}</span>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ========== SỔ CÂU NÓI ========== -->
+<sc-if value="{{isQuotes}}" hint-placeholder-val="{{ false }}">
+<div class="page" style="display: flex; flex-direction: column; gap: 22px">
+  <header style="display: flex; flex-direction: column; gap: 6px">
+    <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 34px; line-height: 1.25">Sổ câu nói</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4A45; max-width: 720px">{{qCount}} câu song ngữ</p>
+  </header>
+  <div role="group" aria-label="Lọc câu nói" style="display: flex; flex-wrap: wrap; gap: 8px">
+    <sc-for list="{{qFilters}}" as="f" hint-placeholder-count="8">
+      <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 14px; font-weight: 600">{{f.label}} <span style="opacity: .75; font-weight: 500">{{f.count}}</span></button>
+    </sc-for>
+  </div>
+  <sc-if value="{{qEmpty}}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 28px; border-radius: 18px; border: 1.5px dashed #C9CFC3; text-align: center; font-size: 15px; color: #56625C">Chưa có câu nào.</div>
+  </sc-if>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
+    <sc-for list="{{qList}}" as="q" hint-placeholder-count="6">
+      <article class="card" style="border-top: 4px solid {{q.catColor}}; border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+          <span style="font-size: 12px; font-weight: 700; color: {{q.catInk}}">{{q.catLabel}}</span>
+          <sc-if value="{{q.noSrc}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 9px; border-radius: 999px; background: #F8E3D7; color: #9A3F15; font-size: 12px; font-weight: 700">Chưa có nguồn</span></sc-if>
+          <button type="button" onClick="{{q.toggleSave}}" aria-pressed="{{q.saved}}" aria-label="{{q.saveAria}}" style="margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #E3C3BC; background: {{q.heartBg}}; display: flex; align-items: center; justify-content: center; padding: 0">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C 5 15.5 2.5 12 2.5 8.5 A 4.8 4.8 0 0 1 12 6.6 A 4.8 4.8 0 0 1 21.5 8.5 C 21.5 12 19 15.5 12 20.5 Z" fill="{{q.heartFill}}" stroke="#C0503F" stroke-width="2" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+        <p class="serif" lang="en" style="margin: 0; font-size: 18px; line-height: 1.45; font-style: italic; color: #1F2B27">“{{q.pre}}<sc-if value="{{q.hasWord}}" hint-placeholder-val="{{ true }}"><mark class="w">{{q.word}}</mark></sc-if>{{q.post}}”</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: #3F4A45">{{q.vi}}</p>
+        <div title="{{q.note}}" style="font-size: 13.5px; font-weight: 700; color: #1F2B27">— {{q.byLine}}</div>
+        <sc-if value="{{q.hasWord}}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top: auto; padding-top: 8px; border-top: 1px dashed #D5D9CF; font-size: 13.5px; color: #3F4A45"><b lang="en" style="color: #7A4A12">{{q.word}}</b> · {{q.wv}}</div>
+        </sc-if>
+      </article>
+    </sc-for>
+  </div>
+
+  <section aria-labelledby="addq-h" style="background: #FFFDF6; border: 1px solid #E6DCC3; border-radius: 20px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+    <h2 id="addq-h" class="serif" style="margin: 0; font-weight: 600; font-size: 21px">Thêm câu của bạn</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Tiếng Anh<input type="text" value="{{qd.en}}" onChange="{{onQEn}}" placeholder="Small steps every day." style="min-height: 44px; padding: 0 12px; border: 1.5px solid #D9C39A; border-radius: 12px; font-size: 15px; font-weight: 400; background: #FFFFFF"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Tiếng Việt<input type="text" value="{{qd.vi}}" onChange="{{onQVi}}" placeholder="Mỗi ngày một bước nhỏ." style="min-height: 44px; padding: 0 12px; border: 1.5px solid #D9C39A; border-radius: 12px; font-size: 15px; font-weight: 400; background: #FFFFFF"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Nguồn<input type="text" value="{{qd.by}}" onChange="{{onQBy}}" placeholder="Tên người, sách, hoặc để trống" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #D9C39A; border-radius: 12px; font-size: 15px; font-weight: 400; background: #FFFFFF"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Từ muốn nhớ<input type="text" value="{{qd.w}}" onChange="{{onQW}}" placeholder="steps" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #D9C39A; border-radius: 12px; font-size: 15px; font-weight: 400; background: #FFFFFF"></label>
+    </div>
+    <div role="group" aria-label="Chọn nhóm cho câu nói" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+      <span style="font-size: 14px; font-weight: 600; margin-right: 4px">Nhóm</span>
+      <sc-for list="{{qCatPick}}" as="c" hint-placeholder-count="5">
+        <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 14px; font-weight: 600">{{c.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+      <button type="button" onClick="{{addQuote}}" disabled="{{cantAddQ}}" style="min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #1F3A32; color: #FFFFFF; font-size: 15px; font-weight: 600">Thêm vào sổ</button>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!-- ========== NHÌN LẠI ========== -->
+<sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}">
+<div class="page" style="display: flex; flex-direction: column; gap: 24px">
+  <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="font-size: 14px; color: #56625C">{{reviewSub}}</div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button type="button" onClick="{{revPrev}}" aria-label="Kỳ trước" style="width: 40px; height: 40px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 34px">{{reviewTitle}}</h1>
+        <button type="button" onClick="{{revNext}}" disabled="{{revAtNow}}" aria-label="Kỳ sau" style="width: 40px; height: 40px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </div>
+    </div>
+    <div role="group" aria-label="Chọn khoảng nhìn lại" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #E1E4DB">
+      <sc-for list="{{reviewTabs}}" as="t" hint-placeholder-count="2">
+        <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 44px; padding: 0 22px; border: 0; border-radius: 11px; font-size: 15px; font-weight: 600; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+      <div class="card" style="border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
+        <div style="font-size: 13px; font-weight: 600; color: #56625C">{{k.label}}</div>
+        <div class="serif" style="font-size: 30px; font-weight: 600; line-height: 1.15">{{k.value}}</div>
+        <div style="font-size: 13px; color: #3F4A45">{{k.sub}}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <section style="background: #1F3A32; color: #F3F5F1; border-radius: 20px; padding: 22px 26px">
+    <h2 class="serif" style="margin: 0 0 12px; font-weight: 600; font-size: 22px">Nhận xét</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+      <sc-if value="{{insightsEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; line-height: 1.5; color: #C9D6CF">Ghi thêm vài ngày để Lối nhận ra nhịp của bạn.</div></sc-if>
+      <sc-for list="{{insights}}" as="i" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 14px; background: #2A4A40">
+          <div style="font-size: 12.5px; font-weight: 700; color: #E8A86B; letter-spacing: .03em; text-transform: uppercase">{{i.tag}}</div>
+          <div style="font-size: 15px; line-height: 1.5">{{i.text}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <sc-if value="{{isWeekTab}}" hint-placeholder-val="{{ true }}">
+  <div style="display: flex; flex-direction: column; gap: 24px">
+    <sc-if value="{{revEmpty}}" hint-placeholder-val="{{ false }}">
+    <section class="card" style="border-radius: 20px; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+      <svg width="120" height="64" viewBox="0 0 120 64" aria-hidden="true"><path d="M4 60 L40 18 L58 38 L74 22 L116 60 Z" fill="#DDEFE6"></path><path d="M40 18 L48 27 L40 25 L33 26 Z" fill="#FFFFFF"></path><path d="M14 58 Q40 50 58 52 T104 46" fill="none" stroke="#E8A86B" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"></path><circle cx="96" cy="14" r="7" fill="#F3D9A8"></circle></svg>
+      <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Chưa có ghi chép trong tuần này</h2>
+      <div style="font-size: 15px; color: #56625C">Tích chạy, học hoặc ghi nhanh một dòng, biểu đồ sẽ tự hiện.</div>
+    </section>
+    </sc-if>
+    <sc-if value="{{revHas}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+      <section style="flex: 1 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
+        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Ngày thường &amp; cuối tuần</h2>
+        <div style="display: flex; gap: 16px; font-size: 12.5px; color: #3F4A45; margin-bottom: 14px">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #1F3A32"></span>Ngày thường (T2–T6)</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #E8A86B"></span>Cuối tuần (T7–CN)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <sc-for list="{{split}}" as="r" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center">
+              <span style="font-size: 13.5px; font-weight: 600">{{r.short}}</span>
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <div title="{{r.wdTitle}}" style="display: flex; align-items: center; gap: 6px"><span style="height: 12px; border-radius: 0 4px 4px 0; background: #1F3A32; width: {{r.wdW}}"></span><span style="font-size: 12px; color: #3F4A45">{{r.wd}}</span></div>
+                <div title="{{r.weTitle}}" style="display: flex; align-items: center; gap: 6px"><span style="height: 12px; border-radius: 0 4px 4px 0; background: #E8A86B; width: {{r.weW}}"></span><span style="font-size: 12px; color: #3F4A45">{{r.we}}</span></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="flex: 1 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
+        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Khung giờ ghi chép</h2>
+        <div style="overflow-x: auto">
+          <div style="display: grid; grid-template-columns: 70px repeat(7, minmax(34px, 1fr)); gap: 4px; min-width: 380px; font-size: 12px">
+            <span></span>
+            <sc-for list="{{days}}" as="d" hint-placeholder-count="7"><span style="text-align: center; font-weight: 700; color: #3F4A45">{{d.short}}</span></sc-for>
+            <sc-for list="{{slotRows}}" as="s" hint-placeholder-count="5">
+              <span style="align-self: center; color: #3F4A45">{{s.label}}</span>
+              <sc-for list="{{s.cells}}" as="c" hint-placeholder-count="7"><span title="{{c.title}}" style="height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</span></sc-for>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; color: #56625C">Ít <span style="width: 16px; height: 10px; border-radius: 3px; background: #E1E4DB"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #C7E0D1"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #93C4A8"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #5FA582"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #277A56"></span> Nhiều</div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+      <section style="flex: 3 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
+        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Mục tiêu nào, ngày nào</h2>
+        <div style="overflow-x: auto">
+          <div style="display: grid; grid-template-columns: 100px repeat(7, minmax(34px, 1fr)); gap: 4px; min-width: 400px; font-size: 12.5px">
+            <span></span>
+            <sc-for list="{{days}}" as="d" hint-placeholder-count="7"><span style="text-align: center; font-weight: 700; color: #3F4A45">{{d.short}}</span></sc-for>
+            <sc-for list="{{heat}}" as="h" hint-placeholder-count="4">
+              <span style="align-self: center; font-weight: 600; display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{h.color}}"></span>{{h.short}}</span>
+              <sc-for list="{{h.cells}}" as="c" hint-placeholder-count="7"><span title="{{c.title}}" style="height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</span></sc-for>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+      <section style="flex: 2 1 320px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
+        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Năng lượng trong tuần</h2>
+        <div style="display: flex; align-items: flex-end; gap: 8px; height: 140px; border-bottom: 1px solid #C9CFC3">
+          <sc-for list="{{energyWeek}}" as="b" hint-placeholder-count="7">
+            <div title="{{b.title}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
+              <span style="font-size: 12px; font-weight: 600; color: #3F4A45">{{b.v}}</span>
+              <span style="width: 70%; border-radius: 4px 4px 0 0; height: {{b.h}}; background: {{b.bg}}"></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 6px">
+          <sc-for list="{{energyWeek}}" as="b" hint-placeholder-count="7"><span style="flex: 1; text-align: center; font-size: 12px; color: #3F4A45">{{b.short}}<br><span style="color: #9A3F15; font-weight: 700">{{b.runMark}}</span></span></sc-for>
+        </div>
+        <div style="display: flex; gap: 14px; margin-top: 10px; font-size: 12px; color: #3F4A45">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #D9622B"></span>Ngày có chạy sáng</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #9AA59F"></span>Ngày không chạy</span>
+        </div>
+      </section>
+    </div>
+
+    </sc-if>
+
+    <sc-if value="{{showPlan}}" hint-placeholder-val="{{ true }}">
+    <section style="background: #F6E7C8; border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px">
+      <div>
+        <div style="font-size: 13px; font-weight: 700; color: #7A4A12; letter-spacing: .03em; text-transform: uppercase">Sáng Chủ nhật · lên kế hoạch</div>
+        <h2 class="serif" style="margin: 4px 0 0; font-weight: 600; font-size: 24px; color: #2B2113">Tuần tới: {{planNextLabel}}</h2>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="font-size: 15px; font-weight: 600; color: #2B2113">Chạy sáng ngày thường</span>
+          <button type="button" onClick="{{runsDown}}" aria-label="Bớt 1 buổi chạy" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #FFFFFF; font-size: 18px; color: #1F2B27">−</button>
+          <span style="min-width: 64px; text-align: center; font-size: 17px; font-weight: 700; color: #2B2113">{{planRuns}} buổi</span>
+          <button type="button" onClick="{{runsUp}}" aria-label="Thêm 1 buổi chạy" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #FFFFFF; font-size: 18px; color: #1F2B27">+</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="font-size: 15px; font-weight: 600; color: #2B2113">Tối học IELTS</span>
+          <button type="button" onClick="{{ieDown}}" aria-label="Bớt 1 tối học" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #FFFFFF; font-size: 18px; color: #1F2B27">−</button>
+          <span style="min-width: 56px; text-align: center; font-size: 17px; font-weight: 700; color: #2B2113">{{ieltsTarget}} tối</span>
+          <button type="button" onClick="{{ieUp}}" aria-label="Thêm 1 tối học" style="width: 44px; height: 44px; border: 0; border-radius: 12px; background: #FFFFFF; font-size: 18px; color: #1F2B27">+</button>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 15px; font-weight: 600; color: #2B2113">Kỹ năng IELTS ưu tiên tuần tới</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{focusOpts}}" as="o" hint-placeholder-count="5">
+            <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 15px; font-weight: 600; color: #2B2113">Cuối tuần sẽ dành cho (chọn tối đa 3) · đã chọn {{planCount}}/3</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{planOptions}}" as="o" hint-placeholder-count="6">
+            <button type="button" onClick="{{o.toggle}}" aria-pressed="{{o.on}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #2B2113">Điều gì giúp tôi giữ nhịp?<textarea rows="2" value="{{planNote0}}" onChange="{{onPlanNote0}}" style="resize: vertical; padding: 10px 12px; border: 1px solid #D9C39A; border-radius: 12px; font-size: 14.5px; font-weight: 400; background: #FFFDF8"></textarea></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #2B2113">Điều gì đã cản bước tôi?<textarea rows="2" value="{{planNote1}}" onChange="{{onPlanNote1}}" style="resize: vertical; padding: 10px 12px; border: 1px solid #D9C39A; border-radius: 12px; font-size: 14.5px; font-weight: 400; background: #FFFDF8"></textarea></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #2B2113">Bước nhỏ nhất cho sáng thứ Hai?<textarea rows="2" value="{{planNote2}}" onChange="{{onPlanNote2}}" style="resize: vertical; padding: 10px 12px; border: 1px solid #D9C39A; border-radius: 12px; font-size: 14.5px; font-weight: 400; background: #FFFDF8"></textarea></label>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+        <button type="button" onClick="{{savePlan}}" style="min-height: 50px; padding: 0 22px; border: 0; border-radius: 14px; background: #1F3A32; color: #FFFFFF; font-size: 15px; font-weight: 700">Lưu kế hoạch tuần</button>
+        <sc-if value="{{planSaved}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 14px; font-weight: 600; color: #1D5E42">✓ Đã lưu</span></sc-if>
+      </div>
+    </section>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{isMonthTab}}" hint-placeholder-val="{{ false }}">
+  <div style="display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+      <section style="flex: 1 1 380px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
+        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Lịch ghi chép {{monthName}}</h2>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; font-size: 12px">
+          <sc-for list="{{days}}" as="d" hint-placeholder-count="7"><span style="text-align: center; font-weight: 700; color: #3F4A45; padding: 2px 0; border-radius: 4px; background: {{d.headBg}}">{{d.short}}</span></sc-for>
+          <sc-for list="{{calendar}}" as="c" hint-placeholder-count="35"><span title="{{c.title}}" style="aspect-ratio: 1 / 1; border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; background: {{c.bg}}; color: {{c.fg}}; visibility: {{c.vis}}"><span style="font-size: 10.5px; opacity: .8">{{c.day}}</span><span style="font-weight: 700; font-size: 13px">{{c.label}}</span></span></sc-for>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; color: #56625C">Ít <span style="width: 16px; height: 10px; border-radius: 3px; background: #E1E4DB"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #C7E0D1"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #93C4A8"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #5FA582"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #277A56"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #1D5E42"></span> Nhiều</div>
+      </section>
+      <section style="flex: 1 1 380px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column">
+        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Giờ học IELTS 8 tuần gần đây</h2>
+        <sc-if value="{{trendEmpty}}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: 12px; font-size: 13.5px; color: #56625C">Chưa có buổi học nào.</div></sc-if>
+        <div style="position: relative; flex: 1; min-height: 170px; display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid #C9CFC3">
+          <span style="position: absolute; left: 0; right: 0; bottom: {{trendAvgPos}}; border-top: 1.5px dashed #56625C; visibility: {{trendAvgVis}}"></span>
+          <sc-for list="{{trend}}" as="t" hint-placeholder-count="8">
+            <div title="{{t.title}}" style="flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px">
+              <span style="font-size: 12px; font-weight: 700; color: #1F2B27; visibility: {{t.labelVis}}">{{t.val}} giờ</span>
+              <span style="width: 70%; border-radius: 4px 4px 0 0; height: {{t.h}}; background: #3A6FC4"></span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 6px">
+          <sc-for list="{{trend}}" as="t" hint-placeholder-count="8"><span style="flex: 1; text-align: center; font-size: 11px; color: #3F4A45">{{t.label}}</span></sc-for>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="border-radius: 20px; padding: 24px 26px">
+      <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Tiến độ trong tháng</h2>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <sc-for list="{{monthGoals}}" as="m" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 130px; gap: 12px; align-items: center" title="{{m.title}}">
+            <span style="font-size: 14px; font-weight: 600">{{m.short}}</span>
+            <span style="height: 14px; border-radius: 999px; background: #E1E4DB; display: flex; overflow: hidden">
+              <span style="height: 100%; width: {{m.startW}}; background: {{m.soft}}"></span>
+              <span style="height: 100%; width: {{m.gainW}}; background: {{m.color}}; border-left: 2px solid #FBFBF7"></span>
+            </span>
+            <span style="font-size: 13px; color: #3F4A45"><b style="color: #1F2B27">{{m.endLabel}}</b> ({{m.gainLabel}})</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="background: #F6E7C8; border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 14px">
+      <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 24px; color: #2B2113">{{monthNextLabel}}, mình sẽ…</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #2B2113">Giữ lại điều gì?<textarea rows="3" value="{{monthNote0}}" onChange="{{onMonthNote0}}" style="resize: vertical; padding: 10px 12px; border: 1px solid #D9C39A; border-radius: 12px; font-size: 14.5px; font-weight: 400; background: #FFFDF8"></textarea></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #2B2113">Bớt đi điều gì?<textarea rows="3" value="{{monthNote1}}" onChange="{{onMonthNote1}}" style="resize: vertical; padding: 10px 12px; border: 1px solid #D9C39A; border-radius: 12px; font-size: 14.5px; font-weight: 400; background: #FFFDF8"></textarea></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #2B2113">Thử điều gì mới?<textarea rows="3" value="{{monthNote2}}" onChange="{{onMonthNote2}}" style="resize: vertical; padding: 10px 12px; border: 1px solid #D9C39A; border-radius: 12px; font-size: 14.5px; font-weight: 400; background: #FFFDF8"></textarea></label>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+</div>
+</sc-if>
+
+</div>
+</main>
+
+<!-- ========== NÚT GHI NHANH ========== -->
+<sc-if value="{{showFab}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="lift" onClick="{{openBlank}}" style="position: fixed; right: 28px; bottom: 28px; z-index: 15; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 22px 0 18px; border: 0; border-radius: 999px; background: #E8A86B; color: #1F2B27; font-size: 15px; font-weight: 700; box-shadow: 0 10px 24px rgba(31, 43, 39, 0.25)">
+  <svg width="20" height="20" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>Ghi nhanh
+</button>
+</sc-if>
+
+<!-- ========== ĂN MỪNG ========== -->
+<sc-if value="{{hasCel}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" class="toast" style="position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 0); z-index: 20; width: min(460px, calc(100vw - 32px))">
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: -110px; height: 120px; pointer-events: none">
+    <sc-for list="{{confetti}}" as="c" hint-placeholder-count="18">
+      <span class="cf" style="position: absolute; top: 0; left: {{c.x}}; width: {{c.w}}; height: {{c.h}}; border-radius: {{c.r}}; background: {{c.c}}; animation-delay: {{c.d}}"></span>
+    </sc-for>
+  </div>
+  <div style="background: #1F2B27; color: #F3F5F1; border-radius: 18px; padding: 16px 14px 16px 18px; display: flex; gap: 14px; align-items: center; box-shadow: 0 14px 34px rgba(20, 32, 28, 0.3)">
+    <svg class="drop" width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="39" rx="14" ry="3" fill="#000000" opacity="0.3"></ellipse><path d="M8 30 C6 20 14 12 23 12 C32 12 38 19 36 28 C35 34 28 36 21 36 C14 36 9 35 8 30 Z" fill="{{cel.color}}"></path><path d="M15 20 C18 17 22 16 26 17" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+    <div style="flex: 1; min-width: 0">
+      <div style="font-weight: 700; font-size: 15.5px; line-height: 1.35">{{cel.title}}</div>
+      <div style="font-size: 13.5px; line-height: 1.45; color: #C9D6CF; margin-top: 3px"><b lang="en" style="color: #E8A86B">{{cel.en}}</b> {{cel.vi}}. {{cel.extra}}</div>
+    </div>
+    <button type="button" onClick="{{closeCel}}" aria-label="Đóng lời chúc mừng" style="width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: transparent; color: #C9D6CF; padding: 0; display: flex; align-items: center; justify-content: center">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ========== SỬA IELTS (modal) ========== -->
+<sc-if value="{{iemOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(20, 32, 28, 0.5); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px 16px; box-sizing: border-box; z-index: 40; overflow-y: auto">
+  <div role="dialog" aria-modal="true" aria-labelledby="iem-title" class="fadeup" style="width: 100%; max-width: 640px; background: #FBFBF7; border-radius: 22px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.25); border-top: 6px solid #3A6FC4">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h2 id="iem-title" class="serif" style="margin: 0; font-weight: 600; font-size: 24px">{{iem.title}}</h2>
+      <button type="button" onClick="{{iemClose}}" aria-label="Đóng" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #E6E8E2; font-size: 20px; color: #1F2B27">×</button>
+    </div>
+    <sc-if value="{{iem.isExam}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 14px">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Ngày thi<input type="date" value="{{iem.exam}}" onChange="{{iemExam}}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box; width: 200px"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Band mục tiêu<input type="number" min="4" max="9" step="0.5" value="{{iem.goal}}" onChange="{{iemGoal}}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box; width: 140px"></label>
+      </div>
+    </sc-if>
+    <sc-if value="{{iem.isBands}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: 80px 120px 120px; gap: 10px 14px; align-items: center">
+        <span></span><span style="font-size: 13.5px; font-weight: 600">Hiện tại</span><span style="font-size: 13.5px; font-weight: 600">Cần đạt</span>
+        <sc-for list="{{iem.bands}}" as="bb" hint-placeholder-count="4">
+          <span style="font-size: 15px; font-weight: 700">{{bb.skill}}</span>
+          <input type="number" min="0" max="9" step="0.5" value="{{bb.now}}" onChange="{{bb.onNow}}" aria-label="{{bb.skill}} hiện tại" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box">
+          <input type="number" min="0" max="9" step="0.5" value="{{bb.target}}" onChange="{{bb.onTarget}}" aria-label="{{bb.skill}} cần đạt" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box">
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{iem.isMocks}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{iem.mocks}}" as="mk" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #EEF3FB">
+            <span style="flex: 1; font-size: 15px">{{mk.d}}</span><b style="font-size: 16px">{{mk.v}}</b>
+            <button type="button" onClick="{{mk.del}}" aria-label="Xoá lần thi {{mk.d}}" style="width: 36px; height: 36px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #E3C3BC; background: #FFFFFF; color: #8E2F22; font-size: 16px">×</button>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Ngày thi thử<input type="date" value="{{iem.mDate}}" onChange="{{iemMDate}}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box; width: 200px"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600">Band tổng<input type="number" min="0" max="9" step="0.5" value="{{iem.mVal}}" onChange="{{iemMVal}}" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box; width: 120px"></label>
+        <button type="button" onClick="{{iemAddMock}}" disabled="{{iem.cantAddMock}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #234E91; color: #FFFFFF; font-size: 14.5px; font-weight: 600">+ Thêm</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{iem.isPlan}}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: 34px 110px minmax(0, 1fr) 84px; gap: 8px 10px; align-items: center">
+        <span></span><span style="font-size: 13.5px; font-weight: 600">Kỹ năng</span><span style="font-size: 13.5px; font-weight: 600">Việc cần làm</span><span style="font-size: 13.5px; font-weight: 600">Phút</span>
+        <sc-for list="{{iem.plan}}" as="pr" hint-placeholder-count="7">
+          <span style="font-size: 13.5px; font-weight: 700">{{pr.day}}</span>
+          <input type="text" value="{{pr.skill}}" onChange="{{pr.onSkill}}" aria-label="{{pr.day}} kỹ năng" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box">
+          <input type="text" value="{{pr.task}}" onChange="{{pr.onTask}}" aria-label="{{pr.day}} việc cần làm" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box">
+          <input type="number" min="0" step="5" value="{{pr.min}}" onChange="{{pr.onMin}}" aria-label="{{pr.day}} số phút" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box">
+        </sc-for>
+      </div>
+      <div style="font-size: 13px; color: #56625C">Đặt 0 phút cho tối nghỉ.</div>
+    </sc-if>
+    <sc-if value="{{iem.isErrors}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{iem.errors}}" as="ee" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 12px; background: #EEF3FB">
+            <span style="flex: 1; font-size: 14.5px"><b>{{ee.skill}}:</b> {{ee.text}}</span>
+            <button type="button" onClick="{{ee.del}}" aria-label="Xoá lỗi này" style="width: 36px; height: 36px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #E3C3BC; background: #FFFFFF; color: #8E2F22; font-size: 16px">×</button>
+          </div>
+        </sc-for>
+      </div>
+      <div role="group" aria-label="Kỹ năng" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{iem.eSkills}}" as="es" hint-placeholder-count="5">
+          <button type="button" onClick="{{es.pick}}" aria-pressed="{{es.pressed}}" style="min-height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1.5px solid {{es.border}}; background: {{es.bg}}; color: {{es.fg}}">{{es.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <input type="text" value="{{iem.eText}}" onChange="{{iemEText}}" placeholder="Ví dụ: quên mạo từ a/the" aria-label="Mô tả lỗi" style="min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 15px; background: #FFFFFF; box-sizing: border-box; flex: 1">
+        <button type="button" onClick="{{iemAddErr}}" disabled="{{iem.cantAddErr}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #234E91; color: #FFFFFF; font-size: 14.5px; font-weight: 600">+ Thêm</button>
+      </div>
+    </sc-if>
+    <div style="display: flex; justify-content: flex-end; gap: 10px">
+      <button type="button" onClick="{{iemClose}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #E6E8E2; color: #1F2B27; font-size: 15px; font-weight: 600">Hủy</button>
+      <button type="button" onClick="{{iemSave}}" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 12px; background: #1F3A32; color: #FFFFFF; font-size: 15px; font-weight: 600">Lưu</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ========== SỬA MỤC TIÊU (modal) ========== -->
+<sc-if value="{{geOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(20, 32, 28, 0.5); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px 16px; box-sizing: border-box; z-index: 40; overflow-y: auto">
+  <div role="dialog" aria-modal="true" aria-labelledby="ge-title" class="fadeup" style="width: 100%; max-width: 560px; background: #FBFBF7; border-radius: 22px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.25); border-top: 6px solid {{gx.accent}}">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h2 id="ge-title" class="serif" style="margin: 0; font-weight: 600; font-size: 24px">{{gx.title}}</h2>
+      <button type="button" onClick="{{geClose}}" aria-label="Đóng" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #E6E8E2; font-size: 20px; color: #1F2B27">×</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="ge-name" style="font-size: 14px; font-weight: 600">Tên</label>
+      <input id="ge-name" type="text" value="{{gx.name}}" onChange="{{geName}}" placeholder="Ví dụ: Đọc 24 cuốn sách" style="min-height: 46px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF; box-sizing: border-box">
+    </div>
+    <sc-if value="{{gx.showTier}}" hint-placeholder-val="{{ true }}">
+      <div role="group" aria-label="Tầng" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <span style="font-size: 14px; font-weight: 600; margin-right: 4px">Tầng</span>
+        <sc-for list="{{geTierOpts}}" as="et" hint-placeholder-count="3">
+          <button type="button" onClick="{{et.pick}}" aria-pressed="{{et.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1.5px solid {{et.border}}; background: {{et.bg}}; color: {{et.fg}}">{{et.label}}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{gx.showParent}}" hint-placeholder-val="{{ false }}">
+      <div role="group" aria-label="Thuộc mục tiêu năm" style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; font-weight: 600">Thuộc</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{geParentOpts}}" as="ep" hint-placeholder-count="4">
+            <button type="button" onClick="{{ep.pick}}" aria-pressed="{{ep.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1.5px solid {{ep.border}}; background: {{ep.bg}}; color: {{ep.fg}}">{{ep.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="ge-date" style="font-size: 14px; font-weight: 600">Hạn chót</label>
+      <input id="ge-date" type="date" value="{{gx.date}}" onChange="{{geDate}}" style="min-height: 46px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF; box-sizing: border-box; max-width: 220px">
+    </div>
+    <sc-if value="{{gx.showMeasure}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div role="group" aria-label="Cách đo tiến độ" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+          <span style="font-size: 14px; font-weight: 600; margin-right: 4px">Đo bằng</span>
+          <sc-for list="{{geMeasureOpts}}" as="em" hint-placeholder-count="2">
+            <button type="button" onClick="{{em.pick}}" aria-pressed="{{em.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1.5px solid {{em.border}}; background: {{em.bg}}; color: {{em.fg}}">{{em.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{gx.isCount}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+            <div style="display: flex; flex-direction: column; gap: 6px"><label for="ge-target" style="font-size: 14px; font-weight: 600">Đích</label><input id="ge-target" type="number" min="1" value="{{gx.target}}" onChange="{{geTarget}}" placeholder="24" style="min-height: 46px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF; box-sizing: border-box; width: 120px"></div>
+            <sc-if value="{{gx.showBase}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><label for="ge-base" style="font-size: 14px; font-weight: 600">{{gx.baseLabel}}</label><input id="ge-base" type="number" min="0" value="{{gx.base}}" onChange="{{geBase}}" style="min-height: 46px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF; box-sizing: border-box; width: 140px"></div></sc-if>
+            <div style="flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 6px"><label for="ge-unit" style="font-size: 14px; font-weight: 600">Đơn vị</label><input id="ge-unit" type="text" value="{{gx.unit}}" onChange="{{geUnit}}" placeholder="cuốn, trang, buổi…" style="min-height: 46px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF; box-sizing: border-box"></div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{gx.isYear}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="ge-why" style="font-size: 14px; font-weight: 600">Vì sao</label>
+        <input id="ge-why" type="text" value="{{gx.why}}" onChange="{{geWhy}}" placeholder="Một câu nhắc mình lý do" style="min-height: 46px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF; box-sizing: border-box">
+      </div>
+      <div role="group" aria-label="Màu" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <span style="font-size: 14px; font-weight: 600; margin-right: 4px">Màu</span>
+        <sc-for list="{{geColorOpts}}" as="ec" hint-placeholder-count="6">
+          <button type="button" onClick="{{ec.pick}}" aria-pressed="{{ec.pressed}}" aria-label="{{ec.label}}" style="width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 3px solid #FBFBF7; background: {{ec.bg}}; box-shadow: 0 0 0 2.5px {{ec.ring}}"></button>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <sc-if value="{{gx.canDelete}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{geDelete}}" style="min-height: 46px; padding: 0 16px; border: 1.5px solid #D98A7A; border-radius: 12px; background: transparent; color: #8E2F22; font-size: 15px; font-weight: 600">Xoá</button>
+      </sc-if>
+      <span style="flex: 1"></span>
+      <button type="button" onClick="{{geClose}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #E6E8E2; color: #1F2B27; font-size: 15px; font-weight: 600">Hủy</button>
+      <button type="button" onClick="{{geSave}}" disabled="{{gx.cantSave}}" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 12px; background: #1F3A32; color: #FFFFFF; font-size: 15px; font-weight: 600">Lưu</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ========== GHI NHANH (modal) ========== -->
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(20, 32, 28, 0.5); display: flex; align-items: flex-start; justify-content: center; padding: 8vh 16px 16px; box-sizing: border-box; z-index: 40; overflow-y: auto">
+  <div role="dialog" aria-modal="true" aria-labelledby="cap-title" style="width: 100%; max-width: 560px; background: #FBFBF7; border-radius: 22px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.25)">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h2 id="cap-title" class="serif" style="margin: 0; font-weight: 600; font-size: 24px">Bạn vừa làm gì?</h2>
+      <button type="button" onClick="{{close}}" aria-label="Đóng" style="width: 44px; height: 44px; border: 0; border-radius: 50%; background: #E6E8E2; font-size: 20px; color: #1F2B27">×</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="cap-text" style="font-size: 14px; font-weight: 600">Mô tả ngắn</label>
+      <input id="cap-text" type="text" value="{{draftText}}" onChange="{{onText}}" placeholder="Ví dụ: Đọc 30 trang, luyện nói IELTS 30 phút…" style="min-height: 48px; padding: 0 14px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF">
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-size: 14px; font-weight: 600">Góp sức cho hành trình</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+          <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1.5px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{showAmount}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <label for="cap-amt" style="font-size: 14px; font-weight: 600">{{amountLabel}}</label>
+        <input id="cap-amt" type="number" min="0" value="{{draftAmount}}" onChange="{{onAmount}}" style="width: 110px; min-height: 44px; padding: 0 12px; border: 1.5px solid #7F8A80; border-radius: 12px; font-size: 16px; background: #FFFFFF">
+      </div>
+    </sc-if>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+      <span style="font-size: 14px; font-weight: 600; margin-right: 4px">Năng lượng</span>
+      <sc-for list="{{moodOpts}}" as="o" hint-placeholder-count="5">
+        <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" aria-label="Năng lượng {{o.v}} trên 5" style="width: 44px; height: 44px; border-radius: 50%; font-size: 15px; font-weight: 600; border: 1.5px solid #7F8A80; background: {{o.bg}}; color: {{o.fg}}">{{o.v}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap">
+      <button type="button" onClick="{{close}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #E6E8E2; color: #1F2B27; font-size: 15px; font-weight: 600">Hủy</button>
+      <button type="button" onClick="{{save}}" disabled="{{cantSave}}" style="min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #1F3A32; color: #FFFFFF; font-size: 15px; font-weight: 600">Lát viên đá này</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+
+</template>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="runtime.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
