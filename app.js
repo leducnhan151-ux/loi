@@ -1111,9 +1111,9 @@
     var streak = 0, streakEnd = null;
     for (var wk = 1; wk <= 4; wk++) {
       var wsI = range(addDays(mon, -7 * wk), 7).map(isoOf), st0 = stat(wsI);
-      if (st0.runs >= 3 && st0.ie >= 4) { streak++; if (!streakEnd) streakEnd = wsI[6]; } else break;
+      if (st0.runs >= 5 && st0.ie >= 4) { streak++; if (!streakEnd) streakEnd = wsI[6]; } else break;
     }
-    B.push({ name: '4 tuần giữ nhịp', icon: IC.wave, earned: streak >= 4, stamp: stampOf(streakEnd), color: '#1F3A32', soft: '#E1E4DB', sub: streak >= 4 ? 'Chạy và học đủ nhịp 4 tuần liền' : streak + '/4 tuần đủ nhịp (≥3 chạy, ≥4 học)', p: streak / 4, bar: '#2F8A63', rot: '6deg' });
+    B.push({ name: '4 tuần giữ nhịp', icon: IC.wave, earned: streak >= 4, stamp: stampOf(streakEnd), color: '#1F3A32', soft: '#E1E4DB', sub: streak >= 4 ? 'Chạy và học đủ nhịp 4 tuần liền' : streak + '/4 tuần đủ nhịp (≥5 chạy, ≥4 học)', p: streak / 4, bar: '#2F8A63', rot: '6deg' });
     if (gv.read && gv.read.kind === 'num') {
       var rd = crossDate('read', 1000);
       B.push({ name: 'Mọt sách 1.000 trang', icon: IC.book, earned: rd !== null, stamp: stampOf(rd), color: '#1D5E42', soft: '#DDEFE6', sub: rd !== null ? 'Đóng dấu ' + (rd ? vnDate(rd) : '') : fmt(gv.read.cur) + '/1.000 trang', p: Math.min(1, gv.read.cur / 1000), bar: '#2F8A63', rot: '-4deg' });
