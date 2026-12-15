@@ -7,7 +7,7 @@
 <title>Lối · Bản đồ sống (bản mẫu)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%231F3A32'/%3E%3Cpath d='M20 6 L24 20 L20 34 L16 20 Z' fill='%23E8A86B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{--pine:#1F3A32;--ink:#1F2B27;--paper:#F3EFE5;--sun:#E8A86B;--mono:'JetBrains Mono',ui-monospace,monospace;--serif:Lora,Georgia,serif;--sans:'Be Vietnam Pro',system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -45,7 +45,7 @@ button{font-family:inherit;cursor:pointer}
 #readout{font-family:var(--mono);font-size:11px;line-height:1.7;letter-spacing:.06em;color:#56625C;margin:10px 0 0 6px;white-space:pre}
 /* la bàn + cao độ kế */
 .nav{position:fixed;right:40px;top:32px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
-#compass{width:68px;height:68px;border-radius:50%;border:1px solid rgba(31,58,50,.35);background:rgba(255,253,248,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:0}
+#compass{width:96px;height:96px;border-radius:50%;border:1px solid rgba(31,58,50,.35);background:rgba(255,253,248,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:0}
 #compass svg{transition:transform .1s linear}
 #tiers{display:flex;flex-direction:column;gap:2px;border-right:2px solid rgba(31,58,50,.25);padding-right:0}
 #tiers button{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:40px;padding:0 16px 0 10px;border:0;background:transparent;color:#56625C;font-size:14px;font-weight:500;text-align:right;transition:color .3s}
@@ -91,13 +91,60 @@ button{font-family:inherit;cursor:pointer}
 #toast{position:fixed;left:50%;top:40px;transform:translate(-50%,-12px);opacity:0;z-index:9;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;transition:all .4s cubic-bezier(.2,.8,.2,1)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 /* vào trang */
-.brand,.nav,.chapter,.dock,.hint,.legend,.back{opacity:0;transform:translateY(14px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
-body.ready .brand,body.ready .nav,body.ready .chapter,body.ready .dock,body.ready .hint,body.ready .legend,body.ready .back{opacity:1;transform:none}
+.brand,.nav,.chapter,.dock,.hint,.legend,.back,#phase,#seal{opacity:0;transform:translateY(14px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+body.ready .brand,body.ready .nav,body.ready .chapter,body.ready .dock,body.ready .hint,body.ready .legend,body.ready .back,body.ready #phase{opacity:1;transform:none}body.ready #seal{opacity:.82;transform:none}
 body.ready .nav{transition-delay:.15s}body.ready .chapter{transition-delay:.35s}body.ready .dock{transition-delay:.55s}body.ready .legend,body.ready .hint{transition-delay:.8s}
 .hint{transform:translate(-50%,14px)}body.ready .hint{transform:translateX(-50%)}
 .legend{transform:translate(-50%,14px)}body.ready .legend{transform:translateX(-50%)}
+
+/* nhãn minh họa */
+#labels{opacity:0;transition:opacity 1s .4s}body.ready #labels{opacity:1}
+.lb.place{translate:-50% -50%;font-family:var(--serif);font-style:italic;font-weight:500;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#2E4A40;text-shadow:0 0 4px var(--paper),0 0 8px var(--paper),0 0 2px var(--paper)}
+.lb.place.water{color:#2C6470}.lb.place.sm{font-size:12px;letter-spacing:.2em}
+.lb.week em,.lb.cairn em{display:block;font-style:normal;margin-top:3px;color:#9A5A26;letter-spacing:.04em}
+.lb.cairn{translate:-50% -100%;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:rgba(255,253,248,.9);padding:6px 9px;border-radius:3px;border-left:3px solid #8D877A;box-shadow:0 6px 14px -8px rgba(31,43,39,.4)}
+.lb.note{font-family:'Patrick Hand',cursive;font-size:22px;line-height:1;color:#B5462A}
+.lb.note span{position:absolute;left:58px;top:-92px;white-space:nowrap;rotate:-3deg;text-shadow:0 0 6px var(--paper),0 0 3px var(--paper)}
+.lb.note svg{position:absolute;left:0;top:-70px;width:70px;height:70px;fill:none;stroke:#B5462A;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:150;stroke-dashoffset:150;transition:stroke-dashoffset 1s .25s cubic-bezier(.4,.1,.2,1)}
+.lb.note.on svg{stroke-dashoffset:0}
+.lb.note.ul svg{left:-70px;transform:scaleX(-1)}.lb.note.ul span{left:auto;right:58px;rotate:2deg}
+/* giờ trong ngày */
+#phase{position:fixed;left:40px;top:118px;z-index:5;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border-radius:999px;border:1px solid rgba(31,58,50,.2);background:rgba(255,253,248,.7);backdrop-filter:blur(6px);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+#phase i{font-style:normal;font-size:15px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--sun);color:var(--ink)}
+#phase small{color:#56625C;font-size:10px}#phase:hover{background:#fff}
+body[data-phase=dem] #phase i{background:#2B3A5C;color:#F3EFE5}
+/* con dấu hành trình */
+#seal{position:fixed;left:34px;top:170px;z-index:4;width:132px;height:132px;rotate:-11deg;pointer-events:none;mix-blend-mode:multiply;filter:url(#grunge)}
+#seal text{font-family:var(--mono);font-weight:600;fill:#C8502A}
+/* dấu đóng khi đánh dấu */
+#stampFx{position:fixed;left:50%;top:40%;z-index:9;pointer-events:none;opacity:0;--ink:#C8502A;mix-blend-mode:multiply;filter:url(#grunge)}
+#stampFx b{display:block;font-family:var(--mono);font-weight:700;font-size:46px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:4px solid var(--ink);border-radius:12px;padding:10px 26px 6px;outline:2px solid var(--ink);outline-offset:5px;white-space:nowrap}
+#stampFx small{display:block;text-align:center;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.34em;color:var(--ink);margin-top:12px}
+#stampFx.on{animation:stp 2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(2.6)}13%{opacity:.95;transform:translate(-50%,-50%) rotate(-8deg) scale(.95)}19%{transform:translate(-50%,-50%) rotate(-8deg) scale(1)}72%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+/* mở đầu kiểu phim */
+#intro{position:fixed;inset:0;z-index:20;pointer-events:none}
+#intro .bar{position:absolute;left:0;right:0;height:11vh;background:var(--pine);transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+#intro .bar.t{top:0}#intro .bar.b{bottom:0}
+#intro.out .bar.t{transform:translateY(-100%)}#intro.out .bar.b{transform:translateY(100%)}
+#intro .ttl{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;color:var(--pine);transition:opacity .9s,filter .9s}
+#intro .ttl>*{opacity:0;transform:translateY(30px)}
+#intro.on .ttl>*{animation:ttlIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+#intro.on .ttl>:nth-child(2){animation-delay:.15s}#intro.on .ttl>:nth-child(3){animation-delay:.4s}
+@keyframes ttlIn{to{opacity:1;transform:none}}
+#intro .k{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+#intro h2{margin:6px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(110px,14vw,200px);line-height:1;letter-spacing:-.04em;text-shadow:0 0 40px var(--paper),0 0 80px var(--paper)}
+#intro p{margin:4px 0 0;font-family:'Patrick Hand',cursive;font-size:30px;color:#B5462A;text-shadow:0 0 10px var(--paper)}
+#intro.fade .ttl{opacity:0;filter:blur(8px)}
+#skip{position:absolute;right:40px;bottom:3.6vh;pointer-events:auto;border:1px solid rgba(243,239,229,.4);background:transparent;color:#F3EFE5;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:999px}
+#skip:hover{background:rgba(243,239,229,.12)}
+#intro.out #skip{opacity:0;transition:opacity .3s}
+body[data-phase=dem] #tierName{-webkit-text-stroke-color:#F3EFE5;opacity:.75}
+body[data-phase=dem] .brand h1,body[data-phase=dem] .brand small,body[data-phase=dem] .back,body[data-phase=dem] .chapter .k,body[data-phase=dem] #readout,body[data-phase=dem] #tiers button{color:#F3EFE5;text-shadow:0 1px 8px rgba(20,30,50,.6)}
+body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{border-color:rgba(243,239,229,.35)}
+.lb.week{text-shadow:0 0 4px var(--paper),0 0 8px var(--paper)}
 @media (max-width:1180px){#card{right:36px;bottom:250px}.legend{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#stampFx.on{opacity:.9;transform:translate(-50%,-50%) rotate(-8deg)}}
 </style>
 </head>
 <body>
@@ -108,11 +155,16 @@ body.ready .nav{transition-delay:.15s}body.ready .chapter{transition-delay:.35s}
 
 <header class="brand"><h1>Lối</h1><small>Bản đồ hành trình · bản mẫu</small></header>
 <a class="back" href="../">← Về app hiện tại</a>
+<button id="phase" title="Bản đồ đổi màu theo giờ thật. Bấm để xem thử giờ khác."></button>
+<svg id="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealP" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+<circle cx="60" cy="60" r="56" fill="none" stroke="#C8502A" stroke-width="3"/><circle cx="60" cy="60" r="36" fill="none" stroke="#C8502A" stroke-width="1.5"/>
+<text font-size="9.4" letter-spacing="2.2"><textPath href="#sealP">LỐI · HÀNH TRÌNH <tspan id="yr"></tspan> · NGÀY ĐÃ ĐI ·</textPath></text>
+<text id="walked" x="60" y="66" text-anchor="middle" font-size="26">0</text><text x="60" y="80" text-anchor="middle" font-size="7.5" letter-spacing="1.5">NGÀY</text></svg>
 
 <div class="hint"><b>Kéo</b> để đi · <b>Cuộn</b> để lên/xuống tầng · <b>Shift + kéo</b> để xoay · phím <b>1–4</b></div>
 
 <nav class="nav" aria-label="Tầng">
-  <button id="compass" aria-label="Về hôm nay"><svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#1F3A32" stroke-opacity=".25"/><path d="M20 4 L24.5 20 L20 22 Z" fill="#D9622B"/><path d="M20 36 L15.5 20 L20 18 Z" fill="#1F3A32"/><text x="20" y="11.5" font-size="5" text-anchor="middle" fill="#1F3A32" font-family="monospace">B</text></svg></button>
+  <button id="compass" aria-label="Về hôm nay" title="Về hôm nay"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" id="rose"></svg></button>
   <div id="tiers"></div>
 </nav>
 
@@ -133,6 +185,23 @@ body.ready .nav{transition-delay:.15s}body.ready .chapter{transition-delay:.35s}
 
 <div id="card" role="dialog" aria-live="polite"></div>
 <div id="toast" role="status"></div>
+<div id="stampFx" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><div class="bar t"></div><div class="bar b"></div>
+  <div class="ttl"><div class="k">Bản đồ hành trình của bạn</div><h2>Lối</h2><p>42 ngày · 4 đỉnh núi · 1 con đường</p></div>
+  <button id="skip">Bỏ qua ›</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grunge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<script>
+(function(){var s=document.getElementById('rose'),N='http://www.w3.org/2000/svg',h='';
+h+='<circle cx="50" cy="50" r="48" fill="none" stroke="#1F3A32" stroke-opacity=".5"/><circle cx="50" cy="50" r="43" fill="none" stroke="#1F3A32" stroke-opacity=".3"/>';
+for(var i=0;i<72;i++){var a=i*5*Math.PI/180,r1=i%6?45.5:43.5,c=Math.cos(a),n=Math.sin(a);h+='<line x1="'+(50+c*r1).toFixed(2)+'" y1="'+(50+n*r1).toFixed(2)+'" x2="'+(50+c*48).toFixed(2)+'" y2="'+(50+n*48).toFixed(2)+'" stroke="#1F3A32" stroke-opacity=".45" stroke-width="'+(i%6?.5:1)+'"/>';}
+function pt(rot,len,w,c1,c2){return '<g transform="rotate('+rot+' 50 50)"><path d="M50 50 L50 '+(50-len)+' L'+(50-w)+' '+(50-w)+' Z" fill="'+c1+'"/><path d="M50 50 L50 '+(50-len)+' L'+(50+w)+' '+(50-w)+' Z" fill="'+c2+'"/></g>';}
+for(var k=0;k<8;k++)h+=pt(22.5+k*45,18,3,'#E8DCC4','#B9AC94');
+for(var k=0;k<4;k++)h+=pt(45+k*90,26,4.5,'#F3EFE5','#8C9A92');
+h+=pt(0,30,6,'#E8763A','#B5462A');h+=pt(90,30,6,'#F3EFE5','#1F3A32');h+=pt(180,30,6,'#F3EFE5','#1F3A32');h+=pt(270,30,6,'#F3EFE5','#1F3A32');
+h+='<circle cx="50" cy="50" r="3.2" fill="#1F3A32"/><circle cx="50" cy="50" r="1.3" fill="#E8A86B"/>';
+[['B',50,16.5,'#B5462A'],['Đ',85.5,52.7,'#1F3A32'],['N',50,89.5,'#1F3A32'],['T',14.5,52.7,'#1F3A32']].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="7.5" font-weight="700" text-anchor="middle" fill="'+t[3]+'" font-family="JetBrains Mono,monospace">'+t[0]+'</text>';});
+s.innerHTML=h;})();
+</script>
 <script src="mau.js"></script>
 </body>
 </html>
