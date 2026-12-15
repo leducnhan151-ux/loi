@@ -391,6 +391,20 @@ input[type=date]{font-family:inherit}
     </section>
 
     <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section style="background: linear-gradient(135deg, #FFEBD6 0%, #FBCB9F 100%); color: #3B1F0E; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+          <div style="font-size: 13px; font-weight: 700; color: #B44D1E; letter-spacing: .03em; text-transform: uppercase">{{weRunTitle}}</div>
+          <span style="padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); font-size: 13px; font-weight: 600; color: #7A3412">Tuần này {{runsWeek}}/{{runsWeekGoal}}</span>
+        </div>
+        <sc-if value="{{runPending}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" onClick="{{logRun}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #D9622B; color: #FFFFFF; font-size: 15px; font-weight: 700">✓ Đã chạy</button>
+            <button type="button" onClick="{{restRun}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hôm nay nghỉ</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{runDone}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="font-size: 15px; font-weight: 700">✓ {{runDoneLabel}}</div><button type="button" onClick="{{undoRun}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hoàn tác</button></div></sc-if>
+        <sc-if value="{{runRested}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="font-size: 15px; font-weight: 700">Hôm nay nghỉ chạy</div><button type="button" onClick="{{undoRun}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Đổi ý</button></div></sc-if>
+      </section>
       <section style="background: #1B355E; color: #F2F5FA; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
         <div style="font-size: 13px; font-weight: 700; color: #8FB3EA; letter-spacing: .03em; text-transform: uppercase">Buổi tối · {{eng.name}}</div>
         <div class="serif" style="font-size: 19px; line-height: 1.4">{{todayPlan.skill}}: {{todayPlan.task}}</div>

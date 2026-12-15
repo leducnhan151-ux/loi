@@ -331,7 +331,7 @@
   // mỗi phần tử: { iso, t, text, goalId, amount, src }
   function contribsOf(iso, rec, plan) {
     var out = [];
-    if (rec.run) out.push({ iso: iso, t: rec.run.t || '', text: wdOf(parseIso(iso)) === 5 ? 'Chạy dài cuối tuần' : 'Chạy bộ buổi sáng', goalId: 'run', amount: 1, src: 'run' });
+    if (rec.run) out.push({ iso: iso, t: runT(rec.run.t), text: wdOf(parseIso(iso)) === 5 ? 'Chạy dài cuối tuần' : 'Chạy bộ buổi sáng', goalId: 'run', amount: 1, src: 'run' });
     if (rec.ie) out.push({ iso: iso, t: rec.ie.t || '', text: 'IELTS · ' + (rec.ie.skill || plan[wdOf(parseIso(iso))].skill) + ' · ' + rec.ie.min + ' phút', goalId: 'eng', amount: 1, src: 'ie' });
     (rec.tasks || []).forEach(function (x) { if (x.done && x.goalId) out.push({ iso: iso, t: x.doneAt || '', text: x.text, goalId: x.goalId, amount: x.amount || 0, src: 'task' }); });
     (rec.entries || []).forEach(function (x) { if (x.goalId) out.push({ iso: iso, t: x.t || '', text: x.text, goalId: x.goalId, amount: x.amount || 0, src: 'entry' }); });
@@ -365,6 +365,8 @@
     var m = (rec.entries || []).filter(function (e) { return e.mood; }).map(function (e) { return e.mood; });
     return m.length ? m.reduce(function (a, b) { return a + b; }, 0) / m.length : 0;
   }
+  // Chạy bộ luôn là buổi sáng: nếu tích muộn thì không lấy giờ tích làm giờ chạy
+  function runT(t) { return t && t < '12:00' ? t : '06:30'; }
   function slotOf(t) {
     if (!t) return -1;
     var h = +t.slice(0, 2);
@@ -463,7 +465,7 @@
       var r = weekRecs[i], pl = PLAN[i];
       return {
         short: DSHORT[i], headBg: i === wd ? '#E8A86B' : (i >= 5 ? '#F6E7C8' : 'transparent'),
-        runTitle: DFULL[i] + ': ' + (r.run ? 'đã chạy lúc ' + r.run.t : (r.runRest ? 'nghỉ chạy' : 'chưa ghi')),
+        runTitle: DFULL[i] + ': ' + (r.run ? 'đã chạy' : (r.runRest ? 'nghỉ chạy' : 'chưa ghi')),
         ieTitle: DFULL[i] + ' · ' + pl.skill + ': ' + (r.ie ? 'đã học ' + r.ie.min + ' phút' : (pl.min ? 'chưa học' : 'ngày nghỉ học')),
         colBg: i === wd ? '#FCE6CF' : (i >= 5 ? '#F7F1E3' : 'transparent'), headFg: i === wd ? '#9A3F15' : '#3F4A45',
         runFill: r.run ? 'linear-gradient(135deg, #F08A4B, #D9622B)' : 'transparent', runLine: r.run ? '#D9622B' : '#AEB6AA', runStyle: r.run ? 'solid' : 'dashed', runCheck: r.run ? '#FFFFFF' : 'none',
@@ -502,12 +504,12 @@
 
     // ---------- cuối tuần ----------
     var tl = (rec.entries || []).map(function (e) { return Object.assign({}, e); });
-    if (run) tl.push({ t: run.t, text: wd === 5 ? 'Chạy dài cuối tuần' : 'Chạy bộ buổi sáng', goalId: 'run', amount: 0, mood: 0, core: 1 });
+    if (run) tl.push({ t: runT(run.t), timeLabel: 'Sáng', text: wd === 5 ? 'Chạy dài cuối tuần' : 'Chạy bộ buổi sáng', goalId: 'run', amount: 0, mood: 0, core: 1 });
     if (ie) tl.push({ t: ie.t, text: 'IELTS · ' + (ie.skill || todayPlan.skill) + ' · ' + ie.min + ' phút', goalId: 'eng', amount: 0, mood: 0, core: 1 });
     var timeline = tl.sort(function (a, b) { return (a.t || '') < (b.t || '') ? -1 : 1; }).map(function (e) {
       var g = byId[e.goalId];
       return {
-        time: e.t, text: e.text, dot: g ? g.color : '#8A948E', chipBg: g ? g.soft : '#E6E8E2', chipFg: g ? g.ink : '#3F4A45',
+        time: e.timeLabel || e.t, text: e.text, dot: g ? g.color : '#8A948E', chipBg: g ? g.soft : '#E6E8E2', chipFg: g ? g.ink : '#3F4A45',
         chip: g ? g.short + (g.kind === 'num' && !g.core && e.amount ? ' · +' + fmt(e.amount) + ' ' + g.unit : ' · 1 bước') : 'Hoạt động tự do',
         hasMood: !!e.mood, mood: 'Năng lượng ' + e.mood + '/5'
       };
@@ -858,7 +860,7 @@
     var slotGrid = SL.map(function () { return [0, 0, 0, 0, 0, 0, 0]; });
     weekCols.forEach(function (iso, i) {
       var r = dayRec(iso), ts = [];
-      if (r.run) ts.push(r.run.t);
+      if (r.run) ts.push(runT(r.run.t));
       if (r.ie) ts.push(r.ie.t);
       (r.tasks || []).forEach(function (t) { if (t.done) ts.push(t.doneAt); });
       (r.entries || []).forEach(function (e) { ts.push(e.t); });
@@ -1014,7 +1016,7 @@
     });
     var setEnergy = function (v) { return function () { editDay(todayIso, function (r) { r.energy = r.energy === v ? 0 : v; }); }; };
     var skyEnergy = [1, 2, 3, 4, 5].map(function (v) { return { v: v, pressed: en === v, border: en === v ? '#E8A86B' : SKY.line, bg: en === v ? '#E8A86B' : 'transparent', fg: en === v ? '#1F2B27' : SKY.ink, pick: setEnergy(v) }; });
-    var heroRun = run ? { label: '✓ Đã chạy ' + run.t, act: null, off: true, bg: '#D9622B', fg: '#FFFFFF' }
+    var heroRun = run ? { label: '✓ Đã chạy', act: null, off: true, bg: '#D9622B', fg: '#FFFFFF' }
       : rested ? { label: 'Nghỉ chạy hôm nay', act: null, off: true, bg: 'rgba(255,255,255,0.7)', fg: '#3F4A45' }
         : { label: 'Đã chạy sáng nay ✓', act: logRun, off: false, bg: '#FFFFFF', fg: '#9A3F15' };
     var heroIe = ie ? { label: '✓ Đã học ' + ie.min + ' phút', act: null, off: true, bg: '#3A6FC4', fg: '#FFFFFF' }
@@ -1171,7 +1173,8 @@
       isIelts: U.screen === 'ielts', isGoals: U.screen === 'goals', isDetail: U.screen === 'detail', isReview: U.screen === 'review',
       nav: nav, dayLabel: DFULL[wd] + ', ' + vnDate(todayIso), dayShortLabel: DFULL[wd] + ' ' + dm(today), stones: stones,
       runPending: !run && !rested, runDone: !!run, runRested: rested && !run,
-      runDoneLabel: run ? 'Đã chạy lúc ' + run.t : '', logRun: logRun, restRun: restRun, undoRun: undoRun, runsWeekday: runsWeekday, planRuns: plan.runs,
+      weRunTitle: wd === 5 ? 'Sáng nay · Chạy dài' : 'Sáng nay · Chạy bộ', runsWeek: weekRecs.filter(function (r) { return r.run; }).length, runsWeekGoal: plan.runs + 1,
+      runDoneLabel: run ? 'Đã chạy hôm nay' : '', logRun: logRun, restRun: restRun, undoRun: undoRun, runsWeekday: runsWeekday, planRuns: plan.runs,
       todayPlan: todayPlan, ieltsPending: !ie && !ieRested && !isRestPlan, ieltsDone: !!ie, ieltsRested: ieRested && !ie,
       ieltsDoneLabel: ie ? 'Đã học ' + (ie.skill || todayPlan.skill) + ' ' + ie.min + ' phút lúc ' + ie.t : '', ieltsMinLabel: (todayPlan.min || 45) + ' phút',
       logIelts: logIelts, restIelts: restIelts, undoIelts: undoIelts, minOpts: minOpts, ieltsWeek: ieltsWeek, ieltsTarget: plan.ie,
