@@ -1039,8 +1039,9 @@
       return {
         id: q.id, hasWord: at >= 0, pre: at >= 0 ? q.en.slice(0, at) : q.en, word: at >= 0 ? q.en.substr(at, q.w.length) : '', post: at >= 0 ? q.en.slice(at + q.w.length) : '', wv: q.wv || '',
         vi: q.vi, byLine: q.by, noSrc: q.st === 'gan', note: q.note || '',
+        s_hoc: q.c === 'hoc', s_kien: q.c === 'kien' || !CATS[q.c], s_chay: q.c === 'chay', s_cham: q.c === 'cham', s_sang: q.c === 'sang',
         catLabel: cat.label, catColor: cat.color, catSoft: cat.soft, catInk: cat.ink, stLabel: st[0], stBg: st[1], stFg: st[2],
-        saved: saved, heartFill: saved ? '#E0604D' : 'none', heartBg: saved ? '#FBE4DF' : 'transparent', saveLabel: saved ? 'Đã lưu' : 'Lưu',
+        saved: saved, heartFill: saved ? '#E0604D' : 'none', heartBg: saved ? '#FBE4DF' : 'rgba(255, 253, 246, 0.92)', saveLabel: saved ? 'Đã lưu' : 'Lưu',
         saveAria: saved ? 'Bỏ lưu câu này' : 'Lưu câu này vào Sổ câu nói',
         toggleSave: function () { editP(function (p) { if (p.saved[q.id]) delete p.saved[q.id]; else p.saved[q.id] = true; }); }
       };
