@@ -201,14 +201,14 @@ input[type=date]{font-family:inherit}
           </div>
         </sc-if>
         <sc-if value="{{runDone}}" hint-placeholder-val="{{ false }}">
-          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-right: 100px">
             <span style="width: 46px; height: 46px; border-radius: 50%; background: #D9622B; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px -6px rgba(185, 75, 28, 0.8)"><svg width="20" height="20" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
             <div style="flex: 1; min-width: 180px"><div style="font-size: 18px; font-weight: 700">{{runDoneLabel}}</div></div>
             <button type="button" onClick="{{undoRun}}" style="min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 14px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hoàn tác</button>
           </div>
         </sc-if>
         <sc-if value="{{runRested}}" hint-placeholder-val="{{ false }}">
-          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-right: 100px">
             <div style="flex: 1; min-width: 200px"><div style="font-size: 18px; font-weight: 700">Hôm nay nghỉ chạy</div></div>
             <button type="button" onClick="{{undoRun}}" style="min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 14px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Đổi ý</button>
           </div>
@@ -246,14 +246,14 @@ input[type=date]{font-family:inherit}
           </div>
         </sc-if>
         <sc-if value="{{ieltsDone}}" hint-placeholder-val="{{ false }}">
-          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-right: 100px">
             <span style="width: 46px; height: 46px; border-radius: 50%; background: #F3D9A8; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#2B2113" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
             <div style="flex: 1; min-width: 180px"><div style="font-size: 18px; font-weight: 700">{{ieltsDoneLabel}}</div></div>
             <button type="button" onClick="{{undoIelts}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: transparent; color: #E2E9F5; font-size: 14px; font-weight: 600">Hoàn tác</button>
           </div>
         </sc-if>
         <sc-if value="{{ieltsRested}}" hint-placeholder-val="{{ false }}">
-          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-right: 100px">
             <div style="flex: 1; min-width: 200px"><div style="font-size: 18px; font-weight: 700">Tối nay nghỉ học</div></div>
             <button type="button" onClick="{{undoIelts}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid rgba(255, 255, 255, 0.25); border-radius: 14px; background: transparent; color: #E2E9F5; font-size: 14px; font-weight: 600">Đổi ý</button>
           </div>
