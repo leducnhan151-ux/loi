@@ -1,5 +1,5 @@
-/* Điền từ Supabase: Project Settings → API. anon key là khoá công khai, an toàn khi đặt ở đây. */
+/* Cấu hình Supabase (Project Settings → API Keys). Khoá publishable là khoá công khai, an toàn khi đặt ở đây. */
 window.LOI_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://zaxgrhjutvkizwggphfs.supabase.co',
+  supabaseAnonKey: 'sb_publishable_-Zyu0VnroQkQv9VeSdiQNw_HsfgDM50'
 };
