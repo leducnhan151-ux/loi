@@ -48,13 +48,24 @@ section:has(> [data-ext].fx-on) > svg.fx-fb,div:has(> [data-ext].fx-on) > svg.fx
 .lift,.nv{transition:transform .2s ease,box-shadow .2s ease,background .2s,color .2s,translate .4s cubic-bezier(.2,.8,.2,1)}
 html.fx-cursor,html.fx-cursor *{cursor:none!important}
 html.fx-cursor input,html.fx-cursor textarea,html.fx-cursor [contenteditable=true]{cursor:text!important}
-.fx-dot,.fx-ring{position:fixed;left:0;top:0;pointer-events:none;mix-blend-mode:difference;z-index:9999;transition:opacity .2s}
-.fx-dot::before,.fx-ring::before{content:"";position:absolute;border-radius:50%}
-.fx-dot::before{width:6px;height:6px;left:-3px;top:-3px;background:#fff}
-.fx-ring::before{width:36px;height:36px;left:-18px;top:-18px;border:1.5px solid #fff;box-sizing:border-box;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
-.fx-ring.hot::before{transform:scale(1.6);background:rgba(255,255,255,.14)}
-.fx-ring.down::before{transform:scale(.75)}
-html.fx-text .fx-dot,html.fx-text .fx-ring{opacity:0}
+.fx-cur{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;transition:opacity .25s}
+.fx-cur .b{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#1F2B27;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
+.fx-cur .l{position:absolute;left:0;top:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;transform:translate(-50%,-50%) scale(.4);opacity:0;color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.fx-cur.dark .b{background:#F3EFE5}
+.fx-cur.btn .b{transform:scale(.45)}
+.fx-cur.big{mix-blend-mode:difference}
+.fx-cur.big .b{transform:scale(6.4);background:#fff}
+.fx-cur.lab .b{transform:scale(6);background:#1F3A32}
+.fx-cur.lab .l{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.fx-cur.down .b{transform:scale(.7)}
+html.fx-text .fx-cur{opacity:0}
+.fxb{isolation:isolate;overflow:hidden;position:relative}
+.fxb::before{content:"";position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:var(--fd,200px);height:var(--fd,200px);border-radius:50%;background:var(--fill,#1F3A32);transform:translate(-50%,-50%) scale(0);transition:transform .55s cubic-bezier(.2,.8,.2,1);z-index:-1;pointer-events:none}
+.fxb.fill::before{transform:translate(-50%,-50%) scale(1)}
+.fxb.fill{color:var(--fillFg)!important;border-color:var(--fill)!important;transition:color .3s,border-color .3s,translate .4s cubic-bezier(.2,.8,.2,1)}
+.fxb.fill svg[stroke]{stroke:var(--fillFg)}
+[data-tx].tx{clip-path:inset(-0.2em -0.2em 100% -0.2em);transform:translateY(0.6em)}
+[data-tx].tx.in{clip-path:inset(-0.2em -0.2em -0.3em -0.2em);transform:none;transition:clip-path 1s cubic-bezier(.2,.75,.15,1),transform 1s cubic-bezier(.2,.75,.15,1)}
 .fx-curtain{position:fixed;top:0;bottom:0;left:0;width:100%;z-index:90;background:linear-gradient(160deg,#1F3A32,#14271F);display:grid;place-items:center;transform:translateY(105%);pointer-events:none}
 .fx-curtain.go{animation:fxCurt .85s cubic-bezier(.7,0,.25,1) both}
 .fx-curtain svg{animation:fxSpin .85s ease both}
@@ -121,7 +132,7 @@ input[type=date]{font-family:inherit}
 
 <!-- ========== HÔM NAY · BẦU TRỜI + CÂU NÓI ========== -->
 <sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
-<div class="page" style="display: flex; flex-direction: column; gap: 20px">
+<div class="page" style="display: flex; flex-direction: column; gap: 32px">
   <section aria-label="Câu nói hôm nay" style="position: relative; overflow: hidden; background: #F4ECDD; border-radius: 24px; padding: 26px 30px; min-height: 190px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; box-shadow: 0 14px 34px -20px rgba(31, 43, 39, 0.45)">
     <svg viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" aria-hidden="true"><sc-if value="{{tq.s_hoc}}" hint-placeholder-val="{{ true }}">
   <defs><linearGradient id="qsHoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D3EE"></stop><stop offset="1" stop-color="#F4ECDD"></stop></linearGradient></defs>
@@ -176,7 +187,7 @@ input[type=date]{font-family:inherit}
         <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18 V11 C2 5 5 2 10 1 L11 4 C8 5 6.5 7 6.5 10 H11 V18 Z M15 18 V11 C15 5 18 2 23 1 L24 4 C21 5 19.5 7 19.5 10 H24 V18 Z" fill="#E8A86B"></path></svg>
         <span style="padding: 2px 10px; border-radius: 999px; background: {{tq.catSoft}}; color: {{tq.catInk}}; font-size: 12.5px; font-weight: 600">{{tq.catLabel}}</span>
       </div>
-      <p class="serif" lang="en" style="margin: 0; font-size: 24px; line-height: 1.45; font-style: italic; color: #1F2B27">“{{tq.pre}}<sc-if value="{{tq.hasWord}}" hint-placeholder-val="{{ true }}"><mark class="w" title="{{tq.wv}}">{{tq.word}}</mark></sc-if>{{tq.post}}”</p>
+      <p class="serif" lang="en" data-tx="" style="margin: 0; font-size: 28px; letter-spacing: -0.01em; line-height: 1.45; font-style: italic; color: #1F2B27">“{{tq.pre}}<sc-if value="{{tq.hasWord}}" hint-placeholder-val="{{ true }}"><mark class="w" title="{{tq.wv}}">{{tq.word}}</mark></sc-if>{{tq.post}}”</p>
       <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3F4A45">{{tq.vi}}</p>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: #1F2B27">
         <b title="{{tq.note}}">— {{tq.byLine}}</b>
@@ -239,14 +250,14 @@ input[type=date]{font-family:inherit}
         <span style="padding: 3px 10px; border-radius: 999px; background: {{sky.modeBg}}; color: {{sky.modeFg}}; font-size: 12px; font-weight: 700">{{sky.mode}}</span>
       </div>
       <sc-if value="{{isWeekdayToday}}" hint-placeholder-val="{{ true }}">
-        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.2; text-wrap: balance">Sáng chạy, tối học. Phần còn lại cứ để trống.</h1>
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 42px; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance" data-tx="">Sáng chạy, tối học. Phần còn lại cứ để trống.</h1>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
           <button type="button" class="lift" onClick="{{heroRun.act}}" disabled="{{heroRun.off}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: {{heroRun.bg}}; color: {{heroRun.fg}}; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45)">{{heroRun.label}}</button>
           <button type="button" class="lift" onClick="{{heroIe.act}}" disabled="{{heroIe.off}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: {{heroIe.bg}}; color: {{heroIe.fg}}; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45)">{{heroIe.label}}</button>
         </div>
       </sc-if>
       <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
-        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.2; text-wrap: balance">Một ngày trọn vẹn. Hôm nay bạn đã lát <span style="color: {{sky.accent}}">{{stones}} viên đá</span>.</h1>
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 42px; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance" data-tx="">Một ngày trọn vẹn. Hôm nay bạn đã lát <span style="color: {{sky.accent}}">{{stones}} viên đá</span>.</h1>
       </sc-if>
       <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px">
@@ -264,7 +275,7 @@ input[type=date]{font-family:inherit}
 
 <!-- ========== HÔM NAY · NGÀY THƯỜNG ========== -->
 <sc-if value="{{isWeekdayToday}}" hint-placeholder-val="{{ true }}">
-<div class="page2" style="display: flex; flex-direction: column; gap: 24px">
+<div class="page2" style="display: flex; flex-direction: column; gap: 32px">
   <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
     <div style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 
@@ -280,7 +291,7 @@ input[type=date]{font-family:inherit}
         <div style="position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
           <div style="display: flex; align-items: center; gap: 12px">
             <span style="width: 40px; height: 40px; border-radius: 14px; background: rgba(255, 255, 255, 0.6); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="4.5" fill="#D9622B"></circle><path d="M12 3.5v2.5M4.5 13H2.5M21.5 13h-2M6 7l1.6 1.6M18 7l-1.6 1.6M3 19.5h18" stroke="#D9622B" stroke-width="2" stroke-linecap="round"></path></svg></span>
-            <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Buổi sáng · Chạy bộ</h2>
+            <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Buổi sáng · Chạy bộ</h2>
           </div>
           <span style="padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); font-size: 13px; font-weight: 600; color: #7A3412">Tuần này {{runsWeekday}}/{{planRuns}}</span>
         </div>
@@ -316,7 +327,7 @@ input[type=date]{font-family:inherit}
         <div style="position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
           <div style="display: flex; align-items: center; gap: 12px">
             <span style="width: 40px; height: 40px; border-radius: 14px; background: rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4zM20 5.5h-6a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h6z" fill="none" stroke="#F3D9A8" stroke-width="1.8" stroke-linejoin="round"></path></svg></span>
-            <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Buổi tối · {{eng.name}}</h2>
+            <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Buổi tối · {{eng.name}}</h2>
           </div>
           <span style="padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font-size: 13px; font-weight: 600; color: #DCE6F7">Tuần này {{ieltsWeek}}/{{ieltsTarget}}</span>
         </div>
@@ -353,7 +364,7 @@ input[type=date]{font-family:inherit}
       <!-- Việc hôm nay -->
       <section class="card" style="border-radius: 26px; padding: 24px 26px; display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
-          <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Việc hôm nay</h2>
+          <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Việc hôm nay</h2>
           <span style="font-size: 13px; font-weight: 600; color: #56625C">{{tasksDone}}/{{tasksTotal}} xong</span>
         </div>
         <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
@@ -386,7 +397,7 @@ input[type=date]{font-family:inherit}
     <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
       <section class="card" style="border-radius: 26px; padding: 22px">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px">
-          <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Nhịp tuần này</h2>
+          <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Nhịp tuần này</h2>
           
         </div>
         <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
@@ -418,7 +429,7 @@ input[type=date]{font-family:inherit}
       </section>
 
       <section class="card" style="border-radius: 26px; padding: 22px">
-        <h2 class="serif" style="margin: 0 0 14px; font-weight: 600; font-size: 22px">Hành trình đang đi</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 14px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Hành trình đang đi</h2>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
           <sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
             <button type="button" class="lift" onClick="{{g.open}}" aria-label="{{g.name}}: {{g.pctLabel}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 18px; background: {{g.soft}}; text-align: left; color: #1F2B27">
@@ -439,7 +450,7 @@ input[type=date]{font-family:inherit}
 
 <!-- ========== HÔM NAY · CUỐI TUẦN ========== -->
 <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
-<div class="page2" style="display: flex; flex-direction: column; gap: 24px">
+<div class="page2" style="display: flex; flex-direction: column; gap: 32px">
   <sc-if value="{{isSunday}}" hint-placeholder-val="{{ false }}">
     <section style="background: #F6E7C8; border-radius: 22px; padding: 22px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between">
       <div style="display: flex; flex-direction: column; gap: 4px; max-width: 640px">
@@ -452,7 +463,7 @@ input[type=date]{font-family:inherit}
   <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
     <section style="flex: 3 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 22px; padding: 24px 28px">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px">
-        <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Dòng thời gian hôm nay</h2>
+        <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Dòng thời gian hôm nay</h2>
         
       </div>
       <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
@@ -509,7 +520,7 @@ input[type=date]{font-family:inherit}
       </section>
 
       <section class="card" style="border-radius: 22px; padding: 22px">
-        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Kế hoạch cuối tuần</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Kế hoạch cuối tuần</h2>
         <sc-if value="{{planChecksEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14.5px; line-height: 1.5; color: #56625C">Chưa chọn việc nào. Chọn ở phần lên kế hoạch, sáng Chủ nhật.</div></sc-if>
         <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
           <sc-for list="{{planChecks}}" as="p" hint-placeholder-count="3">
@@ -531,12 +542,12 @@ input[type=date]{font-family:inherit}
 
 <!-- ========== IELTS 7.0 ========== -->
 <sc-if value="{{isIelts}}" hint-placeholder-val="{{ false }}">
-<div class="page" style="display: flex; flex-direction: column; gap: 24px">
+<div class="page" style="display: flex; flex-direction: column; gap: 32px">
   <section style="background: #1B355E; color: #F2F5FA; border-radius: 24px; padding: 30px 34px; display: flex; flex-direction: column; gap: 18px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end">
       <div style="display: flex; flex-direction: column; gap: 6px">
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; color: #8FB3EA; letter-spacing: .04em; text-transform: uppercase">{{ie.examLabel}}</span><button type="button" onClick="{{ieEditExam}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.3); background: transparent; color: #E2E9F5; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
-        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 38px">{{eng.name}}</h1>
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 56px; line-height: 1.04; letter-spacing: -0.02em" data-tx="">{{eng.name}}</h1>
       </div>
       <div style="display: flex; gap: 28px; align-items: flex-end">
         <div><div style="font-size: 13px; color: #C3D1E8">Ước tính hiện tại</div><div class="serif" style="font-size: 44px; font-weight: 600; line-height: 1">{{ie.estimate}}</div></div>
@@ -610,7 +621,7 @@ input[type=date]{font-family:inherit}
 
   <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
     <section style="flex: 3 1 440px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px"><h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">4 kỹ năng</h2><button type="button" onClick="{{ieEditBands}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px"><h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">4 kỹ năng</h2><button type="button" onClick="{{ieEditBands}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
       <sc-if value="{{ie.noBands}}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 16px; border-radius: 14px; border: 1.5px dashed #D5D9CF; text-align: center; font-size: 14px; line-height: 1.5; color: #56625C">Chưa có band. Bấm Sửa để nhập band hiện tại của 4 kỹ năng.</div></sc-if>
       <sc-if value="{{ie.hasBands}}" hint-placeholder-val="{{ true }}">
       <div style="display: flex; flex-direction: column; gap: 16px">
@@ -632,7 +643,7 @@ input[type=date]{font-family:inherit}
       </sc-if>
     </section>
     <section style="flex: 2 1 320px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px"><h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Điểm thi thử</h2><button type="button" onClick="{{ieEditMocks}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Thêm</button></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px"><h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Điểm thi thử</h2><button type="button" onClick="{{ieEditMocks}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Thêm</button></div>
       <sc-if value="{{mock.empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 16px; border-radius: 14px; border: 1.5px dashed #D5D9CF; text-align: center; font-size: 14px; line-height: 1.5; color: #56625C">Chưa có lần thi thử nào.</div></sc-if>
       <sc-if value="{{mock.has}}" hint-placeholder-val="{{ true }}">
       <svg viewBox="0 0 400 190" style="width: 100%; height: auto; display: block" role="img" aria-label="{{mock.aria}}">
@@ -653,7 +664,7 @@ input[type=date]{font-family:inherit}
 
   <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
     <section style="flex: 3 1 440px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px"><h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Lịch học buổi tối</h2><button type="button" onClick="{{ieEditPlan}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px"><h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Lịch học buổi tối</h2><button type="button" onClick="{{ieEditPlan}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
       <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
         <sc-for list="{{schedule}}" as="r" hint-placeholder-count="7">
           <li style="display: grid; grid-template-columns: 34px 70px minmax(0, 1fr) 62px 92px; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: {{r.rowBg}}">
@@ -668,7 +679,7 @@ input[type=date]{font-family:inherit}
     </section>
     <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
       <section class="card" style="border-radius: 20px; padding: 24px 26px">
-        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Thời gian luyện 4 tuần qua</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Thời gian luyện 4 tuần qua</h2>
         <sc-if value="{{skillMinsEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 22px 16px; border-radius: 14px; border: 1.5px dashed #D5D9CF; text-align: center; font-size: 14px; line-height: 1.5; color: #56625C">Chưa có buổi học nào trong 4 tuần qua.</div></sc-if>
         <div style="display: flex; flex-direction: column; gap: 10px">
           <sc-for list="{{skillMins}}" as="m" hint-placeholder-count="5">
@@ -680,7 +691,7 @@ input[type=date]{font-family:inherit}
         </div>
       </section>
       <section style="background: #DFE8F7; border-radius: 20px; padding: 24px 26px">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px"><h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px; color: #10223F">Sổ lỗi hay gặp</h2><button type="button" onClick="{{ieEditErrors}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px"><h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em; color: #10223F">Sổ lỗi hay gặp</h2><button type="button" onClick="{{ieEditErrors}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 L3.2 10.6 L10.6 3.2 a1.5 1.5 0 0 1 2.2 2.2 L5.4 12.8 Z M9.4 4.4 L11.6 6.6"></path></svg>Sửa</button></div>
         <sc-if value="{{errEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: #3F4A5E">Chưa ghi lỗi nào.</div></sc-if>
         <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.5; color: #1B2A44">
           <sc-for list="{{errList}}" as="er" hint-placeholder-count="3"><li><b>{{er.skill}}:</b> {{er.text}}</li></sc-for>
@@ -694,10 +705,10 @@ input[type=date]{font-family:inherit}
 
 <!-- ========== BẢN ĐỒ 4 TẦNG ========== -->
 <sc-if value="{{isGoals}}" hint-placeholder-val="{{ false }}">
-<div class="page" style="display: flex; flex-direction: column; gap: 24px">
+<div class="page" style="display: flex; flex-direction: column; gap: 32px">
   <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
     <div style="display: flex; flex-direction: column; gap: 6px">
-      <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 34px">Bản đồ 4 tầng</h1>
+      <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 60px; line-height: 1.04; letter-spacing: -0.025em" data-tx="">Bản đồ 4 tầng</h1>
     </div>
     <div role="group" aria-label="Chọn hành trình để xem" style="display: flex; flex-wrap: wrap; gap: 8px">
       <sc-for list="{{chainPick}}" as="c" hint-placeholder-count="4">
@@ -846,7 +857,7 @@ input[type=date]{font-family:inherit}
   </section>
 
   <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px">
-    <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Tất cả hành trình</h2>
+    <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Tất cả hành trình</h2>
     <button type="button" onClick="{{addYear}}" style="min-height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: #1F3A32; color: #FFFFFF; font-size: 14.5px; font-weight: 600">+ Thêm mục tiêu</button>
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px">
@@ -872,7 +883,7 @@ input[type=date]{font-family:inherit}
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px">
-    <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Huy hiệu dọc đường</h2>
+    <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Huy hiệu dọc đường</h2>
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px">
     <sc-for list="{{badges}}" as="b" hint-placeholder-count="6">
@@ -896,7 +907,7 @@ input[type=date]{font-family:inherit}
 
 <!-- ========== CHI TIẾT MỤC TIÊU ========== -->
 <sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
-<div class="page" style="display: flex; flex-direction: column; gap: 24px">
+<div class="page" style="display: flex; flex-direction: column; gap: 32px">
   <nav aria-label="Đường dẫn" style="display: flex; align-items: center; gap: 8px; font-size: 14.5px">
     <button type="button" onClick="{{toGoals}}" style="min-height: 40px; padding: 0 4px; border: 0; background: transparent; color: #1D5E42; font-size: 14.5px; font-weight: 600; text-decoration: underline">Bản đồ 4 tầng</button>
     <span aria-hidden="true" style="color: #8A948E">›</span>
@@ -906,7 +917,7 @@ input[type=date]{font-family:inherit}
     <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: flex-end">
       <div style="display: flex; flex-direction: column; gap: 6px">
         <div style="font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: {{dg.ink}}">{{dg.deadlineLabel}}</div>
-        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 34px">{{dg.name}}</h1>
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 60px; line-height: 1.04; letter-spacing: -0.025em" data-tx="">{{dg.name}}</h1>
       </div>
       <div style="text-align: right">
         <div class="serif" style="font-size: 44px; font-weight: 600; line-height: 1; color: {{dg.ink}}">{{dg.pctLabel}}</div>
@@ -931,7 +942,7 @@ input[type=date]{font-family:inherit}
         <p class="serif" style="margin: 0; font-style: italic; font-size: 24px; line-height: 1.45">“{{dg.why}}”</p>
       </section>
       <section class="card" style="border-radius: 20px; padding: 24px 28px">
-        <h2 class="serif" style="margin: 0 0 14px; font-weight: 600; font-size: 22px">Những bước gần đây</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 14px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Những bước gần đây</h2>
         <sc-if value="{{recentEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14.5px; color: #56625C">Chưa có bước nào.</div></sc-if>
         <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
           <sc-for list="{{recent}}" as="r" hint-placeholder-count="3">
@@ -947,14 +958,14 @@ input[type=date]{font-family:inherit}
     </div>
     <div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
       <section class="card" style="border-radius: 20px; padding: 24px">
-        <h2 class="serif" style="margin: 0 0 6px; font-weight: 600; font-size: 22px">Nhịp tuần này</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 6px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Nhịp tuần này</h2>
         <div style="display: flex; gap: 8px; align-items: center">
           <sc-for list="{{dg.dots}}" as="d" hint-placeholder-count="5"><span style="width: 22px; height: 22px; border-radius: 50%; background: {{d.bg}}"></span></sc-for>
           <span style="margin-left: 8px; font-size: 15px; font-weight: 600">{{dg.weekLabel}}</span>
         </div>
       </section>
       <section class="card" style="border-radius: 20px; padding: 24px">
-        <h2 class="serif" style="margin: 0 0 14px; font-weight: 600; font-size: 22px">Các trạm dừng chân</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 14px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Các trạm dừng chân</h2>
         <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
           <sc-for list="{{milestones}}" as="m" hint-placeholder-count="4">
             <li style="display: flex; gap: 12px; align-items: center; font-size: 14.5px">
@@ -973,9 +984,9 @@ input[type=date]{font-family:inherit}
 
 <!-- ========== SỔ CÂU NÓI ========== -->
 <sc-if value="{{isQuotes}}" hint-placeholder-val="{{ false }}">
-<div class="page" style="display: flex; flex-direction: column; gap: 22px">
+<div class="page" style="display: flex; flex-direction: column; gap: 32px">
   <header style="display: flex; flex-direction: column; gap: 6px">
-    <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 34px; line-height: 1.25">Sổ câu nói</h1>
+    <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 60px; line-height: 1.04; letter-spacing: -0.025em" data-tx="">Sổ câu nói</h1>
     <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F4A45; max-width: 720px">{{qCount}} câu song ngữ</p>
   </header>
   <div role="group" aria-label="Lọc câu nói" style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -1029,13 +1040,13 @@ input[type=date]{font-family:inherit}
 
 <!-- ========== NHÌN LẠI ========== -->
 <sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}">
-<div class="page" style="display: flex; flex-direction: column; gap: 24px">
+<div class="page" style="display: flex; flex-direction: column; gap: 32px">
   <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
     <div style="display: flex; flex-direction: column; gap: 6px">
       <div style="font-size: 14px; color: #56625C">{{reviewSub}}</div>
       <div style="display: flex; align-items: center; gap: 10px">
         <button type="button" onClick="{{revPrev}}" aria-label="Kỳ trước" style="width: 40px; height: 40px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 34px">{{reviewTitle}}</h1>
+        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 60px; line-height: 1.04; letter-spacing: -0.025em" data-tx="">{{reviewTitle}}</h1>
         <button type="button" onClick="{{revNext}}" disabled="{{revAtNow}}" aria-label="Kỳ sau" style="width: 40px; height: 40px; flex: none; padding: 0; border-radius: 50%; border: 1.5px solid #C9CFC3; background: #FFFFFF; color: #1F2B27; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
       </div>
     </div>
@@ -1057,7 +1068,7 @@ input[type=date]{font-family:inherit}
   </div>
 
   <section style="background: #1F3A32; color: #F3F5F1; border-radius: 20px; padding: 22px 26px">
-    <h2 class="serif" style="margin: 0 0 12px; font-weight: 600; font-size: 22px">Nhận xét</h2>
+    <h2 class="serif" data-tx="" style="margin: 0 0 12px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Nhận xét</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
       <sc-if value="{{insightsEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; line-height: 1.5; color: #C9D6CF">Ghi thêm vài ngày để Lối nhận ra nhịp của bạn.</div></sc-if>
       <sc-for list="{{insights}}" as="i" hint-placeholder-count="3">
@@ -1074,14 +1085,14 @@ input[type=date]{font-family:inherit}
     <sc-if value="{{revEmpty}}" hint-placeholder-val="{{ false }}">
     <section class="card" style="border-radius: 20px; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
       <svg width="120" height="64" viewBox="0 0 120 64" aria-hidden="true"><path d="M4 60 L40 18 L58 38 L74 22 L116 60 Z" fill="#DDEFE6"></path><path d="M40 18 L48 27 L40 25 L33 26 Z" fill="#FFFFFF"></path><path d="M14 58 Q40 50 58 52 T104 46" fill="none" stroke="#E8A86B" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"></path><circle cx="96" cy="14" r="7" fill="#F3D9A8"></circle></svg>
-      <h2 class="serif" style="margin: 0; font-weight: 600; font-size: 22px">Chưa có ghi chép trong tuần này</h2>
+      <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Chưa có ghi chép trong tuần này</h2>
       <div style="font-size: 15px; color: #56625C">Tích chạy, học hoặc ghi nhanh một dòng, biểu đồ sẽ tự hiện.</div>
     </section>
     </sc-if>
     <sc-if value="{{revHas}}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
       <section style="flex: 1 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
-        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Ngày thường &amp; cuối tuần</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Ngày thường &amp; cuối tuần</h2>
         <div style="display: flex; gap: 16px; font-size: 12.5px; color: #3F4A45; margin-bottom: 14px">
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #1F3A32"></span>Ngày thường (T2–T6)</span>
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #E8A86B"></span>Cuối tuần (T7–CN)</span>
@@ -1099,7 +1110,7 @@ input[type=date]{font-family:inherit}
         </div>
       </section>
       <section style="flex: 1 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
-        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Khung giờ ghi chép</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Khung giờ ghi chép</h2>
         <div style="overflow-x: auto">
           <div style="display: grid; grid-template-columns: 70px repeat(7, minmax(34px, 1fr)); gap: 4px; min-width: 380px; font-size: 12px">
             <span></span>
@@ -1116,7 +1127,7 @@ input[type=date]{font-family:inherit}
 
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
       <section style="flex: 3 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
-        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Mục tiêu nào, ngày nào</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Mục tiêu nào, ngày nào</h2>
         <div style="overflow-x: auto">
           <div style="display: grid; grid-template-columns: 100px repeat(7, minmax(34px, 1fr)); gap: 4px; min-width: 400px; font-size: 12.5px">
             <span></span>
@@ -1129,7 +1140,7 @@ input[type=date]{font-family:inherit}
         </div>
       </section>
       <section style="flex: 2 1 320px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
-        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Năng lượng trong tuần</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Năng lượng trong tuần</h2>
         <div style="display: flex; align-items: flex-end; gap: 8px; height: 140px; border-bottom: 1px solid #C9CFC3">
           <sc-for list="{{energyWeek}}" as="b" hint-placeholder-count="7">
             <div title="{{b.title}}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
@@ -1204,7 +1215,7 @@ input[type=date]{font-family:inherit}
   <div style="display: flex; flex-direction: column; gap: 24px">
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
       <section style="flex: 1 1 380px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px">
-        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Lịch ghi chép {{monthName}}</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Lịch ghi chép {{monthName}}</h2>
         <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; font-size: 12px">
           <sc-for list="{{days}}" as="d" hint-placeholder-count="7"><span style="text-align: center; font-weight: 700; color: #3F4A45; padding: 2px 0; border-radius: 4px; background: {{d.headBg}}">{{d.short}}</span></sc-for>
           <sc-for list="{{calendar}}" as="c" hint-placeholder-count="35"><span title="{{c.title}}" style="aspect-ratio: 1 / 1; border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; background: {{c.bg}}; color: {{c.fg}}; visibility: {{c.vis}}"><span style="font-size: 10.5px; opacity: .8">{{c.day}}</span><span style="font-weight: 700; font-size: 13px">{{c.label}}</span></span></sc-for>
@@ -1212,7 +1223,7 @@ input[type=date]{font-family:inherit}
         <div style="display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; color: #56625C">Ít <span style="width: 16px; height: 10px; border-radius: 3px; background: #E1E4DB"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #C7E0D1"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #93C4A8"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #5FA582"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #277A56"></span><span style="width: 16px; height: 10px; border-radius: 3px; background: #1D5E42"></span> Nhiều</div>
       </section>
       <section style="flex: 1 1 380px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column">
-        <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Giờ học IELTS 8 tuần gần đây</h2>
+        <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Giờ học IELTS 8 tuần gần đây</h2>
         <sc-if value="{{trendEmpty}}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: 12px; font-size: 13.5px; color: #56625C">Chưa có buổi học nào.</div></sc-if>
         <div style="position: relative; flex: 1; min-height: 170px; display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid #C9CFC3">
           <span style="position: absolute; left: 0; right: 0; bottom: {{trendAvgPos}}; border-top: 1.5px dashed #56625C; visibility: {{trendAvgVis}}"></span>
@@ -1230,7 +1241,7 @@ input[type=date]{font-family:inherit}
     </div>
 
     <section class="card" style="border-radius: 20px; padding: 24px 26px">
-      <h2 class="serif" style="margin: 0 0 16px; font-weight: 600; font-size: 22px">Tiến độ trong tháng</h2>
+      <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Tiến độ trong tháng</h2>
       <div style="display: flex; flex-direction: column; gap: 14px">
         <sc-for list="{{monthGoals}}" as="m" hint-placeholder-count="4">
           <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 130px; gap: 12px; align-items: center" title="{{m.title}}">
