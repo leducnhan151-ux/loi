@@ -70,7 +70,7 @@ button{font-family:inherit;cursor:pointer}
 .dock .bar i{display:block;height:100%;width:calc(var(--k,0) * 100%);border-radius:inherit;background:linear-gradient(90deg,#E8763A,#F2C14E);transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .dock{transition:box-shadow .6s}.dock.full{box-shadow:0 0 0 2px #E0B03A,0 0 46px -8px rgba(242,193,78,.55),0 30px 60px -30px rgba(16,30,24,.8)}
 .dock.full .flame{background:#F2C14E;color:#2A2410}
-@media (prefers-reduced-motion:reduce){.dock .flame svg{animation:none}}.dock .wk b{font-family:var(--mono);color:#fff}
+.dock .wk b{font-family:var(--mono);color:#fff}
 .dock .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px}
 .tg{position:relative;min-height:54px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;isolation:isolate;transition:border-color .3s,color .3s}
 .tg::before{content:"";position:absolute;inset:0;background:var(--c);transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:-1}
@@ -282,7 +282,7 @@ body[data-phase=dem] .brand h1,body[data-phase=dem] .brand small,body[data-phase
 body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{border-color:rgba(243,239,229,.35)}
 
 @media (max-width:1180px){#card{right:36px;bottom:300px}#range .lg{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#stampFx.on{opacity:.9;transform:translate(-50%,-50%) rotate(-8deg)}}
+
 
 /* nav: phát lại + dãy núi */
 .nav{gap:14px}
@@ -315,7 +315,7 @@ body.flying #labels{opacity:0;transition:opacity .35s}
 @keyframes chIn{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .chapter .tnGhost{position:absolute;left:0;display:block;white-space:nowrap;pointer-events:none;font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.6vw,70px);line-height:.92;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.2px var(--pine)}
 body[data-phase=dem] .chapter .tnGhost{-webkit-text-stroke-color:#F3EFE5}
-@media (prefers-reduced-motion:reduce){#veil{display:none}#tierName .ch{animation:none}}
+
 </style>
 </head>
 <body>
@@ -406,6 +406,6 @@ h+='<circle cx="50" cy="50" r="3.2" fill="#1F3A32"/><circle cx="50" cy="50" r="1
 [['B',50,16.5,'#B5462A'],['Đ',85.5,52.7,'#1F3A32'],['N',50,89.5,'#1F3A32'],['T',14.5,52.7,'#1F3A32']].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="7.5" font-weight="700" text-anchor="middle" fill="'+t[3]+'" font-family="JetBrains Mono,monospace">'+t[0]+'</text>';});
 s.innerHTML=h;})();
 </script>
-<script src="mau.js"></script>
+<script src="mau.js?v=20261216b"></script>
 </body>
 </html>
