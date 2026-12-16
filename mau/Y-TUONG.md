@@ -71,6 +71,10 @@ Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một ngườ
 - Tầng "Mục tiêu năm" cần tự phóng to hoặc thu nhỏ cho vừa mọi đỉnh khi có nhiều núi.
 - Người leo "kế hoạch" và ngày dự kiến lên đỉnh cần thêm dữ liệu cho mỗi mục tiêu: ngày bắt đầu và hạn chót.
 
+- Hiệu năng (đo ngày 16/12/2026):
+  - Sông hồ gần như không làm nặng. Lúc mở trang chỉ thêm khoảng 6 ms trên tổng khoảng 430 ms dựng địa hình. Khi chạy, phần nước chiếm khoảng 1/6 phép tính màu của mặt đất.
+  - Cái tốn nhất hiện là bản đồ vẽ lại liên tục 60 khung/giây kể cả khi đứng yên. Khi làm đợt tới: giảm còn khoảng 20 khung/giây khi không chạm chuột, giống app chính.
+
 ## Câu hỏi còn mở
 
 - Dòng IELTS "Đã học Đọc 45 phút lúc 22:10": có bỏ giờ giống dòng chạy bộ không?
