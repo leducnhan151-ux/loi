@@ -100,8 +100,20 @@ body.ready .nav{transition-delay:.15s}body.ready .chapter{transition-delay:.35s}
 #phase button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 #phase button[aria-pressed=true]{background:var(--pine);color:#fff}
 #phase button:not([aria-pressed=true]):hover{color:var(--ink);background:rgba(31,58,50,.07)}
+#phase .try{display:flex;align-items:center;gap:4px;padding-left:10px}
+#phase .try span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#56625C;margin-right:4px}
+#phase .try button{min-height:28px;padding:0 10px;font-size:12px;border:1px solid rgba(31,58,50,.18);background:rgba(255,253,248,.7)}
+#phase .try button[data-m=binhminh][aria-pressed=true]{background:#E9A0A8;border-color:#E9A0A8;color:#3A1F28}
+#phase .try button[data-m=hoanghon][aria-pressed=true]{background:#D9622B;border-color:#D9622B;color:#fff}
 #phaseNow{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#56625C;padding-left:14px}
-body[data-phase=dem] #phaseNow{color:#E7EAF0}
+body[data-phase=dem] #phaseNow,body[data-phase=dem] #phase .try span{color:#C9D3E6}
+body[data-phase=dem] .lb.place{color:#D6E2F2;text-shadow:0 0 6px #141C30,0 0 12px #141C30}
+body[data-phase=dem] .lb.place.water{color:#9FD0E0}
+body[data-phase=dem] .lb.note{color:#F4B892}body[data-phase=dem] .lb.note span{text-shadow:0 0 6px #141C30,0 0 3px #141C30}body[data-phase=dem] .lb.note svg{stroke:#F4B892}
+body[data-phase=dem] .lb.week{color:#C9D3E6;border-color:#6C7A96;text-shadow:0 0 4px #141C30,0 0 8px #141C30}body[data-phase=dem] .lb.week em{color:#F0B37E}
+body[data-phase=dem] #vision{color:#E8EEF8;text-shadow:0 0 10px #141C30,0 0 22px #141C30}
+body[data-phase=dem] #seal{mix-blend-mode:normal;opacity:.7!important}
+body[data-phase=dem] .frame{border-color:rgba(200,215,240,.2)}body[data-phase=dem] .frame::before,body[data-phase=dem] .frame::after{border-color:#C9D3E6}
 /* câu nói hôm nay */
 #quote{position:fixed;left:50%;top:24px;z-index:6;width:min(560px,42vw);translate:-50% 0;border-radius:4px;background:#FFFDF8;box-shadow:0 1px 0 rgba(31,58,50,.08),0 22px 44px -26px rgba(31,43,39,.55);rotate:-.6deg}
 #quote::before{content:"";position:absolute;left:50%;top:-10px;width:92px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(232,168,107,.6);z-index:2}
@@ -209,7 +221,7 @@ body[data-phase=dem] #range{background:rgba(255,253,248,.88)}
 .lb.note.on svg{stroke-dashoffset:0}
 .lb.note.ul svg{left:-70px;transform:scaleX(-1)}.lb.note.ul span{left:auto;right:58px;rotate:2deg}
 /* con dấu hành trình */
-#seal{position:fixed;left:34px;top:204px;z-index:4;width:132px;height:132px;rotate:-11deg;pointer-events:none;mix-blend-mode:multiply;filter:url(#grunge)}
+#seal{position:fixed;left:34px;top:236px;z-index:4;width:132px;height:132px;rotate:-11deg;pointer-events:none;mix-blend-mode:multiply;filter:url(#grunge)}
 #seal text{font-family:var(--mono);font-weight:600;fill:#C8502A}
 /* dấu đóng khi đánh dấu */
 #stampFx{position:fixed;left:50%;top:40%;z-index:9;pointer-events:none;opacity:0;--ink:#C8502A;mix-blend-mode:multiply;filter:url(#grunge)}
@@ -254,6 +266,9 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
   <button data-m="sang" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>Sáng</button>
   <button data-m="toi" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.8 10.2A5.6 5.6 0 0 1 5.8 3.2a5.6 5.6 0 1 0 7 7z"/></svg>Tối</button>
   <button data-m="auto" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.6V8l2.4 1.6"/></svg>Theo giờ thực</button>
+</div><div class="try"><span>Xem thử</span>
+  <button data-m="binhminh" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5h12M4.5 11.5a3.5 3.5 0 0 1 7 0M8 3.5v2M3.6 6.3l1.2 1.1M12.4 6.3l-1.2 1.1M6.5 14h3"/></svg>Bình minh</button>
+  <button data-m="hoanghon" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5h12M4.5 11.5a3.5 3.5 0 0 1 7 0M8 7V4.5M6.8 5.6 8 4.4l1.2 1.2M5 14h6"/></svg>Hoàng hôn</button>
 </div><div id="phaseNow" aria-live="polite"></div></div>
 <svg id="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealP" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
 <circle cx="60" cy="60" r="56" fill="none" stroke="#C8502A" stroke-width="3"/><circle cx="60" cy="60" r="36" fill="none" stroke="#C8502A" stroke-width="1.5"/>
