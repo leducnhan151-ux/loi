@@ -1,6 +1,6 @@
 # Lối: danh sách việc cần làm (tổng hợp 16/12/2026)
 
-Mọi ý dưới đây đã chốt. Chờ bạn nói "ok" rồi làm tất cả **một lần**, sau đó đưa lên web một lượt.
+Mọi ý dưới đây đã chốt, không còn mục nào chờ chọn. Chờ bạn nói "ok" rồi làm tất cả **một lần**, sau đó đưa lên web một lượt.
 
 ---
 
@@ -44,21 +44,24 @@ Mọi ý dưới đây đã chốt. Chờ bạn nói "ok" rồi làm tất cả 
 10. **Dãy núi chân trời.**
     - Dải ngang so sánh mọi mục tiêu, mỗi núi tô màu tới độ cao đã leo.
     - Bấm vào núi nào thì bản đồ bay tới núi đó.
-11. **Đỉnh núi thật hùng vĩ.** Sẽ đưa phương án để bạn chọn trước khi làm, ví dụ:
-    - Vách đá sắc, chóp tuyết và sông băng.
-    - Mây quấn lưng núi; nắng chiều chiếu đỏ đỉnh.
-    - Dãy núi phụ làm nền; đỉnh càng gần đích càng sáng.
+11. **Đỉnh núi vươn lên trên biển mây** (đã chốt).
+    - Ở tầng "Mục tiêu năm", biển mây phủ kín vùng đất xung quanh.
+      - Chỉ các núi mục tiêu xuyên lên trên mây, cùng một khoảng trống quanh đường mòn hôm nay.
+    - Sống núi nhọn, vách đá cắt khối kiểu tranh, chóp tuyết dày và sông băng.
+    - Chóp núi có quầng sáng đỏ hồng, càng gần đích càng rực; lên tới đỉnh thì quầng sáng và cờ vàng bừng lên.
 
 ### B3. Đường đi và cảnh quan
 12. **Đường mòn tỏa nhánh** từ chỗ hôm nay tới từng núi mục tiêu.
 13. **Dấu chân có hình:** dấu giày cho ngày chạy, cuốn sách mở cho ngày học, cả hai dấu cho ngày làm cả hai, vòng nhạt cho ngày trống.
 14. **Cờ giấy nhỏ ở ngày có ghi chú:** rê chuột vào là hiện nội dung.
-15. **Tập trung theo khoảng cách:** quanh đường đi và núi mục tiêu thì đậm, nhiều chi tiết; càng xa càng nhạt thành nét phác.
-16. **Thêm hình thù cho đẹp và sinh động.** Sẽ đưa phương án để bạn chọn, ví dụ:
-    - Đá tảng, hoa dại, hàng rào gỗ dọc đường.
-    - Cầu gỗ, cối xay gió.
-    - Hươu, thỏ ở bìa rừng; diều hoặc khinh khí cầu trên cao.
-    - Đom đóm quanh lửa trại về đêm.
+15. **Tập trung theo khoảng cách:** quanh đường đi và núi mục tiêu thì đậm, nhiều chi tiết; càng xa càng nhạt thành nét phác. Ở tầng 2 thì biển mây (mục 11) che phần đất thừa.
+16. **Thiên nhiên thưởng cho chuỗi ngày đều đặn** (đã chốt).
+    - Hoa dại nở dọc đoạn đường có chuỗi ngày liên tiếp; ngày trống thì đoạn đường trơ đất.
+    - Chuỗi từ 7 ngày: bướm bay quanh chỗ hôm nay.
+    - Chuỗi từ 14 ngày: hươu xuất hiện ở bìa rừng cạnh đường.
+    - Đom đóm quanh lửa trại ở chế độ Tối.
+    - Cầu gỗ ở chỗ nhánh đường vượt suối.
+    - Khinh khí cầu chở câu tầm nhìn ở tầng 1, đồng thời dẫn đường trong đoạn mở đầu.
 17. **Giữ nguyên:**
     - Ao hồ, 3 con suối, chim bay và cây rải rác (có thể thêm cây).
     - Rừng trên núi mục tiêu.
@@ -74,6 +77,8 @@ Mọi ý dưới đây đã chốt. Chờ bạn nói "ok" rồi làm tất cả 
 
 **Không làm:** biển chỉ đường ở ngã rẽ.
 
-**Cần bạn chọn khi bắt đầu làm:** cách làm đỉnh núi hùng vĩ (mục 11) và các hình thù trang trí (mục 16).
+**Bố cục:** mọi điểm nhấn dồn vào dải giữa màn hình.
+- Phía trên: tờ câu nói. Phía dưới: dãy núi chân trời, lặp lại đúng bóng các đỉnh nhô trên mây.
+- Các góc giữ nguyên: logo, nút giờ và con dấu ở góc trái trên; la bàn và thanh tầng ở bên phải; tên tầng ở góc trái dưới; bảng hôm nay ở góc phải dưới.
 
 **Đo hiệu năng (16/12/2026):** ao hồ và suối gần như không làm nặng máy (thêm khoảng 6 ms trên tổng khoảng 430 ms dựng địa hình). Cái tốn nhất là vẽ lại liên tục 60 khung/giây, sẽ xử lý ở mục 21.
