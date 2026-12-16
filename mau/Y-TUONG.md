@@ -40,23 +40,29 @@ Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một ngườ
 
 ## Bớt cảnh phụ, dồn chi tiết vào đường đi và mục tiêu (chốt 16/12/2026)
 
-**Lược bỏ** (cách hiểu của Claude, chờ bạn xác nhận):
+**Lược bỏ** (đã xác nhận):
 - 3 con suối và 3 hồ nước, cùng tên các hồ, suối.
-- Chim bay.
-- Cây rải rác, rừng xa và tên "Rừng Kỷ Luật".
-- Phần đất ngoài khu vực đường đi và các núi mục tiêu chỉ còn là nền giấy phác nhẹ, ít màu, để mắt dồn vào đường đi và đỉnh núi.
 
 **Giữ lại:**
+- Chim bay.
+- Cây rải rác; có thể thêm cây rải rác.
 - Rừng trên sườn núi mục tiêu.
 - Lửa trại và lều ở chỗ hôm nay; lều trạm tuần; ụ đá đầu tháng.
 - Ánh sáng đổi theo giờ.
 
-**Chi tiết sẽ thêm quanh đường đi** (đề xuất, chờ bạn duyệt):
-- **Đường phía trước tỏa nhánh tới từng đỉnh:** từ chỗ hôm nay, đường mòn chia nhánh dẫn tới mọi núi mục tiêu, không chỉ riêng IELTS. Nhìn là thấy mình đang đứng đâu so với từng mục tiêu.
-- **Biển chỉ đường ở ngã rẽ:** ví dụ "↗ IELTS · còn 116 buổi", "↖ Chạy bộ · còn 63 buổi".
+**Đã duyệt, sẽ làm:**
+- **Đường mòn tỏa nhánh:** từ chỗ hôm nay, đường chia nhánh dẫn tới từng núi mục tiêu, không chỉ riêng IELTS. Nhìn là thấy mình đang đứng đâu so với từng mục tiêu.
 - **Dấu chân có hình:** ngày chạy là dấu giày, ngày học IELTS là cuốn sách mở, ngày làm cả hai có cả hai dấu, ngày trống là vòng nhạt.
-- **Ngày có ghi chú:** cắm một cờ giấy nhỏ; rê chuột vào là hiện nội dung.
-- **Vùng quanh đường đi và núi mục tiêu:** có màu và chi tiết đậm hơn, càng xa càng nhạt dần thành nét phác.
+- **Tập trung theo khoảng cách:** vùng quanh đường đi và núi mục tiêu đậm màu, nhiều chi tiết; càng xa càng nhạt dần thành nét phác, nhưng vẫn có cây rải rác và chim bay.
+- **Thêm hình thù cho đẹp và sinh động.** Chưa chốt cụ thể; khi làm sẽ đưa vài phương án để bạn chọn, ví dụ:
+  - Đá tảng, bụi hoa dại, hàng rào gỗ nhỏ dọc đường mòn.
+  - Cầu gỗ, cối xay gió hoặc lều canh trên các nhánh đường.
+  - Đàn hươu hoặc thỏ ở bìa rừng; cánh diều hoặc khinh khí cầu bay trên cao.
+  - Khói bếp, đom đóm về đêm quanh lửa trại.
+
+**Chưa duyệt** (bạn chưa nhắc tới, giữ lại để hỏi):
+- Biển chỉ đường ở ngã rẽ, ví dụ "↗ IELTS · còn 116 buổi".
+- Cờ giấy nhỏ ở ngày có ghi chú; rê chuột vào là hiện nội dung.
 
 ## Ghi chú kỹ thuật
 
