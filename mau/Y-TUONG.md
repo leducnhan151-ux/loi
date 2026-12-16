@@ -1,94 +1,79 @@
-# Bản đồ sống: ý tưởng chờ làm
+# Lối: danh sách việc cần làm (tổng hợp 16/12/2026)
 
-Các ý tưởng đã chốt, gom lại để làm một lần khi chỉnh bản mẫu lần sau.
+Mọi ý dưới đây đã chốt. Chờ bạn nói "ok" rồi làm tất cả **một lần**, sau đó đưa lên web một lượt.
 
-## Thêm mục tiêu (chốt 16/12/2026)
+---
 
-- **Vị trí núi mới:** tự xếp theo hạn chót.
-  - Mục tiêu gần hạn mọc gần đường mòn hôm nay; mục tiêu dài hạn mọc xa hơn.
-  - Người dùng không phải đặt tay.
-- **Độ cao núi:** theo độ lớn mục tiêu (tổng số buổi, trang hoặc trạm, và độ dài thời gian).
-  - Ví dụ 200 buổi IELTS cao hơn 5 trạm Blog.
-- **Khi thêm:** núi mọc lên có chuyển động, rừng lan ra quanh chân núi, cắm cờ màu của mục tiêu, có đường leo và người leo ở chân núi.
-- **Mục tiêu đã xong:** núi giữ nguyên, cờ đổi sang vàng, trên đỉnh có ụ đá ghi ngày chinh phục.
-- **Tạm dừng:** sương phủ mờ ngọn núi, người leo dựng lều nghỉ giữa sườn.
-- **Bỏ:** núi lún dần thành đồi thấp, vẫn còn dấu vết trên bản đồ.
+## A. App thật (trang chính)
 
-## Thể hiện "đang đi đến đâu" rõ và hấp dẫn hơn (chốt 16/12/2026)
+1. **Bỏ giờ ở dòng đã học IELTS**, giống chạy bộ.
+   - Hiển thị "Đã học Viết 45 phút", không còn "… lúc 22:10".
+   - Trên dòng thời gian, mục IELTS ghi "Tối".
 
-Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một người leo nhỏ và nhãn %, nên chưa đủ rõ. Sẽ làm cả 5 phần sau:
+## B. Bản mẫu Bản đồ sống (`/mau/`)
 
-1. **Các trạm trên đường lên đỉnh** (kiểu leo Everest)
-   - Gồm Trại gốc, Trại 1, Trại 2, Trại 3 và Đỉnh; mỗi trạm ứng với 25%.
-   - Trạm đã tới: có cờ cắm và lều sáng đèn.
-   - Trạm kế tiếp: ghi chú tay kiểu "còn 12 buổi tới Trại 3".
-2. **Nắng phủ phần đã leo**
-   - Phần núi đã leo được ánh vàng rực như bình minh tràn lên sườn.
-   - Phần còn lại nằm trong bóng lạnh và tuyết.
-   - Khi đánh dấu một buổi, vệt nắng dâng lên thêm.
-3. **Lát cắt núi khi bấm vào** (thay cho thẻ mục tiêu hiện tại)
-   - Bảng bên cạnh vẽ hình dáng ngọn núi giống app leo núi.
-   - Trên đó có đường đi, chấm "bạn ở đây", các trạm, phần còn lại và ngày dự kiến lên đỉnh theo nhịp hiện tại.
-4. **Người leo "kế hoạch" đi cùng**
-   - Một bóng mờ đứng ở chỗ đáng lẽ phải tới, tính theo hạn chót.
-   - Đi trước kế hoạch thì hiện màu xanh, ví dụ "nhanh hơn kế hoạch 6 buổi".
-   - Bị tụt lại thì hiện màu cam, ví dụ "chậm 4 buổi".
-5. **Dãy núi chân trời** (dải tổng quan)
-   - Một dải ngang phía dưới vẽ bóng mọi ngọn núi xếp cạnh nhau.
-   - Mỗi núi được tô màu tới độ cao đã leo, kèm %; nếu có bóng "kế hoạch" thì hiện luôn trên dải.
-   - Bấm vào núi nào thì bản đồ bay tới núi đó.
+### B1. Điều khiển và nội dung
+2. **Thanh chọn giờ có 3 chế độ:** Sáng · Tối · Theo giờ thực.
+   - Thay cho nút bấm xoay vòng ở góc trái hiện nay.
+   - Chế độ "Theo giờ thực" vẫn đổi qua bình minh, ban ngày, hoàng hôn và đêm theo đồng hồ.
+3. **Câu nói động lực mỗi ngày.**
+   - Một tờ giấy dán băng keo, cố định ở giữa phía trên màn hình, thấy được ở mọi tầng.
+   - Có tranh nền nhỏ theo chủ đề câu nói, câu tự đổi mỗi 4 tiếng như app thật.
+   - Thu gọn được; ở tầng "Tầm nhìn" thì tạm ẩn để nhường chỗ cho câu tầm nhìn.
 
-## Bớt cảnh phụ, dồn chi tiết vào đường đi và mục tiêu (chốt 16/12/2026)
+### B2. Mục tiêu và tiến độ
+4. **Thêm mục tiêu.**
+   - Núi mới tự xếp theo hạn chót: gần hạn thì mọc gần chỗ hôm nay, dài hạn thì xa hơn.
+   - Độ cao núi theo độ lớn mục tiêu.
+   - Lúc thêm, núi mọc lên có chuyển động, rừng lan ra, cắm cờ màu mục tiêu, có đường leo và người leo.
+5. **Trạng thái mục tiêu.**
+   - Xong: cờ vàng, trên đỉnh có ụ đá ghi ngày chinh phục.
+   - Tạm dừng: sương phủ núi, người leo dựng lều nghỉ.
+   - Bỏ: núi lún dần thành đồi thấp.
+6. **Các trạm trên đường lên đỉnh.**
+   - Trại gốc, Trại 1, Trại 2, Trại 3, Đỉnh; mỗi trạm 25%.
+   - Trạm đã tới có cờ và lều sáng đèn; trạm kế tiếp ghi "còn 12 buổi tới Trại 3".
+7. **Nắng phủ phần đã leo.**
+   - Sườn đã leo ánh vàng như bình minh, phần còn lại trong bóng lạnh và tuyết.
+   - Mỗi lần đánh dấu một buổi, vệt nắng dâng lên.
+8. **Lát cắt núi khi bấm vào** (thay cho thẻ mục tiêu).
+   - Hình dáng ngọn núi kèm chấm "bạn ở đây", các trạm, phần còn lại và ngày dự kiến lên đỉnh.
+9. **Người leo "kế hoạch" đi cùng.**
+   - Bóng mờ đứng ở chỗ đáng lẽ phải tới theo hạn chót.
+   - Hiện xanh khi đi trước kế hoạch, cam khi tụt lại, kèm số buổi chênh lệch.
+10. **Dãy núi chân trời.**
+    - Dải ngang so sánh mọi mục tiêu, mỗi núi tô màu tới độ cao đã leo.
+    - Bấm vào núi nào thì bản đồ bay tới núi đó.
+11. **Đỉnh núi thật hùng vĩ.** Sẽ đưa phương án để bạn chọn trước khi làm, ví dụ:
+    - Vách đá sắc, chóp tuyết và sông băng.
+    - Mây quấn lưng núi; nắng chiều chiếu đỏ đỉnh.
+    - Dãy núi phụ làm nền; đỉnh càng gần đích càng sáng.
 
-**Lược bỏ:** không bỏ gì (cập nhật 16/12/2026). Ao hồ và 3 con suối đều **giữ lại**, vì đo thấy chúng gần như không làm nặng máy.
+### B3. Đường đi và cảnh quan
+12. **Đường mòn tỏa nhánh** từ chỗ hôm nay tới từng núi mục tiêu.
+13. **Dấu chân có hình:** dấu giày cho ngày chạy, cuốn sách mở cho ngày học, cả hai dấu cho ngày làm cả hai, vòng nhạt cho ngày trống.
+14. **Cờ giấy nhỏ ở ngày có ghi chú:** rê chuột vào là hiện nội dung.
+15. **Tập trung theo khoảng cách:** quanh đường đi và núi mục tiêu thì đậm, nhiều chi tiết; càng xa càng nhạt thành nét phác.
+16. **Thêm hình thù cho đẹp và sinh động.** Sẽ đưa phương án để bạn chọn, ví dụ:
+    - Đá tảng, hoa dại, hàng rào gỗ dọc đường.
+    - Cầu gỗ, cối xay gió.
+    - Hươu, thỏ ở bìa rừng; diều hoặc khinh khí cầu trên cao.
+    - Đom đóm quanh lửa trại về đêm.
+17. **Giữ nguyên:**
+    - Ao hồ, 3 con suối, chim bay và cây rải rác (có thể thêm cây).
+    - Rừng trên núi mục tiêu.
+    - Lửa trại và lều hôm nay, lều trạm tuần, ụ đá đầu tháng.
 
-**Giữ lại:**
-- Chim bay.
-- Cây rải rác; có thể thêm cây rải rác.
-- Rừng trên sườn núi mục tiêu.
-- Lửa trại và lều ở chỗ hôm nay; lều trạm tuần; ụ đá đầu tháng.
-- Ánh sáng đổi theo giờ.
+### B4. Kỹ thuật đi kèm
+18. Bỏ giới hạn 4 núi để thêm bao nhiêu mục tiêu cũng được.
+19. Tầng "Mục tiêu năm" tự phóng to hoặc thu nhỏ cho vừa mọi đỉnh.
+20. Mỗi mục tiêu thêm ngày bắt đầu và hạn chót. Bản mẫu dùng ngày giả; app thật cần thêm ô nhập.
+21. Giảm còn khoảng 20 khung hình/giây khi không chạm chuột, để máy mát và đỡ hao pin.
 
-**Đã duyệt, sẽ làm:**
-- **Đường mòn tỏa nhánh:** từ chỗ hôm nay, đường chia nhánh dẫn tới từng núi mục tiêu, không chỉ riêng IELTS. Nhìn là thấy mình đang đứng đâu so với từng mục tiêu.
-- **Dấu chân có hình:** ngày chạy là dấu giày, ngày học IELTS là cuốn sách mở, ngày làm cả hai có cả hai dấu, ngày trống là vòng nhạt.
-- **Tập trung theo khoảng cách:** vùng quanh đường đi và núi mục tiêu đậm màu, nhiều chi tiết; càng xa càng nhạt dần thành nét phác, nhưng vẫn có cây rải rác và chim bay.
-- **Thêm hình thù cho đẹp và sinh động.** Chưa chốt cụ thể; khi làm sẽ đưa vài phương án để bạn chọn, ví dụ:
-  - Đá tảng, bụi hoa dại, hàng rào gỗ nhỏ dọc đường mòn.
-  - Cầu gỗ, cối xay gió hoặc lều canh trên các nhánh đường.
-  - Đàn hươu hoặc thỏ ở bìa rừng; cánh diều hoặc khinh khí cầu bay trên cao.
-  - Khói bếp, đom đóm về đêm quanh lửa trại.
+---
 
-- **Cờ giấy nhỏ ở ngày có ghi chú:** rê chuột vào là hiện nội dung (đã duyệt 16/12/2026).
-- **Đỉnh núi thật hùng vĩ** (đã duyệt 16/12/2026). Chưa chốt cách làm; khi làm sẽ đưa phương án để chọn, ví dụ:
-  - Núi cao và dốc hơn hẳn vùng xung quanh, sống núi sắc, vách đá lởm chởm.
-  - Chóp tuyết dày, sông băng chảy xuống sườn.
-  - Mây quấn ngang lưng núi; đỉnh nhô lên trên biển mây.
-  - Ánh nắng cuối ngày chiếu đỏ đỉnh núi, bóng núi đổ dài xuống thung lũng.
-  - Dãy núi phụ thấp hơn bao quanh làm nền để đỉnh chính nổi bật.
-  - Đỉnh càng gần đích thì càng sáng rực như đang chờ bạn.
+**Không làm:** biển chỉ đường ở ngã rẽ.
 
-**Không làm:**
-- Biển chỉ đường ở ngã rẽ (bạn quyết định không cần, 16/12/2026).
+**Cần bạn chọn khi bắt đầu làm:** cách làm đỉnh núi hùng vĩ (mục 11) và các hình thù trang trí (mục 16).
 
-## App thật: chờ làm cùng đợt (16/12/2026)
-
-- Bỏ giờ ở dòng đã học IELTS, giống chạy bộ: "Đã học Viết 45 phút" thay cho "… lúc 22:10". Dòng thời gian ghi "Tối".
-- Thanh chọn giờ: 3 chế độ **Sáng**, **Tối**, **Theo giờ thực**, thay cho nút bấm xoay vòng hiện tại.
-- Câu nói động lực mỗi ngày trên bản đồ: chờ bạn chọn vị trí.
-
-## Ghi chú kỹ thuật
-
-- Bản mẫu hiện chỉ chứa được **4 núi**: shader địa hình dùng `vec4` cho 4 mục tiêu.
-  - Để thêm tùy ý, cần chuyển phần độ cao từng núi sang texture hoặc mảng.
-- Tầng "Mục tiêu năm" cần tự phóng to hoặc thu nhỏ cho vừa mọi đỉnh khi có nhiều núi.
-- Người leo "kế hoạch" và ngày dự kiến lên đỉnh cần thêm dữ liệu cho mỗi mục tiêu: ngày bắt đầu và hạn chót.
-
-- Hiệu năng (đo ngày 16/12/2026):
-  - Sông hồ gần như không làm nặng. Lúc mở trang chỉ thêm khoảng 6 ms trên tổng khoảng 430 ms dựng địa hình. Khi chạy, phần nước chiếm khoảng 1/6 phép tính màu của mặt đất.
-  - Cái tốn nhất hiện là bản đồ vẽ lại liên tục 60 khung/giây kể cả khi đứng yên. Khi làm đợt tới: giảm còn khoảng 20 khung/giây khi không chạm chuột, giống app chính.
-
-## Câu hỏi còn mở
-
-- Dòng IELTS "Đã học Đọc 45 phút lúc 22:10": có bỏ giờ giống dòng chạy bộ không?
-- Thanh menu bên trái trên máy bạn có bị mất thật không, hay ảnh chụp chỉ bị cắt?
+**Đo hiệu năng (16/12/2026):** ao hồ và suối gần như không làm nặng máy (thêm khoảng 6 ms trên tổng khoảng 430 ms dựng địa hình). Cái tốn nhất là vẽ lại liên tục 60 khung/giây, sẽ xử lý ở mục 21.
