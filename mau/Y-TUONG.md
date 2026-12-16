@@ -68,8 +68,8 @@ Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một ngườ
   - Dãy núi phụ thấp hơn bao quanh làm nền để đỉnh chính nổi bật.
   - Đỉnh càng gần đích thì càng sáng rực như đang chờ bạn.
 
-**Chưa duyệt** (bạn chưa nhắc tới, giữ lại để hỏi):
-- Biển chỉ đường ở ngã rẽ, ví dụ "↗ IELTS · còn 116 buổi".
+**Không làm:**
+- Biển chỉ đường ở ngã rẽ (bạn quyết định không cần, 16/12/2026).
 
 ## Ghi chú kỹ thuật
 
