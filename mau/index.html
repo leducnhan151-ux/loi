@@ -316,6 +316,11 @@ body.flying #labels{opacity:0;transition:opacity .35s}
 .chapter .tnGhost{position:absolute;left:0;display:block;white-space:nowrap;pointer-events:none;font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.6vw,70px);line-height:.92;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.2px var(--pine)}
 body[data-phase=dem] .chapter .tnGhost{-webkit-text-stroke-color:#F3EFE5}
 
+
+/* nhúng trong app thật */
+.live .brand,.live .back{display:none}
+.live #phase{top:34px}.live #seal{top:126px}
+.live #peak .states{grid-template-columns:1fr 1fr}.live #peak .states button{white-space:nowrap;color:var(--ink)}.live #peak .states button:hover{background:#fff}
 </style>
 </head>
 <body>
@@ -406,6 +411,18 @@ h+='<circle cx="50" cy="50" r="3.2" fill="#1F3A32"/><circle cx="50" cy="50" r="1
 [['B',50,16.5,'#B5462A'],['Đ',85.5,52.7,'#1F3A32'],['N',50,89.5,'#1F3A32'],['T',14.5,52.7,'#1F3A32']].forEach(function(t){h+='<text x="'+t[1]+'" y="'+t[2]+'" font-size="7.5" font-weight="700" text-anchor="middle" fill="'+t[3]+'" font-family="JetBrains Mono,monospace">'+t[0]+'</text>';});
 s.innerHTML=h;})();
 </script>
-<script src="mau.js?v=20261216d"></script>
+<script>
+(function () {
+  var V = '20261217a', live = /[?&]live=1/.test(location.search);
+  function go() { var s = document.createElement('script'); s.src = 'mau.js?v=' + V; document.body.appendChild(s); }
+  if (!live) { go(); return; }
+  document.documentElement.classList.add('live');
+  addEventListener('message', function f(e) {
+    if (e.origin !== location.origin || !e.data || e.data.src !== 'labanapp' || e.data.type !== 'data') return;
+    removeEventListener('message', f); window.LIVE_DATA = e.data.payload; go();
+  });
+  parent.postMessage({ src: 'labanmap', type: 'ready' }, location.origin);
+})();
+</script>
 </body>
 </html>

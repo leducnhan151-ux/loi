@@ -47,6 +47,7 @@ section:has(> [data-ext].fx-on) > svg.fx-fb,div:has(> [data-ext].fx-on) > svg.fx
 .rv.in{opacity:1;transform:none}
 .lift,.nv{transition:transform .2s ease,box-shadow .2s ease,background .2s,color .2s,translate .4s cubic-bezier(.2,.8,.2,1)}
 html.fx-cursor,html.fx-cursor *{cursor:none!important}
+html.mapOn .fx-cur{opacity:0!important}html.mapOn body{overflow:hidden}
 html.fx-cursor input,html.fx-cursor textarea,html.fx-cursor [contenteditable=true]{cursor:text!important}
 .fx-cur{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;transition:opacity .25s}
 .fx-cur .b{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#1F2B27;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
@@ -1500,7 +1501,7 @@ input[type=date]{font-family:inherit}
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="runtime.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261217a"></script>
 <script src="fx.js"></script>
 </body>
 </html>

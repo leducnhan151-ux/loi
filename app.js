@@ -230,6 +230,66 @@
     if (anyPending()) setTimeout(go, 1500); else go();
   }
 
+  // ================= Bản đồ sống (nhúng mau/?live=1 vào màn Bản đồ) =================
+  var MAPDATA = null, MAPACT = null, mapFrame = null, mapSig = '', mapSelf = false, mapReady = false;
+  function sigOf(d) { return d ? JSON.stringify(d) : ''; }
+  function placeMap() {
+    if (!mapFrame) return;
+    var side = document.querySelector('.side'), r = side && side.getBoundingClientRect();
+    var left = r && r.width && r.right > 0 ? Math.round(r.right) : 0;
+    mapFrame.style.left = left + 'px'; mapFrame.style.width = (innerWidth - left) + 'px';
+  }
+  function loadMap(noIntro) {
+    mapReady = false; mapSig = sigOf(MAPDATA);
+    mapFrame.dataset.noIntro = noIntro ? '1' : '';
+    mapFrame.src = 'mau/?live=1&t=' + Date.now();
+  }
+  function sendMapData() {
+    if (!mapFrame || !mapFrame.contentWindow || !MAPDATA) return;
+    var payload = JSON.parse(JSON.stringify(MAPDATA)); payload.noIntro = mapFrame.dataset.noIntro === '1';
+    mapFrame.contentWindow.postMessage({ src: 'labanapp', type: 'data', payload: payload }, location.origin);
+    mapReady = true;
+  }
+  function syncMap() {
+    var on = U.screen === 'goals' && canWrite() && !!MAPDATA;
+    document.documentElement.classList.toggle('mapOn', on);
+    if (!on) { if (mapFrame) mapFrame.style.display = 'none'; return; }
+    if (!mapFrame) {
+      mapFrame = document.createElement('iframe');
+      mapFrame.title = 'Bản đồ sống';
+      mapFrame.setAttribute('allow', 'autoplay');
+      mapFrame.style.cssText = 'position:fixed;top:0;left:252px;width:calc(100vw - 252px);height:100vh;border:0;z-index:12;background:#F3EFE5';
+      document.body.appendChild(mapFrame);
+      addEventListener('resize', placeMap);
+      loadMap(false);
+    } else if (mapFrame.style.display === 'none') {
+      mapFrame.style.display = 'block';
+      // dữ liệu đổi khi đang ở màn khác: dựng lại bản đồ (không chạy lại đoạn mở đầu)
+      if (sigOf(MAPDATA) !== mapSig) loadMap(true);
+    } else if (sigOf(MAPDATA) !== mapSig) {
+      // thay đổi do chính bản đồ gây ra thì bản đồ đã tự cập nhật; thay đổi khác (thêm/sửa mục tiêu…) thì dựng lại
+      if (mapSelf) mapSig = sigOf(MAPDATA); else if (mapReady) loadMap(true);
+    }
+    mapSelf = false;
+    mapFrame.style.display = 'block';
+    placeMap();
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data || e.data.src !== 'labanmap' || !mapFrame || e.source !== mapFrame.contentWindow) return;
+    var m = e.data, now = new Date(), tIso = isoOf(now), wd = wdOf(now), PLAN = P.ielts.plan;
+    if (m.type === 'ready') { sendMapData(); return; }
+    if (m.type === 'run' || m.type === 'ie') {
+      if (!canWrite()) { toastWait(); return; }
+      mapSelf = true;
+      if (m.type === 'run') editDay(tIso, function (r) { if (m.on) { r.run = { t: hm() }; delete r.runRest; } else { delete r.run; delete r.runRest; } });
+      else editDay(tIso, function (r) { if (m.on) { r.ie = { min: m.min || PLAN[wd].min || 45, t: hm(), skill: PLAN[wd].min ? PLAN[wd].skill : 'Tự chọn' }; delete r.ieRest; } else { delete r.ie; delete r.ieRest; } });
+      return;
+    }
+    if (m.type === 'detail') { set(m.id === 'eng' ? { screen: 'ielts' } : { screen: 'detail', goalId: m.id }); return; }
+    if (m.type === 'edit' && MAPACT) { MAPACT.edit(m.id); return; }
+    if (m.type === 'add' && MAPACT) { MAPACT.add(); return; }
+  });
+
   function boot() {
     var cfg = window.LOI_CONFIG;
     if (cfg && cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) { bootSupabase(cfg); return; }
@@ -429,6 +489,27 @@
     var gv = {};
     goals.forEach(function (g) { gv[g.id] = g; });
     var eng = gv.eng;
+
+    // ---------- dữ liệu cho Bản đồ sống (màn Bản đồ) ----------
+    MAPDATA = {
+      vision: P.vision || '',
+      ieMin: PLAN[wd].min || 45,
+      days: range(addDays(today, -41), 42).map(function (d) {
+        var iso = isoOf(d), r = dayRec(iso), note = '';
+        (r.entries || []).some(function (e) { if (e.text) { note = e.text; return true; } return false; });
+        return { iso: iso, run: !!r.run, ie: !!r.ie, min: r.ie ? (r.ie.min || 0) : 0, note: note };
+      }),
+      goals: goals.map(function (g) {
+        var mine = (cmap[g.id] || []).map(function (c) { return c.iso; }).sort();
+        var startIso = mine[0] && mine[0] < todayIso ? mine[0] : todayIso; // chưa có ghi chép: bắt đầu từ hôm nay, không bị tính là chậm
+        var endIso = g.deadline && g.deadline > isoOf(addDays(parseIso(startIso), 30)) ? g.deadline : isoOf(addDays(today, 365));
+        return {
+          id: g.id, name: g.name, short: g.short || g.name, color: g.color, cur: g.cur, target: g.target,
+          unit: g.kind === 'mile' ? 'trạm' : g.kind === 'done' ? 'lần' : (g.unit || ''), why: g.why || '',
+          startIso: startIso, endIso: endIso, doneIso: mine.length ? mine[mine.length - 1] : todayIso
+        };
+      })
+    };
     var stones = contribs.filter(function (c) { return c.iso === todayIso; }).length;
 
     // ---------- chạy & IELTS hôm nay ----------
@@ -666,6 +747,7 @@
         set({ ge: { mode: 'edit', id: id, name: g.name, tier: 'year', parent: '', date: g.deadline || '', measure: g.kind === 'done' ? 'done' : 'count', target: g.kind === 'num' ? String(g.target) : '', unit: g.unit || '', base: g.kind === 'num' ? String(g.base || 0) : '', why: g.why || '', color: g.ci || 0, mile: g.kind === 'mile', core: !!g.core } });
       };
     };
+    MAPACT = { add: openNewGoal('year'), edit: function (id) { if (byId[id]) openEditGoal(id)(); } };
     var openEditSub = function (id) {
       return function () {
         var x = P.subs.find(function (u) { return u.id === id; });
@@ -1164,7 +1246,7 @@
       auth: U.auth, authCan: S.mode === 'sb' && !!sbUser, authCantSend: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((U.auth.email || '').trim()) || U.auth.busy,
       authBtn: U.auth.busy ? 'Đang gửi…' : U.auth.sent ? 'Gửi lại link' : 'Gửi link đăng nhập', authHasErr: !!U.auth.err,
       onAuthEmail: function (ev) { U.auth = Object.assign({}, U.auth, { email: ev.target.value, err: '' }); app.onChange(); }, sendLink: sendLink, signOut: signOut,
-      showFab: !U.open && !U.ge && !U.iem, sync: sync, heroH: isWeekend ? '290px' : '200px', heroRun: heroRun, heroIe: heroIe,
+      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, heroH: isWeekend ? '290px' : '200px', heroRun: heroRun, heroIe: heroIe,
       sky: sky, tq: tq, nextQuote: function () { set({ qShift: U.qShift + 1 }); }, toQuotes: go('quotes'),
       climb: climb, badges: badges,
       qCount: allQ.length, qFilters: qFilters, qList: qList, qEmpty: qList.length === 0, qd: U.qDraft, qCatPick: qCatPick,
@@ -1226,7 +1308,7 @@
   }
 
   // ================= khởi động =================
-  app = { renderVals: renderVals, afterRender: function () { if (window.LoiFX) window.LoiFX.afterRender(); } };
+  app = { renderVals: renderVals, afterRender: function () { if (window.LoiFX) window.LoiFX.afterRender(); syncMap(); } };
   var tpl = document.getElementById('tpl');
   window.LoiRuntime.mount(document.getElementById('app'), tpl, app);
   boot();
