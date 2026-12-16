@@ -40,8 +40,9 @@ Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một ngườ
 
 ## Bớt cảnh phụ, dồn chi tiết vào đường đi và mục tiêu (chốt 16/12/2026)
 
-**Lược bỏ** (đã xác nhận):
-- 3 con suối và 3 hồ nước, cùng tên các hồ, suối.
+**Lược bỏ** (cập nhật 16/12/2026):
+- Ao hồ: **giữ lại** (đổi ý sau khi biết hồ gần như không làm nặng máy).
+- 3 con suối: chưa rõ, cần hỏi lại là bỏ hay giữ cùng hồ.
 
 **Giữ lại:**
 - Chim bay.
@@ -60,9 +61,17 @@ Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một ngườ
   - Đàn hươu hoặc thỏ ở bìa rừng; cánh diều hoặc khinh khí cầu bay trên cao.
   - Khói bếp, đom đóm về đêm quanh lửa trại.
 
+- **Cờ giấy nhỏ ở ngày có ghi chú:** rê chuột vào là hiện nội dung (đã duyệt 16/12/2026).
+- **Đỉnh núi thật hùng vĩ** (đã duyệt 16/12/2026). Chưa chốt cách làm; khi làm sẽ đưa phương án để chọn, ví dụ:
+  - Núi cao và dốc hơn hẳn vùng xung quanh, sống núi sắc, vách đá lởm chởm.
+  - Chóp tuyết dày, sông băng chảy xuống sườn.
+  - Mây quấn ngang lưng núi; đỉnh nhô lên trên biển mây.
+  - Ánh nắng cuối ngày chiếu đỏ đỉnh núi, bóng núi đổ dài xuống thung lũng.
+  - Dãy núi phụ thấp hơn bao quanh làm nền để đỉnh chính nổi bật.
+  - Đỉnh càng gần đích thì càng sáng rực như đang chờ bạn.
+
 **Chưa duyệt** (bạn chưa nhắc tới, giữ lại để hỏi):
 - Biển chỉ đường ở ngã rẽ, ví dụ "↗ IELTS · còn 116 buổi".
-- Cờ giấy nhỏ ở ngày có ghi chú; rê chuột vào là hiện nội dung.
 
 ## Ghi chú kỹ thuật
 
