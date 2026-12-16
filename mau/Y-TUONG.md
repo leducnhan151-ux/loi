@@ -71,6 +71,12 @@ Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một ngườ
 **Không làm:**
 - Biển chỉ đường ở ngã rẽ (bạn quyết định không cần, 16/12/2026).
 
+## App thật: chờ làm cùng đợt (16/12/2026)
+
+- Bỏ giờ ở dòng đã học IELTS, giống chạy bộ: "Đã học Viết 45 phút" thay cho "… lúc 22:10". Dòng thời gian ghi "Tối".
+- Thanh chọn giờ: 3 chế độ **Sáng**, **Tối**, **Theo giờ thực**, thay cho nút bấm xoay vòng hiện tại.
+- Câu nói động lực mỗi ngày trên bản đồ: chờ bạn chọn vị trí.
+
 ## Ghi chú kỹ thuật
 
 - Bản mẫu hiện chỉ chứa được **4 núi**: shader địa hình dùng `vec4` cho 4 mục tiêu.
