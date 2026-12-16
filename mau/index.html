@@ -37,9 +37,9 @@ button{font-family:inherit;cursor:pointer}
 .brand small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#56625C}
 .back{position:fixed;left:40px;top:86px;z-index:5;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#56625C;text-decoration:none;border-bottom:1px solid transparent}.back:hover{color:var(--ink);border-color:var(--ink)}
 /* tên tầng khổng lồ */
-.chapter{position:fixed;left:36px;bottom:30px;z-index:4;pointer-events:none}
+.chapter{position:fixed;left:36px;bottom:150px;z-index:4;pointer-events:none}
 .chapter .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#56625C;margin:0 0 6px 4px}
-#tierName{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(64px,9vw,132px);line-height:.92;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.3px var(--pine);opacity:.85}
+#tierName{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(48px,6vw,92px);line-height:.92;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.3px var(--pine);opacity:.85}
 #tierName.swap{animation:sw .9s cubic-bezier(.2,.75,.15,1) both}
 @keyframes sw{from{clip-path:inset(0 0 100% 0);transform:translateY(.35em)}to{clip-path:inset(-.1em -.1em -.2em -.1em);transform:none}}
 #readout{font-family:var(--mono);font-size:11px;line-height:1.7;letter-spacing:.06em;color:#56625C;margin:10px 0 0 6px;white-space:pre}
@@ -54,7 +54,7 @@ button{font-family:inherit;cursor:pointer}
 #tiers button.on{color:var(--ink);font-weight:700}#tiers button.on::after{transform:scaleY(1)}
 #tiers button:hover{color:var(--ink)}
 /* tầm nhìn */
-#vision{position:fixed;left:50%;top:15%;transform:translateX(-50%);width:min(900px,80vw);text-align:center;z-index:4;pointer-events:none;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(26px,3vw,42px);line-height:1.3;color:var(--pine);opacity:0;text-shadow:0 2px 24px rgba(243,239,229,.9)}
+#vision{position:fixed;left:0;top:0;width:min(640px,56vw);text-align:center;z-index:4;pointer-events:none;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(20px,2vw,28px);line-height:1.35;color:var(--pine);opacity:0;text-shadow:0 0 10px var(--paper),0 0 22px var(--paper);will-change:transform}
 /* bảng hôm nay */
 .dock{position:fixed;right:36px;bottom:32px;z-index:6;width:400px;padding:20px 22px;border-radius:22px;background:rgba(31,58,50,.94);backdrop-filter:blur(10px);color:#F3F5F1;box-shadow:0 30px 60px -30px rgba(16,30,24,.8);display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
 .dock .num{grid-row:span 2;font-family:var(--serif);font-size:74px;line-height:.85;font-weight:500;color:var(--sun);letter-spacing:-.04em}
@@ -84,18 +84,118 @@ button{font-family:inherit;cursor:pointer}
 #card li.r::before{background:#D9622B}#card li.e::before{background:#3A6FC4}#card li.n{color:#8A948E;font-weight:500}#card li.n::before{border:2px solid #CFC7B4}
 #card .x{position:absolute;right:10px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:22px;color:#56625C}#card .x:hover{background:#F0EBDF}
 /* gợi ý */
-.hint{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:5;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#56625C;background:rgba(255,253,248,.75);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;border:1px solid rgba(31,58,50,.12);white-space:nowrap}
-.hint b{color:var(--ink)}
-.legend{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:4;display:flex;gap:14px;font-family:var(--mono);font-size:11px;color:#56625C;background:rgba(255,253,248,.7);padding:6px 12px;border-radius:999px}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
-#toast{position:fixed;left:50%;top:40px;transform:translate(-50%,-12px);opacity:0;z-index:9;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;transition:all .4s cubic-bezier(.2,.8,.2,1)}
+#hint{position:fixed;left:50%;bottom:158px;transform:translate(-50%,10px);opacity:0;transition:opacity .6s,transform .6s;pointer-events:none;z-index:5;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#56625C;background:rgba(255,253,248,.75);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;border:1px solid rgba(31,58,50,.12);white-space:nowrap}
+#hint b{color:var(--ink)}#hint.on{opacity:1;transform:translateX(-50%)}
+#toast{position:fixed;left:50%;top:196px;transform:translate(-50%,-12px);opacity:0;z-index:9;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;transition:all .4s cubic-bezier(.2,.8,.2,1)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 /* vào trang */
-.brand,.nav,.chapter,.dock,.hint,.legend,.back,#phase,#seal{opacity:0;transform:translateY(14px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
-body.ready .brand,body.ready .nav,body.ready .chapter,body.ready .dock,body.ready .hint,body.ready .legend,body.ready .back,body.ready #phase{opacity:1;transform:none}body.ready #seal{opacity:.82;transform:none}
-body.ready .nav{transition-delay:.15s}body.ready .chapter{transition-delay:.35s}body.ready .dock{transition-delay:.55s}body.ready .legend,body.ready .hint{transition-delay:.8s}
-.hint{transform:translate(-50%,14px)}body.ready .hint{transform:translateX(-50%)}
-.legend{transform:translate(-50%,14px)}body.ready .legend{transform:translateX(-50%)}
+.brand,.nav,.chapter,.dock,#range,#quote,.back,#phase,#seal{opacity:0;transform:translateY(14px);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+body.ready .brand,body.ready .nav,body.ready .chapter,body.ready .dock,body.ready #range,body.ready #quote,body.ready .back,body.ready #phase{opacity:1;transform:none}body.ready #seal{opacity:.82;transform:none}
+body.ready .nav{transition-delay:.15s}body.ready .chapter{transition-delay:.35s}body.ready .dock{transition-delay:.55s}body.ready #range{transition-delay:.7s}body.ready #quote{transition-delay:.9s}
+
+/* giờ: Sáng · Tối · Theo giờ thực */
+#phase{position:fixed;left:40px;top:118px;z-index:5;display:flex;flex-direction:column;gap:6px}
+#phase .seg{display:flex;padding:3px;border-radius:999px;border:1px solid rgba(31,58,50,.2);background:rgba(255,253,248,.78);backdrop-filter:blur(6px)}
+#phase button{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:#56625C;font-size:13px;font-weight:600;transition:background .3s,color .3s}
+#phase button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#phase button[aria-pressed=true]{background:var(--pine);color:#fff}
+#phase button:not([aria-pressed=true]):hover{color:var(--ink);background:rgba(31,58,50,.07)}
+#phaseNow{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#56625C;padding-left:14px}
+body[data-phase=dem] #phaseNow{color:#E7EAF0}
+/* câu nói hôm nay */
+#quote{position:fixed;left:50%;top:24px;z-index:6;width:min(560px,42vw);translate:-50% 0;border-radius:4px;background:#FFFDF8;box-shadow:0 1px 0 rgba(31,58,50,.08),0 22px 44px -26px rgba(31,43,39,.55);rotate:-.6deg}
+#quote::before{content:"";position:absolute;left:50%;top:-10px;width:92px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(232,168,107,.6);z-index:2}
+#quote .body{position:relative;overflow:hidden;border-radius:4px;padding:16px 20px 12px}
+#quote .scene{position:absolute;inset:0;z-index:0;opacity:.95}
+#quote .scene svg{width:100%;height:100%;display:block}
+#quote .body::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#FFFDF8 0%,rgba(255,253,248,.96) 52%,rgba(255,253,248,.55) 78%,rgba(255,253,248,.1) 100%)}
+#quote .tx{position:relative;z-index:1;max-width:78%}
+#quote .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+#quote .vi{margin:5px 0 4px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:17px;line-height:1.38;color:var(--ink)}
+#quote .en{margin:0;font-size:12.5px;line-height:1.45;color:#56625C}
+#quote .en mark{background:linear-gradient(transparent 55%,rgba(232,168,107,.55) 55%);color:var(--ink);font-weight:600;cursor:help}
+#quote .by{margin-top:5px;font-family:var(--mono);font-size:11px;color:#56625C}
+#quote .ft{position:relative;z-index:1;display:flex;gap:6px;margin-top:8px}
+#quote .ft button,#qFold{min-height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(31,58,50,.22);background:rgba(255,253,248,.85);font-size:12px;font-weight:600;color:var(--ink)}
+#quote .ft button:hover,#qFold:hover{background:#fff;border-color:rgba(31,58,50,.45)}
+#qFold{position:absolute;right:12px;bottom:12px;z-index:2}
+body.qfold #quote .body{display:none}
+body.qfold #quote{width:auto;background:transparent;box-shadow:none}body.qfold #quote::before{display:none}
+body.qfold #qFold{position:static;background:#FFFDF8;box-shadow:0 10px 24px -14px rgba(31,43,39,.5)}
+#quote{transition:opacity .5s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+body[data-tier="1"] #quote{opacity:0!important;pointer-events:none;transition-delay:0s!important}
+/* dãy núi chân trời */
+#range{position:fixed;left:36px;right:460px;bottom:28px;z-index:5;padding:10px 14px 8px;border-radius:16px;background:rgba(255,253,248,.82);backdrop-filter:blur(8px);border:1px solid rgba(31,58,50,.12);box-shadow:0 20px 40px -30px rgba(31,43,39,.6)}
+#range .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 4px}
+#range .hd b{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#56625C;font-weight:600}
+#range .lg{display:flex;gap:12px;font-family:var(--mono);font-size:10.5px;color:#56625C;white-space:nowrap}
+#range .lg i{display:inline-block;vertical-align:-1px;margin-right:5px}
+#range .lg .sw1{width:14px;height:9px;background:linear-gradient(#E0B03A,#D9622B);border-radius:2px}
+#range .lg .sw2{width:14px;border-top:1.5px dashed #1F2B27;height:0;vertical-align:3px}
+#range .peaks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.rp{flex:0 0 auto;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;column-gap:6px;padding:4px 6px 3px;border:0;border-radius:10px;background:transparent;transition:background .25s,transform .3s}
+.rp svg{grid-column:1/-1;display:block;margin:0 auto 1px}
+.rp .nm{font-size:12.5px;font-weight:600;color:var(--ink);max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp .pv{font-family:var(--mono);font-size:11px;font-weight:600}
+.rp:hover,.rp.cur{background:rgba(31,58,50,.07)}.rp:hover{transform:translateY(-2px)}
+.rp.st-bo .nm{color:#8A948E;text-decoration:line-through}
+.rp.add{grid-template-columns:auto;justify-items:center;align-content:end;width:92px;color:var(--pine)}
+.rp.add .plus{width:38px;height:38px;margin-bottom:6px;border-radius:50%;border:1.5px dashed rgba(31,58,50,.45);display:grid;place-items:center;font-size:22px;line-height:1}
+.rp.add:hover .plus{background:var(--sun);border-style:solid;border-color:var(--sun)}
+/* lát cắt núi */
+#peak{position:fixed;right:36px;bottom:246px;z-index:7;width:410px;max-height:calc(100vh - 276px);overflow:auto;padding:22px 24px 18px;border-radius:6px;background:#FFFDF8;box-shadow:0 1px 0 rgba(31,58,50,.08),0 30px 60px -28px rgba(31,43,39,.6);transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s}
+#peak.on{transform:none;opacity:1;pointer-events:auto}
+body.panel .nav{opacity:0!important;pointer-events:none}
+#peak .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+#peak h3{margin:6px 40px 8px 0;font-family:var(--serif);font-weight:500;font-size:25px;line-height:1.15;letter-spacing:-.015em}
+#peak .row{display:flex;align-items:flex-end;gap:14px}
+#peak .pc{font-family:var(--serif);font-size:54px;line-height:.85;letter-spacing:-.04em}#peak .pc small{font-size:20px;color:#56625C}
+#peak .meta{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:#56625C;padding-bottom:2px}
+#peak .prof{display:block;width:100%;height:auto;margin:10px 0 4px}
+#peak .sl{font-family:var(--mono);font-size:9.5px;fill:#56625C;letter-spacing:.02em}#peak .sl.b{font-weight:700;fill:var(--ink);font-size:10.5px}
+#peak .eta{margin:4px 0 8px;font-size:13.5px;line-height:1.5;color:#3F4A45}#peak .eta b{color:var(--ink)}
+#peak .pill{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px}
+#peak .pill.ahead{background:#E1F0E6;color:#1E6B45}#peak .pill.behind{background:#FBE6D8;color:#9A4316}
+#peak .why{margin:12px 0 12px;font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.5;color:#3F4A45}
+#peak .states{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:3px;border-radius:12px;background:#F0EBDF}
+#peak .states button{min-height:36px;border:0;border-radius:9px;background:transparent;font-size:12.5px;font-weight:600;color:#56625C}
+#peak .states button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px rgba(31,43,39,.4)}
+#peak .states button:hover{color:var(--ink)}
+#peak .x{position:absolute;right:10px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:22px;color:#56625C}#peak .x:hover{background:#F0EBDF}
+/* nhãn mới */
+.lb.peak.st-xong{box-shadow:0 0 0 2px #E8B33A,0 6px 18px -8px rgba(31,43,39,.45)}
+.lb.peak.st-dung,.lb.peak.st-bo{opacity:0}.lb.peak.st-dung.on{opacity:.85}.lb.peak.st-bo.on{opacity:.6}
+.lb.stn{translate:-50% -100%;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#56625C;background:rgba(255,253,248,.9);padding:2px 7px;border-radius:3px;border:1px solid rgba(31,58,50,.18)}
+.lb.stn.on{color:#fff;background:var(--pine);border-color:var(--pine)}
+.lb.delta{translate:-50% -100%;font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.lb.delta.ahead{background:#E1F0E6;color:#1E6B45}.lb.delta.behind{background:#FBE6D8;color:#9A4316}
+#tip{position:fixed;left:0;top:0;z-index:9;max-width:240px;padding:9px 12px;border-radius:3px;background:#FFFDF4;box-shadow:0 10px 24px -12px rgba(31,43,39,.5);font-family:'Patrick Hand',cursive;font-size:18px;line-height:1.2;color:#3F4A45;pointer-events:none;opacity:0;transition:opacity .2s;rotate:-1.5deg}
+#tip.on{opacity:1}#tip small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#9A5A26;margin-bottom:2px}
+/* thêm núi */
+#addGoal{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:rgba(31,43,39,.28);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
+#addGoal.on{opacity:1;pointer-events:auto}
+#addGoal form{position:relative;width:min(520px,92vw);padding:26px 28px 22px;border-radius:6px;background:#FFFDF8;box-shadow:0 40px 80px -30px rgba(16,30,24,.7);transform:translateY(16px) rotate(-.5deg);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+#addGoal.on form{transform:rotate(-.5deg)}
+#addGoal form::before{content:"";position:absolute;left:50%;top:-10px;width:92px;height:22px;transform:translateX(-50%) rotate(2deg);background:rgba(232,168,107,.6)}
+#addGoal h3{grid-column:1/-1;margin:0;font-family:var(--serif);font-weight:500;font-size:26px}
+#addGoal .lead{grid-column:1/-1;margin:-6px 0 2px;font-size:13px;color:#56625C;line-height:1.5}
+#addGoal label.f{display:flex;flex-direction:column;gap:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#56625C}
+#addGoal label.f.w{grid-column:1/-1}
+#addGoal input,#addGoal textarea{font:inherit;font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);padding:9px 11px;border-radius:8px;border:1.5px solid #DDD6C6;background:#fff;min-height:42px}
+#addGoal textarea{min-height:58px;resize:vertical}
+#addGoal input:focus,#addGoal textarea:focus{outline:none;border-color:var(--pine)}
+#addGoal .sw{display:flex;gap:8px;flex-wrap:wrap;text-transform:none}
+#addGoal .sw label{position:relative;cursor:pointer}
+#addGoal .sw input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+#addGoal .sw i{display:block;width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #DDD6C6}
+#addGoal .sw input:checked+i{box-shadow:0 0 0 2px var(--ink)}
+#addGoal .sw input:focus-visible+i{outline:2px solid var(--sun);outline-offset:2px}
+#addGoal .err{grid-column:1/-1;min-height:18px;margin:0;font-size:13px;color:#B5462A;font-weight:600}
+#addGoal .acts{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+#addGoal .acts button{min-height:44px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:700;border:1.5px solid #DDD6C6;background:#fff;color:var(--ink)}
+#addGoal .acts button[type=submit]{background:var(--pine);border-color:var(--pine);color:#fff}
+#addGoal .acts button[type=submit]:hover{background:#2B4E43}
+body[data-phase=dem] #range{background:rgba(255,253,248,.88)}
 
 /* nhãn minh họa */
 #labels{opacity:0;transition:opacity 1s .4s}body.ready #labels{opacity:1}
@@ -108,13 +208,8 @@ body.ready .nav{transition-delay:.15s}body.ready .chapter{transition-delay:.35s}
 .lb.note svg{position:absolute;left:0;top:-70px;width:70px;height:70px;fill:none;stroke:#B5462A;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:150;stroke-dashoffset:150;transition:stroke-dashoffset 1s .25s cubic-bezier(.4,.1,.2,1)}
 .lb.note.on svg{stroke-dashoffset:0}
 .lb.note.ul svg{left:-70px;transform:scaleX(-1)}.lb.note.ul span{left:auto;right:58px;rotate:2deg}
-/* giờ trong ngày */
-#phase{position:fixed;left:40px;top:118px;z-index:5;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border-radius:999px;border:1px solid rgba(31,58,50,.2);background:rgba(255,253,248,.7);backdrop-filter:blur(6px);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
-#phase i{font-style:normal;font-size:15px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--sun);color:var(--ink)}
-#phase small{color:#56625C;font-size:10px}#phase:hover{background:#fff}
-body[data-phase=dem] #phase i{background:#2B3A5C;color:#F3EFE5}
 /* con dấu hành trình */
-#seal{position:fixed;left:34px;top:170px;z-index:4;width:132px;height:132px;rotate:-11deg;pointer-events:none;mix-blend-mode:multiply;filter:url(#grunge)}
+#seal{position:fixed;left:34px;top:204px;z-index:4;width:132px;height:132px;rotate:-11deg;pointer-events:none;mix-blend-mode:multiply;filter:url(#grunge)}
 #seal text{font-family:var(--mono);font-weight:600;fill:#C8502A}
 /* dấu đóng khi đánh dấu */
 #stampFx{position:fixed;left:50%;top:40%;z-index:9;pointer-events:none;opacity:0;--ink:#C8502A;mix-blend-mode:multiply;filter:url(#grunge)}
@@ -143,7 +238,7 @@ body[data-phase=dem] #tierName{-webkit-text-stroke-color:#F3EFE5;opacity:.75}
 body[data-phase=dem] .brand h1,body[data-phase=dem] .brand small,body[data-phase=dem] .back,body[data-phase=dem] .chapter .k,body[data-phase=dem] #readout,body[data-phase=dem] #tiers button{color:#F3EFE5;text-shadow:0 1px 8px rgba(20,30,50,.6)}
 body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{border-color:rgba(243,239,229,.35)}
 .lb.week{text-shadow:0 0 4px var(--paper),0 0 8px var(--paper)}
-@media (max-width:1180px){#card{right:36px;bottom:250px}.legend{display:none}}
+@media (max-width:1180px){#card{right:36px;bottom:250px}#range .lg{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#stampFx.on{opacity:.9;transform:translate(-50%,-50%) rotate(-8deg)}}
 </style>
 </head>
@@ -155,13 +250,17 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
 
 <header class="brand"><h1>Lối</h1><small>Bản đồ hành trình · bản mẫu</small></header>
 <a class="back" href="../">← Về app hiện tại</a>
-<button id="phase" title="Bản đồ đổi màu theo giờ thật. Bấm để xem thử giờ khác."></button>
+<div id="phase" role="group" aria-label="Ánh sáng bản đồ"><div class="seg">
+  <button data-m="sang" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>Sáng</button>
+  <button data-m="toi" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.8 10.2A5.6 5.6 0 0 1 5.8 3.2a5.6 5.6 0 1 0 7 7z"/></svg>Tối</button>
+  <button data-m="auto" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.6V8l2.4 1.6"/></svg>Theo giờ thực</button>
+</div><div id="phaseNow" aria-live="polite"></div></div>
 <svg id="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealP" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
 <circle cx="60" cy="60" r="56" fill="none" stroke="#C8502A" stroke-width="3"/><circle cx="60" cy="60" r="36" fill="none" stroke="#C8502A" stroke-width="1.5"/>
 <text font-size="9.4" letter-spacing="2.2"><textPath href="#sealP">LỐI · HÀNH TRÌNH <tspan id="yr"></tspan> · NGÀY ĐÃ ĐI ·</textPath></text>
 <text id="walked" x="60" y="66" text-anchor="middle" font-size="26">0</text><text x="60" y="80" text-anchor="middle" font-size="7.5" letter-spacing="1.5">NGÀY</text></svg>
 
-<div class="hint"><b>Kéo</b> để đi · <b>Cuộn</b> để lên/xuống tầng · <b>Shift + kéo</b> để xoay · phím <b>1–4</b></div>
+<div id="hint"><b>Kéo</b> để đi · <b>Cuộn</b> để lên/xuống tầng · <b>Shift + kéo</b> để xoay · phím <b>1–4</b></div>
 
 <nav class="nav" aria-label="Tầng">
   <button id="compass" aria-label="Về hôm nay" title="Về hôm nay"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" id="rose"></svg></button>
@@ -170,7 +269,9 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
 
 <section class="chapter" aria-live="polite"><div class="k">Bạn đang ở tầng</div><span id="tierName">Hôm nay</span><div id="readout"></div></section>
 
-<div class="legend" aria-hidden="true"><span><i style="background:#D9622B"></i>Chạy</span><span><i style="background:#3A6FC4"></i>IELTS</span><span><i style="background:#1F3A32"></i>Cả hai</span><span><i style="background:#CFC7B4"></i>Trống</span></div>
+<section id="range" aria-label="Dãy núi của bạn"><div class="hd"><b>Dãy núi của bạn</b><span class="lg" aria-hidden="true"><span><i class="sw1"></i>đã leo</span><span><i class="sw2"></i>mốc kế hoạch</span><span>dấu giày: chạy · cuốn sách: học</span></span></div><div class="peaks"></div></section>
+
+<section id="quote" aria-label="Câu nói hôm nay"><div class="body"><div class="scene"></div><div class="tx"><div class="cat"></div><p class="vi"></p><p class="en"></p><div class="by"></div></div><div class="ft"><button id="qNext">Câu khác ↻</button></div></div><button id="qFold" aria-expanded="true">Thu gọn</button></section>
 
 <aside class="dock" aria-label="Hôm nay">
   <div class="num" id="dDate">15</div>
@@ -184,10 +285,26 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
 </aside>
 
 <div id="card" role="dialog" aria-live="polite"></div>
+<div id="peak" role="dialog" aria-label="Lát cắt ngọn núi"></div>
+<div id="tip" aria-hidden="true"></div>
+<div id="addGoal" role="dialog" aria-modal="true" aria-labelledby="agT"><form novalidate>
+  <h3 id="agT">Thêm một ngọn núi</h3>
+  <p class="lead">Núi sẽ tự mọc ở phía trước con đường: hạn càng xa núi càng ở xa, mục tiêu càng lớn núi càng cao.</p>
+  <label class="f w">Tên mục tiêu<input name="name" maxlength="60" placeholder="VD: Chạy bán marathon" autocomplete="off"></label>
+  <label class="f">Đơn vị<input name="unit" maxlength="12" placeholder="buổi, trang, km…"></label>
+  <label class="f">Tổng cần đạt<input name="total" type="number" min="1" step="any" inputmode="decimal" placeholder="100"></label>
+  <label class="f">Đã có<input name="done" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+  <div class="f" style="display:flex;flex-direction:column;gap:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#56625C">Màu<div class="sw" role="radiogroup" aria-label="Màu núi"></div></div>
+  <label class="f">Bắt đầu<input name="start" type="date"></label>
+  <label class="f">Hạn chót<input name="end" type="date"></label>
+  <label class="f w">Vì sao bạn muốn lên đỉnh này?<textarea name="why" maxlength="160" placeholder="Một câu thôi, để những hôm mệt mỏi còn nhớ."></textarea></label>
+  <p class="err" role="alert"></p>
+  <div class="acts"><button type="button" class="cancel">Để sau</button><button type="submit">Cho núi mọc</button></div>
+</form></div>
 <div id="toast" role="status"></div>
 <div id="stampFx" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true"><div class="bar t"></div><div class="bar b"></div>
-  <div class="ttl"><div class="k">Bản đồ hành trình của bạn</div><h2>Lối</h2><p>42 ngày · 4 đỉnh núi · 1 con đường</p></div>
+  <div class="ttl"><div class="k">Bản đồ hành trình của bạn</div><h2>Lối</h2><p id="introSub"></p></div>
   <button id="skip">Bỏ qua ›</button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="grunge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
 <script>
