@@ -14,11 +14,36 @@ Các ý tưởng đã chốt, gom lại để làm một lần khi chỉnh bản
 - **Tạm dừng:** sương phủ mờ ngọn núi, người leo dựng lều nghỉ giữa sườn.
 - **Bỏ:** núi lún dần thành đồi thấp, vẫn còn dấu vết trên bản đồ.
 
+## Thể hiện "đang đi đến đâu" rõ và hấp dẫn hơn (chốt 16/12/2026)
+
+Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một người leo nhỏ và nhãn %, nên chưa đủ rõ. Sẽ làm cả 5 phần sau:
+
+1. **Các trạm trên đường lên đỉnh** (kiểu leo Everest)
+   - Gồm Trại gốc, Trại 1, Trại 2, Trại 3 và Đỉnh; mỗi trạm ứng với 25%.
+   - Trạm đã tới: có cờ cắm và lều sáng đèn.
+   - Trạm kế tiếp: ghi chú tay kiểu "còn 12 buổi tới Trại 3".
+2. **Nắng phủ phần đã leo**
+   - Phần núi đã leo được ánh vàng rực như bình minh tràn lên sườn.
+   - Phần còn lại nằm trong bóng lạnh và tuyết.
+   - Khi đánh dấu một buổi, vệt nắng dâng lên thêm.
+3. **Lát cắt núi khi bấm vào** (thay cho thẻ mục tiêu hiện tại)
+   - Bảng bên cạnh vẽ hình dáng ngọn núi giống app leo núi.
+   - Trên đó có đường đi, chấm "bạn ở đây", các trạm, phần còn lại và ngày dự kiến lên đỉnh theo nhịp hiện tại.
+4. **Người leo "kế hoạch" đi cùng**
+   - Một bóng mờ đứng ở chỗ đáng lẽ phải tới, tính theo hạn chót.
+   - Đi trước kế hoạch thì hiện màu xanh, ví dụ "nhanh hơn kế hoạch 6 buổi".
+   - Bị tụt lại thì hiện màu cam, ví dụ "chậm 4 buổi".
+5. **Dãy núi chân trời** (dải tổng quan)
+   - Một dải ngang phía dưới vẽ bóng mọi ngọn núi xếp cạnh nhau.
+   - Mỗi núi được tô màu tới độ cao đã leo, kèm %; nếu có bóng "kế hoạch" thì hiện luôn trên dải.
+   - Bấm vào núi nào thì bản đồ bay tới núi đó.
+
 ## Ghi chú kỹ thuật
 
 - Bản mẫu hiện chỉ chứa được **4 núi**: shader địa hình dùng `vec4` cho 4 mục tiêu.
   - Để thêm tùy ý, cần chuyển phần độ cao từng núi sang texture hoặc mảng.
 - Tầng "Mục tiêu năm" cần tự phóng to hoặc thu nhỏ cho vừa mọi đỉnh khi có nhiều núi.
+- Người leo "kế hoạch" và ngày dự kiến lên đỉnh cần thêm dữ liệu cho mỗi mục tiêu: ngày bắt đầu và hạn chót.
 
 ## Câu hỏi còn mở
 
