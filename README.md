@@ -1,4 +1,4 @@
-# Lối – mục tiêu và nhật ký
+# La Bàn – mục tiêu và nhật ký
 
 Web cá nhân để theo dõi mục tiêu và ghi nhật ký mỗi ngày. Dữ liệu đồng bộ qua Supabase, đăng nhập bằng link gửi qua email.
 

@@ -1150,7 +1150,7 @@
     } else if (S.dead || (S.err && S.err !== 'unavailable' && S.err !== 'resource_exhausted')) {
       sync = { label: 'Lỗi lưu dữ liệu', dot: '#E0604D', title: 'Mã lỗi: ' + S.err, banner: true, bannerBg: '#FBE4DF', bannerFg: '#8E2F22', bannerText: S.err === 'quota_exceeded' ? 'Kho dữ liệu đã đầy, thay đổi mới chưa lưu được.' : 'Mất kết nối tới kho dữ liệu. Tải lại trang để thử lại; thay đổi gần nhất có thể chưa được lưu.' };
     } else if (!canWrite()) {
-      sync = { label: S.timedOut ? 'Chưa tải được dữ liệu…' : 'Đang tải dữ liệu…', dot: '#8FA3C7', title: '', banner: S.timedOut, bannerBg: '#E6E8E2', bannerFg: '#1F2B27', bannerText: 'Chưa tải được dữ liệu của bạn, Lối vẫn đang thử. Tạm thời chưa sửa được gì.' };
+      sync = { label: S.timedOut ? 'Chưa tải được dữ liệu…' : 'Đang tải dữ liệu…', dot: '#8FA3C7', title: '', banner: S.timedOut, bannerBg: '#E6E8E2', bannerFg: '#1F2B27', bannerText: 'Chưa tải được dữ liệu của bạn, La Bàn vẫn đang thử. Tạm thời chưa sửa được gì.' };
     } else if (anyPending()) {
       sync = { label: 'Đang lưu…', dot: '#E8A86B', title: '', banner: false };
     } else {
