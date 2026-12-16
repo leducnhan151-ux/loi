@@ -40,9 +40,7 @@ Hiện tại tiến độ chỉ là vòng màu trên sườn núi, một ngườ
 
 ## Bớt cảnh phụ, dồn chi tiết vào đường đi và mục tiêu (chốt 16/12/2026)
 
-**Lược bỏ** (cập nhật 16/12/2026):
-- Ao hồ: **giữ lại** (đổi ý sau khi biết hồ gần như không làm nặng máy).
-- 3 con suối: chưa rõ, cần hỏi lại là bỏ hay giữ cùng hồ.
+**Lược bỏ:** không bỏ gì (cập nhật 16/12/2026). Ao hồ và 3 con suối đều **giữ lại**, vì đo thấy chúng gần như không làm nặng máy.
 
 **Giữ lại:**
 - Chim bay.
