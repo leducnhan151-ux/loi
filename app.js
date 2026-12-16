@@ -505,7 +505,7 @@
     // ---------- cuối tuần ----------
     var tl = (rec.entries || []).map(function (e) { return Object.assign({}, e); });
     if (run) tl.push({ t: runT(run.t), timeLabel: 'Sáng', text: wd === 5 ? 'Chạy dài cuối tuần' : 'Chạy bộ buổi sáng', goalId: 'run', amount: 0, mood: 0, core: 1 });
-    if (ie) tl.push({ t: ie.t, timeLabel: 'Tối', text: 'IELTS · ' + (ie.skill || todayPlan.skill) + ' · ' + ie.min + ' phút', goalId: 'eng', amount: 0, mood: 0, core: 1 });
+    if (ie) tl.push({ t: ie.t, text: 'IELTS · ' + (ie.skill || todayPlan.skill) + ' · ' + ie.min + ' phút', goalId: 'eng', amount: 0, mood: 0, core: 1 });
     var timeline = tl.sort(function (a, b) { return (a.t || '') < (b.t || '') ? -1 : 1; }).map(function (e) {
       var g = byId[e.goalId];
       return {
@@ -1177,7 +1177,7 @@
       weRunTitle: wd === 5 ? 'Sáng nay · Chạy dài' : 'Sáng nay · Chạy bộ', runsWeek: weekRecs.filter(function (r) { return r.run; }).length, runsWeekGoal: plan.runs + 1,
       runDoneLabel: run ? 'Đã chạy hôm nay' : '', logRun: logRun, restRun: restRun, undoRun: undoRun, runsWeekday: runsWeekday, planRuns: plan.runs,
       todayPlan: todayPlan, ieltsPending: !ie && !ieRested && !isRestPlan, ieltsDone: !!ie, ieltsRested: ieRested && !ie,
-      ieltsDoneLabel: ie ? 'Đã học ' + (ie.skill || todayPlan.skill) + ' ' + ie.min + ' phút' : '', ieltsMinLabel: (todayPlan.min || 45) + ' phút',
+      ieltsDoneLabel: ie ? 'Đã học ' + (ie.skill || todayPlan.skill) + ' ' + ie.min + ' phút lúc ' + ie.t : '', ieltsMinLabel: (todayPlan.min || 45) + ' phút',
       logIelts: logIelts, restIelts: restIelts, undoIelts: undoIelts, minOpts: minOpts, ieltsWeek: ieltsWeek, ieltsTarget: plan.ie,
       todayTasks: todayTasks, tasksDone: dayTasks.filter(function (t) { return t.done; }).length, tasksTotal: dayTasks.length,
       newTask: U.newTask, onNewTask: function (ev) { set({ newTask: ev.target.value }); }, addTask: addTask, cantAddTask: !(U.newTask || '').trim(),
