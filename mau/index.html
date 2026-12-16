@@ -37,7 +37,7 @@ button{font-family:inherit;cursor:pointer}
 .brand small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#56625C}
 .back{position:fixed;left:40px;top:80px;z-index:5;padding:5px 0;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#56625C;text-decoration:none;border-bottom:1px solid transparent}.back:hover{color:var(--ink);border-color:var(--ink)}
 /* tên tầng khổng lồ */
-.chapter{position:fixed;left:36px;bottom:150px;z-index:4;pointer-events:none}
+.chapter{position:fixed;left:36px;bottom:36px;z-index:4;pointer-events:none}
 .chapter .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#56625C;margin:0 0 6px 4px}
 #tierName{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(40px,4.6vw,70px);line-height:.92;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.2px var(--pine);opacity:.6}
 #tierName.swap{animation:sw .9s cubic-bezier(.2,.75,.15,1) both}
@@ -61,7 +61,7 @@ button{font-family:inherit;cursor:pointer}
 .dock .mo{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#B9C8C0}
 .dock .wk{font-size:13px;color:#DCE5DF}
 .dock .mot{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13.5px;line-height:1.35}
-.dock .flame{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border-radius:999px;background:rgba(232,168,107,.18);color:#F7C38E;font-weight:700;font-size:13px;white-space:nowrap;transition:background .4s,color .4s}
+.dock .flame{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border:0;cursor:pointer;border-radius:999px;background:rgba(232,168,107,.18);color:#F7C38E;font-weight:700;font-size:13px;white-space:nowrap;transition:background .4s,color .4s}
 .dock .flame svg{width:13px;height:17px;transform-origin:50% 90%;animation:flk 1.6s ease-in-out infinite}
 @keyframes flk{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14,1.2) rotate(-5deg)}}
 .dock .flame b{font-family:var(--mono);font-size:14px}
@@ -112,10 +112,10 @@ body.ready .nav{transition-delay:.15s}body.ready .chapter{transition-delay:.35s}
 #phase button[aria-pressed=true]{background:var(--pine);color:#fff}
 #phase button:not([aria-pressed=true]):hover{color:var(--ink);background:rgba(31,58,50,.07)}
 #phase .seg .dv{width:1px;margin:7px 4px;background:rgba(31,58,50,.2)}#phase .seg .ic{padding:0 10px}
-#phase .ic,.dock .plus{position:relative}
-#phase .ic::after,.dock .plus::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;padding:5px 9px;border-radius:6px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
-.dock .plus::after{top:auto;bottom:calc(100% + 8px)}
-#phase .ic:hover::after,#phase .ic:focus-visible::after,.dock .plus:hover::after,.dock .plus:focus-visible::after{opacity:1}
+#phase .ic,.dock .plus,.dock .flame{position:relative}
+#phase .ic::after,.dock .plus::after,.dock .flame::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;padding:5px 9px;border-radius:6px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:3}
+.dock .plus::after,.dock .flame::after{top:auto;bottom:calc(100% + 8px)}
+#phase .ic:hover::after,#phase .ic:focus-visible::after,.dock .plus:hover::after,.dock .plus:focus-visible::after,.dock .flame:hover::after,.dock .flame:focus-visible::after{opacity:1}
 #phase button[data-m=binhminh][aria-pressed=true]{background:#E9A0A8;color:#3A1F28}
 #phase button[data-m=hoanghon][aria-pressed=true]{background:#D9622B;color:#fff}
 #phaseNow{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#56625C;padding-left:14px}
@@ -163,22 +163,27 @@ body[data-phase=dem] #quote .ft button,body[data-phase=dem] #qFold{background:rg
 #vision{padding:26px 44px;background:radial-gradient(closest-side,rgba(255,253,248,.82),rgba(255,253,248,.55) 60%,rgba(255,253,248,0))}
 body[data-phase=dem] #vision{background:radial-gradient(closest-side,rgba(20,28,48,.8),rgba(20,28,48,.5) 60%,rgba(20,28,48,0))}
 /* dãy núi chân trời */
-#range{position:fixed;left:36px;right:460px;bottom:28px;z-index:5;padding:10px 14px 8px;border-radius:16px;background:rgba(255,253,248,.82);backdrop-filter:blur(8px);border:1px solid rgba(31,58,50,.12);box-shadow:0 20px 40px -30px rgba(31,43,39,.6)}
-#range .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 4px}
-#range .hd b{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#56625C;font-weight:600}
-#range .lg{display:flex;gap:12px;font-family:var(--mono);font-size:11.5px;color:#56625C;white-space:nowrap}
+#range{position:relative;width:268px;border-radius:16px;background:rgba(255,253,248,.86);backdrop-filter:blur(8px);border:1px solid rgba(31,58,50,.14);box-shadow:0 20px 40px -30px rgba(31,43,39,.6)}
+#range .hd{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 14px;border:0;background:transparent;border-radius:16px;color:var(--ink);font-size:14px;font-weight:700;text-align:left}
+#range .hd .t{flex:1}#range .hd .cnt{font-family:var(--mono);font-size:11.5px;font-weight:700;min-width:22px;height:22px;display:grid;place-items:center;border-radius:999px;background:var(--pine);color:#fff}
+#range .hd .chev{width:14px;height:14px;transition:transform .35s}#range.open .hd .chev{transform:rotate(180deg)}
+#range .hd:hover{background:rgba(31,58,50,.05)}
+#range .dd{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}#range.open .dd{max-height:calc(100vh - 400px)}
+body:has(#range.open) .nav{z-index:8}
+#range .dd .peaks{display:flex;flex-direction:column;gap:2px;padding:0 6px;max-height:calc(100vh - 470px);overflow-y:auto}
+#range.open .dd .peaks{padding:2px 6px 4px;border-top:1px solid rgba(31,58,50,.1)}
+#range .dd .lg{display:flex;gap:12px;padding:0 14px;font-family:var(--mono);font-size:11px;color:#56625C}#range.open .dd .lg{padding:6px 14px 10px}
 #range .lg i{display:inline-block;vertical-align:-1px;margin-right:5px}
-#range .lg .sw1{width:18px;height:9px;background:linear-gradient(90deg,#D9622B,#B04E9A,#3A6FC4,#2F8A63);border-radius:2px}
+#range .lg .sw1{width:16px;height:9px;background:linear-gradient(90deg,#D9622B,#B04E9A,#3A6FC4,#2F8A63);border-radius:2px}
 #range .lg .sw2{width:14px;border-top:1.5px dashed #1F2B27;height:0;vertical-align:3px}
-#range .peaks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
-.rp{flex:0 0 auto;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:baseline;column-gap:6px;padding:4px 6px 3px;border:0;border-radius:10px;background:transparent;transition:background .25s,transform .3s}
-.rp svg{grid-column:1/-1;display:block;margin:0 auto 1px}
-.rp .nm{font-size:12.5px;font-weight:600;color:var(--ink);max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rp .pv{font-family:var(--mono);font-size:11px;font-weight:600}
-.rp:hover,.rp.cur{background:rgba(31,58,50,.07)}.rp:hover{transform:translateY(-2px)}
+.rp{flex:0 0 auto;display:grid;grid-template-columns:58px 1fr auto;align-items:center;column-gap:10px;width:100%;min-height:44px;padding:4px 8px;border:0;border-radius:10px;background:transparent;text-align:left;transition:background .25s,transform .3s}
+.rp svg{display:block}
+.rp .nm{font-size:13.5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp .pv{font-family:var(--mono);font-size:12px;font-weight:700}
+.rp:hover,.rp.cur{background:rgba(31,58,50,.07)}.rp:hover{transform:translateX(-2px)}
 .rp.st-bo .nm{color:#8A948E;text-decoration:line-through}
-.rp.add{grid-template-columns:auto;justify-items:center;align-content:end;width:92px;color:var(--pine)}
-.rp.add .plus{width:38px;height:38px;margin-bottom:6px;border-radius:50%;border:1.5px dashed rgba(31,58,50,.45);display:grid;place-items:center;font-size:22px;line-height:1}
+.rp.add{grid-template-columns:58px 1fr;color:var(--pine)}
+.rp.add .plus{justify-self:center;width:30px;height:30px;min-height:0;background:transparent;color:inherit;border-radius:50%;border:1.5px dashed rgba(31,58,50,.45);display:grid;place-items:center;font-size:22px;line-height:1}
 .rp.add:hover .plus{background:var(--sun);border-style:solid;border-color:var(--sun)}
 /* lát cắt núi */
 #peak{position:fixed;right:36px;bottom:300px;z-index:7;width:410px;max-height:calc(100vh - 276px);overflow:auto;padding:22px 24px 18px;border-radius:6px;background:#FFFDF8;box-shadow:0 1px 0 rgba(31,58,50,.08),0 30px 60px -28px rgba(31,43,39,.6);transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s}
@@ -233,7 +238,7 @@ body.panel .nav{opacity:0!important;pointer-events:none}
 #addGoal .acts button{min-height:44px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:700;border:1.5px solid #DDD6C6;background:#fff;color:var(--ink)}
 #addGoal .acts button[type=submit]{background:var(--pine);border-color:var(--pine);color:#fff}
 #addGoal .acts button[type=submit]:hover{background:#2B4E43}
-body[data-phase=dem] #range{background:rgba(24,32,58,.86);border-color:rgba(255,255,255,.1)}body[data-phase=dem] #range .hd b,body[data-phase=dem] #range .lg{color:#B9C3D8}body[data-phase=dem] #range .lg .sw2{border-color:#EEF2FA}body[data-phase=dem] .rp .nm{color:#EEF2FA}body[data-phase=dem] .rp:hover,body[data-phase=dem] .rp.cur{background:rgba(255,255,255,.08)}body[data-phase=dem] .rp.add{color:#EEF2FA}body[data-phase=dem] .rp.add .plus{border-color:rgba(238,242,250,.5)}
+body[data-phase=dem] #range{background:rgba(24,32,58,.86);border-color:rgba(255,255,255,.1)}body[data-phase=dem] #range .hd{color:#EEF2FA}body[data-phase=dem] #range .lg{color:#B9C3D8}body[data-phase=dem] #range .hd .cnt{background:#F0B37E;color:#1E2844}body[data-phase=dem] #range.open .dd .peaks{border-color:rgba(255,255,255,.1)}body[data-phase=dem] #range .lg .sw2{border-color:#EEF2FA}body[data-phase=dem] .rp .nm{color:#EEF2FA}body[data-phase=dem] .rp:hover,body[data-phase=dem] .rp.cur{background:rgba(255,255,255,.08)}body[data-phase=dem] .rp.add{color:#EEF2FA}body[data-phase=dem] .rp.add .plus{border-color:rgba(238,242,250,.5)}
 
 /* nhãn minh họa */
 #labels{opacity:0;transition:opacity 1s .4s}body.ready #labels{opacity:1}
@@ -278,6 +283,28 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
 
 @media (max-width:1180px){#card{right:36px;bottom:300px}#range .lg{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#stampFx.on{opacity:.9;transform:translate(-50%,-50%) rotate(-8deg)}}
+
+/* nav: phát lại + dãy núi */
+.nav{gap:14px}
+#replay{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(31,58,50,.22);background:rgba(255,253,248,.82);backdrop-filter:blur(6px);color:var(--ink);font-size:13px;font-weight:700;transition:background .25s,transform .3s}
+#replay svg{width:14px;height:14px;color:#D9622B}#replay:hover{background:#fff;transform:translateY(-1px)}
+body[data-phase=dem] #replay{background:rgba(24,32,58,.86);border-color:rgba(255,255,255,.16);color:#EEF2FA}
+#phase .seg #sound svg .w{opacity:.35;transition:opacity .3s}#phase .seg #sound[aria-pressed=true]{background:var(--pine);color:#fff}#phase .seg #sound[aria-pressed=true] svg .w{opacity:1}
+#peak .pv-stn{display:block;margin:10px 0 0;min-height:34px;padding:0 14px;border-radius:999px;border:1.5px dashed rgba(31,58,50,.35);background:transparent;font-size:12.5px;font-weight:600;color:var(--ink)}#peak .pv-stn:hover{background:#F0EBDF;border-style:solid}
+/* phát lại hành trình */
+body.replaying :is(.brand,.back,#phase,#seal,.nav,.chapter,.dock,#quote,#labels,#peak,#card,#hint){opacity:0!important;pointer-events:none!important;transition:opacity .6s}
+#replayHud{position:fixed;inset:0;z-index:12;pointer-events:none;opacity:0;transition:opacity .6s}
+#replayHud.on{opacity:1}
+#replayHud .bar{position:absolute;left:0;right:0;height:9vh;background:#10181A;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#replayHud .bar.t{top:0;transform-origin:top}#replayHud .bar.b{bottom:0;transform-origin:bottom}
+#replayHud.on .bar{transform:scaleY(1)}
+#replayHud::after{content:'';position:absolute;left:0;right:0;bottom:9vh;height:240px;background:linear-gradient(transparent,rgba(16,24,26,.62));opacity:0;transition:opacity .8s}#replayHud.on::after{opacity:1}
+#replayHud .box{position:absolute;z-index:1;left:50%;bottom:calc(9vh + 26px);translate:-50% 0;text-align:center;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+#replayHud .k{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+#replayHud .d{margin:6px 0 4px;font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);font-weight:500;letter-spacing:-.02em}
+#replayHud .s{font-size:14px;opacity:.92}#replayHud .s b{font-family:var(--mono);color:#F7C38E}
+#rpStop{pointer-events:auto;margin-top:14px;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(16,24,26,.4);color:#fff;font-size:12.5px;font-weight:600}
+#rpStop:hover{background:rgba(16,24,26,.7)}
 </style>
 </head>
 <body>
@@ -295,6 +322,8 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
 <i class="dv" aria-hidden="true"></i>
   <button class="ic" data-m="binhminh" aria-pressed="false" aria-label="Xem thử bình minh" data-tip="Xem thử bình minh"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5h12M4.5 11.5a3.5 3.5 0 0 1 7 0M8 3.5v2M3.6 6.3l1.2 1.1M12.4 6.3l-1.2 1.1M6.5 14h3"/></svg></button>
   <button class="ic" data-m="hoanghon" aria-pressed="false" aria-label="Xem thử hoàng hôn" data-tip="Xem thử hoàng hôn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5h12M4.5 11.5a3.5 3.5 0 0 1 7 0M8 7V4.5M6.8 5.6 8 4.4l1.2 1.2M5 14h6"/></svg></button>
+  <i class="dv" aria-hidden="true"></i>
+  <button class="ic" id="sound" type="button" aria-pressed="false" aria-label="Âm thanh môi trường" data-tip="Âm thanh môi trường"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L9 13V3L5.1 6z"/><path class="w" d="M11.2 5.6a3.4 3.4 0 0 1 0 4.8M13 3.8a6 6 0 0 1 0 8.4"/></svg></button>
 </div><div id="phaseNow" aria-live="polite"></div></div>
 <svg id="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealP" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
 <circle cx="60" cy="60" r="56" fill="none" stroke="#C8502A" stroke-width="3"/><circle cx="60" cy="60" r="36" fill="none" stroke="#C8502A" stroke-width="1.5"/>
@@ -306,11 +335,13 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
 <nav class="nav" aria-label="Tầng">
   <button id="compass" aria-label="Về hôm nay" title="Về hôm nay"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" id="rose"></svg></button>
   <div id="tiers"></div>
+  <button id="replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>Xem lại hành trình</button>
+  <section id="range" aria-label="Dãy núi của bạn"><button class="hd" id="rangeBtn" type="button" aria-expanded="false" aria-controls="rangeList"><span class="t">Dãy núi của bạn</span><span class="cnt" id="rangeCnt">0</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  <div class="dd" id="rangeList"><div class="peaks"></div><div class="lg" aria-hidden="true"><span><i class="sw1"></i>đã leo</span><span><i class="sw2"></i>mốc kế hoạch</span></div></div></section>
 </nav>
 
 <section class="chapter" aria-live="polite"><div class="k">Bạn đang ở tầng</div><span id="tierName">Hôm nay</span><div id="readout"></div></section>
 
-<section id="range" aria-label="Dãy núi của bạn"><div class="hd"><b>Dãy núi của bạn</b><span class="lg" aria-hidden="true"><span><i class="sw1"></i>đã leo (màu từng núi)</span><span><i class="sw2"></i>mốc kế hoạch</span><span>dấu giày: chạy · cuốn sách: học</span></span></div><div class="peaks"></div></section>
 
 <section id="quote" aria-label="Câu nói hôm nay"><div class="body"><div class="scene"></div><div class="tx"><div class="cat"></div><p class="vi"></p><p class="en"></p><div class="by"></div></div><div class="ft"><button id="qNext">Câu khác ↻</button></div></div><button id="qFold" aria-expanded="true">Thu gọn</button></section>
 
@@ -318,7 +349,7 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
   <div class="num" id="dDate">15</div>
   <div class="mo" id="dMonth"></div>
   <div class="wk">Tuần này · chạy <b id="wkRun">0</b>/5 · học <b id="wkIe">0</b>/6</div>
-  <div class="mot"><span class="flame"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1c1 3.2 5 5 5 9.4A5 5 0 0 1 2 10.4C2 8 3.4 6.6 4.4 5.6c.2 1.6.9 2.6 1.9 3C6 6 6.2 3.4 7 1z" fill="currentColor"/></svg><b id="dStreak">0</b>&nbsp;ngày liền</span><span id="dMsg"></span></div>
+  <div class="mot"><button class="flame" id="dStreakBtn" type="button" data-tip="Xem thử cực quang (chuỗi 30 ngày)"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1c1 3.2 5 5 5 9.4A5 5 0 0 1 2 10.4C2 8 3.4 6.6 4.4 5.6c.2 1.6.9 2.6 1.9 3C6 6 6.2 3.4 7 1z" fill="currentColor"/></svg><b id="dStreak">0</b>&nbsp;ngày liền</button><span id="dMsg"></span></div>
   <div class="bar" id="dBar" aria-hidden="true"><i></i></div>
   <div class="acts">
     <button class="tg" id="bRun" aria-pressed="false"><span class="ck">✓</span>Đã chạy</button>
@@ -345,6 +376,7 @@ body[data-phase=dem] #tiers button.on{color:#fff}body[data-phase=dem] #tiers{bor
   <div class="acts"><button type="button" class="cancel">Để sau</button><button type="submit">Cho núi mọc</button></div>
 </form></div>
 <div id="toast" role="status"></div>
+<div id="replayHud" aria-live="polite"><div class="bar t"></div><div class="bar b"></div><div class="box"><div class="k">Xem lại hành trình</div><div class="d" id="rpD"></div><div class="s" id="rpS"></div><button id="rpStop" type="button">Dừng · Esc</button></div></div>
 <div id="stampFx" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true"><div class="bar t"></div><div class="bar b"></div>
   <div class="ttl"><div class="k">Bản đồ hành trình của bạn</div><h2>La Bàn</h2><p id="introSub"></p></div>
