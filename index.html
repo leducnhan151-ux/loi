@@ -309,16 +309,28 @@ input[type=date]{font-family:inherit}
             <sc-if value="{{tg.pending}}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; flex-wrap: wrap; gap: 8px">
                 <button type="button" onClick="{{tg.add}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: {{tg.color}}; color: #FFFFFF; font-size: 15px; font-weight: 700">{{tg.addLabel}}</button>
-                <button type="button" onClick="{{tg.note}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #D5D9CF; border-radius: 12px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Ghi kèm ghi chú</button>
+                <sc-if value="{{tg.isNum}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tg.openAmt}}" aria-expanded="{{tg.amtOpen}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid {{tg.color}}; border-radius: 12px; background: {{tg.soft}}; color: {{tg.ink}}; font-size: 14px; font-weight: 700">Nhập số</button></sc-if>
+            <button type="button" onClick="{{tg.note}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #D5D9CF; border-radius: 12px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Ghi kèm ghi chú</button>
               </div>
             </sc-if>
             <sc-if value="{{tg.logged}}" hint-placeholder-val="{{ false }}">
               <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
                 <div style="font-size: 15px; font-weight: 700; color: {{tg.ink}}">{{tg.doneLabel}}</div>
                 <div style="display: flex; gap: 8px">
-                  <button type="button" onClick="{{tg.add}}" aria-label="Ghi thêm" style="min-height: 40px; padding: 0 14px; border: 1.5px solid {{tg.color}}; border-radius: 12px; background: {{tg.soft}}; color: {{tg.ink}}; font-size: 14px; font-weight: 700">Thêm nữa</button>
+                  <sc-if value="{{tg.isNum}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tg.openAmt}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid #D5D9CF; border-radius: 12px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Nhập số</button></sc-if>
+              <button type="button" onClick="{{tg.add}}" aria-label="Ghi thêm" style="min-height: 40px; padding: 0 14px; border: 1.5px solid {{tg.color}}; border-radius: 12px; background: {{tg.soft}}; color: {{tg.ink}}; font-size: 14px; font-weight: 700">Thêm nữa</button>
                   <button type="button" onClick="{{tg.undo}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid #D5D9CF; border-radius: 12px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Hoàn tác</button>
                 </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{tg.amtOpen}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: {{tg.soft}}">
+                <label for="{{tg.amtId}}" style="font-size: 14px; font-weight: 600; color: {{tg.ink}}">Lần này</label>
+                <input id="{{tg.amtId}}" type="number" min="0" step="any" inputmode="decimal" value="{{tg.amtDefault}}" style="width: 96px; min-height: 42px; padding: 0 12px; border: 1.5px solid {{tg.color}}; border-radius: 10px; font-size: 16px; background: #FFFFFF; box-sizing: border-box">
+                <span style="font-size: 14px; color: {{tg.ink}}">{{tg.unit}}</span>
+                <span style="flex: 1"></span>
+                <button type="button" onClick="{{tg.saveAmt}}" style="min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: {{tg.color}}; color: #FFFFFF; font-size: 14px; font-weight: 700">Ghi</button>
+                <button type="button" onClick="{{tg.closeAmt}}" style="min-height: 42px; padding: 0 12px; border: 1.5px solid #D5D9CF; border-radius: 10px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Hủy</button>
               </div>
             </sc-if>
           </section>
@@ -468,6 +480,7 @@ input[type=date]{font-family:inherit}
         <sc-if value="{{tg.pending}}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
             <button type="button" onClick="{{tg.add}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: {{tg.color}}; color: #FFFFFF; font-size: 15px; font-weight: 700">{{tg.addLabel}}</button>
+            <sc-if value="{{tg.isNum}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tg.openAmt}}" aria-expanded="{{tg.amtOpen}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid {{tg.color}}; border-radius: 12px; background: {{tg.soft}}; color: {{tg.ink}}; font-size: 14px; font-weight: 700">Nhập số</button></sc-if>
             <button type="button" onClick="{{tg.note}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #D5D9CF; border-radius: 12px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Ghi kèm ghi chú</button>
           </div>
         </sc-if>
@@ -475,9 +488,20 @@ input[type=date]{font-family:inherit}
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
             <div style="font-size: 15px; font-weight: 700; color: {{tg.ink}}">{{tg.doneLabel}}</div>
             <div style="display: flex; gap: 8px">
+              <sc-if value="{{tg.isNum}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{tg.openAmt}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid #D5D9CF; border-radius: 12px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Nhập số</button></sc-if>
               <button type="button" onClick="{{tg.add}}" aria-label="Ghi thêm" style="min-height: 40px; padding: 0 14px; border: 1.5px solid {{tg.color}}; border-radius: 12px; background: {{tg.soft}}; color: {{tg.ink}}; font-size: 14px; font-weight: 700">Thêm nữa</button>
               <button type="button" onClick="{{tg.undo}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid #D5D9CF; border-radius: 12px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Hoàn tác</button>
             </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{tg.amtOpen}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: {{tg.soft}}">
+            <label for="{{tg.amtId}}" style="font-size: 14px; font-weight: 600; color: {{tg.ink}}">Lần này</label>
+            <input id="{{tg.amtId}}" type="number" min="0" step="any" inputmode="decimal" value="{{tg.amtDefault}}" style="width: 96px; min-height: 42px; padding: 0 12px; border: 1.5px solid {{tg.color}}; border-radius: 10px; font-size: 16px; background: #FFFFFF; box-sizing: border-box">
+            <span style="font-size: 14px; color: {{tg.ink}}">{{tg.unit}}</span>
+            <span style="flex: 1"></span>
+            <button type="button" onClick="{{tg.saveAmt}}" style="min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: {{tg.color}}; color: #FFFFFF; font-size: 14px; font-weight: 700">Ghi</button>
+            <button type="button" onClick="{{tg.closeAmt}}" style="min-height: 42px; padding: 0 12px; border: 1.5px solid #D5D9CF; border-radius: 10px; background: #FFFFFF; color: #3F4A45; font-size: 14px; font-weight: 600">Hủy</button>
           </div>
         </sc-if>
       </section>
@@ -1506,7 +1530,7 @@ input[type=date]{font-family:inherit}
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="runtime.js"></script>
-<script src="app.js?v=20261217e"></script>
+<script src="app.js?v=20261217f"></script>
 <script src="fx.js?v=20261217b"></script>
 </body>
 </html>

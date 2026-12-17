@@ -503,15 +503,24 @@
         pending: !logged, logged: logged,
         addLabel: addLabel,
         doneLabel: isNum ? '✓ Hôm nay +' + fmt(todayAmt) + ' ' + g.unit : '✓ Hôm nay đã làm',
-        add: function () {
-          var id = 'q' + Date.now().toString(36);
-          editDay(todayIso, function (r) { r.entries = (r.entries || []).concat([{ id: id, t: hm(), text: (g.short || g.name) + (isNum ? ' · +' + fmt(step) + ' ' + g.unit : ' · đã làm'), goalId: g.id, amount: step, quick: true }]); });
-          cheer({ color: g.color, title: 'Thêm một bước ' + (g.short || g.name), extra: g.weekTarget ? 'Tuần này ' + Math.min(g.weekTarget, g.week + 1) + '/' + g.weekTarget + '.' : '' });
+        isNum: isNum, amtOpen: U.amtOpen === g.id, amtId: 'amt-' + g.id, amtDefault: String(step || 1), unit: g.unit || '',
+        openAmt: function () { set({ amtOpen: g.id }); setTimeout(function () { var el = document.getElementById('amt-' + g.id); if (el) { el.focus(); el.select(); } }, 30); },
+        closeAmt: function () { set({ amtOpen: '' }); },
+        saveAmt: function () {
+          var el = document.getElementById('amt-' + g.id), v = el ? parseFloat(String(el.value).replace(',', '.')) : NaN;
+          if (!(v > 0)) { if (el) el.focus(); return; }
+          U.amtOpen = ''; logQuick(v);
         },
+        add: function () { logQuick(step); },
         undo: function () { editDay(todayIso, function (r) { var k = -1; (r.entries || []).forEach(function (x, i) { if (x.goalId === g.id && x.quick) k = i; }); if (k >= 0) r.entries = r.entries.filter(function (x, i) { return i !== k; }); }); },
         note: function () { openCapture(g.id)(); },
         open: g.open
       };
+      function logQuick(amt) {
+          var id = 'q' + Date.now().toString(36);
+          editDay(todayIso, function (r) { r.entries = (r.entries || []).concat([{ id: id, t: hm(), text: (g.short || g.name) + (isNum ? ' · +' + fmt(amt) + ' ' + g.unit : ' · đã làm'), goalId: g.id, amount: isNum ? amt : 0, quick: true }]); });
+          cheer({ color: g.color, title: 'Thêm một bước ' + (g.short || g.name), extra: g.weekTarget ? 'Tuần này ' + Math.min(g.weekTarget, g.week + 1) + '/' + g.weekTarget + '.' : '' });
+      }
     });
 
     // ---------- dữ liệu cho Bản đồ sống (màn Bản đồ) ----------
