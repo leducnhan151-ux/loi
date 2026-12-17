@@ -306,6 +306,7 @@ input[type=date]{font-family:inherit}
             </div>
             <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #56625C"><span>{{tg.progress}}</span><b style="color: {{tg.ink}}">{{tg.pctLabel}}</b></div>
             <div style="height: 6px; border-radius: 999px; background: #ECEAE2; overflow: hidden"><div style="height: 100%; width: {{tg.bar}}; border-radius: 999px; background: {{tg.color}}"></div></div>
+<sc-if value="{{tg.hasPace}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; color: #56625C; margin-top: -4px">{{tg.paceNote}}</div></sc-if>
             <sc-if value="{{tg.pending}}" hint-placeholder-val="{{ true }}">
               <div style="display: flex; flex-wrap: wrap; gap: 8px">
                 <button type="button" onClick="{{tg.add}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: {{tg.color}}; color: #FFFFFF; font-size: 15px; font-weight: 700">{{tg.addLabel}}</button>
@@ -477,6 +478,7 @@ input[type=date]{font-family:inherit}
         </div>
         <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: #56625C"><span>{{tg.progress}}</span><b style="color: {{tg.ink}}">{{tg.pctLabel}}</b></div>
         <div style="height: 6px; border-radius: 999px; background: #ECEAE2; overflow: hidden"><div style="height: 100%; width: {{tg.bar}}; border-radius: 999px; background: {{tg.color}}"></div></div>
+<sc-if value="{{tg.hasPace}}" hint-placeholder-val="{{ true }}"><div style="font-size: 13px; color: #56625C; margin-top: -4px">{{tg.paceNote}}</div></sc-if>
         <sc-if value="{{tg.pending}}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
             <button type="button" onClick="{{tg.add}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: {{tg.color}}; color: #FFFFFF; font-size: 15px; font-weight: 700">{{tg.addLabel}}</button>
@@ -1530,7 +1532,7 @@ input[type=date]{font-family:inherit}
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="runtime.js"></script>
-<script src="app.js?v=20261217f"></script>
+<script src="app.js?v=20261217g"></script>
 <script src="fx.js?v=20261217b"></script>
 </body>
 </html>

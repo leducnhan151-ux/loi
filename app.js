@@ -492,7 +492,17 @@
 
     // ---------- thẻ núi riêng ở Hôm nay (mọi núi trừ IELTS và Chạy bộ) ----------
     var todayGoals = goals.filter(function (g) { return g.id !== 'eng' && g.id !== 'run'; }).map(function (g) {
-      var isNum = g.kind === 'num', step = isNum ? (g.step || 1) : 0;
+      var isNum = g.kind === 'num', step = isNum ? (g.step || 1) : 0, paceNote = '';
+      if (isNum) {
+        // số trung bình mỗi lần = phần còn lại ÷ (số tuần còn lại × nhịp mỗi tuần)
+        var endIso = g.deadline && g.deadline > todayIso ? g.deadline : isoOf(addDays(today, 365));
+        var weeksLeft = Math.max(1, (parseIso(endIso) - today) / (7 * 864e5));
+        var perWeek = g.weekTarget || 3, remain = Math.max(0, g.target - g.cur);
+        if (remain > 0) {
+          step = Math.max(1, Math.ceil(remain / (weeksLeft * perWeek)));
+          paceNote = 'Trung bình ' + fmt(step) + ' ' + g.unit + '/lần · ' + perWeek + ' lần/tuần · tới ' + vnDate(endIso) + (g.deadline ? '' : ' (chưa đặt hạn: tính 1 năm)');
+        }
+      }
       var quick = (rec.entries || []).filter(function (x) { return x.goalId === g.id && x.quick; });
       var todayAmt = quick.reduce(function (a, x) { return a + (x.amount || 0); }, 0);
       var logged = quick.length > 0;
@@ -503,7 +513,7 @@
         pending: !logged, logged: logged,
         addLabel: addLabel,
         doneLabel: isNum ? '✓ Hôm nay +' + fmt(todayAmt) + ' ' + g.unit : '✓ Hôm nay đã làm',
-        isNum: isNum, amtOpen: U.amtOpen === g.id, amtId: 'amt-' + g.id, amtDefault: String(step || 1), unit: g.unit || '',
+        paceNote: paceNote, hasPace: !!paceNote, isNum: isNum, amtOpen: U.amtOpen === g.id, amtId: 'amt-' + g.id, amtDefault: String(step || 1), unit: g.unit || '',
         openAmt: function () { set({ amtOpen: g.id }); setTimeout(function () { var el = document.getElementById('amt-' + g.id); if (el) { el.focus(); el.select(); } }, 30); },
         closeAmt: function () { set({ amtOpen: '' }); },
         saveAmt: function () {
