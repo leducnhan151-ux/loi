@@ -546,13 +546,13 @@
       var quick = (rec.entries || []).filter(function (x) { return x.goalId === g.id && x.quick; });
       var todayAmt = quick.reduce(function (a, x) { return a + (x.amount || 0); }, 0);
       var logged = quick.length > 0;
-      var addLabel = isNum ? '+' + fmt(step) + ' ' + g.unit : '✓ Hôm nay đã làm';
+      var addLabel = isNum ? 'Ghi +' + fmt(step) + ' ' + g.unit : 'Ghi đã làm hôm nay';
       return {
         id: g.id, name: g.short || g.name, color: g.color, ink: g.ink, soft: g.soft,
         week: g.weekLabel, progress: g.progress, pctLabel: g.pctLabel, bar: Math.max(2, g.pct) + '%',
         pending: !logged, logged: logged,
         addLabel: addLabel,
-        doneLabel: isNum ? '✓ Hôm nay +' + fmt(todayAmt) + ' ' + g.unit : '✓ Hôm nay đã làm',
+        doneLabel: isNum ? '✓ Đã ghi +' + fmt(todayAmt) + ' ' + g.unit : '✓ Đã làm hôm nay',
         paceNote: paceNote, hasPace: !!paceNote, isNum: isNum, amtOpen: U.amtOpen === g.id, amtId: 'amt-' + g.id, amtDefault: String(step || 1), unit: g.unit || '',
         openAmt: function () { set({ amtOpen: g.id }); setTimeout(function () { var el = document.getElementById('amt-' + g.id); if (el) { el.focus(); el.select(); } }, 30); },
         closeAmt: function () { set({ amtOpen: '' }); },
@@ -1332,8 +1332,11 @@
       auth: U.auth, authCan: S.mode === 'sb' && !!sbUser, authCantSend: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((U.auth.email || '').trim()) || U.auth.busy,
       authBtn: U.auth.busy ? 'Đang gửi…' : U.auth.sent ? 'Gửi lại link' : 'Gửi link đăng nhập', authHasErr: !!U.auth.err,
       onAuthEmail: function (ev) { U.auth = Object.assign({}, U.auth, { email: ev.target.value, err: '' }); app.onChange(); }, sendLink: sendLink, signOut: signOut,
-      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, modePill: modePill, calmOn: document.documentElement.classList.contains('calm'), calmTrack: document.documentElement.classList.contains('calm') ? '#E8A86B' : 'rgba(255, 255, 255, 0.25)', calmKnob: document.documentElement.classList.contains('calm') ? '14px' : '2px',
+      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, modePill: modePill, calmOn: document.documentElement.classList.contains('calm'), calmTrack: document.documentElement.classList.contains('calm') ? '#E8A86B' : 'rgba(255, 255, 255, 0.25)', calmKnob: document.documentElement.classList.contains('calm') ? '12px' : '0px',
       calmBg: document.documentElement.classList.contains('calm') ? 'rgba(232, 168, 107, 0.28)' : 'rgba(255, 255, 255, 0.06)',
+      motionAsk: (function () { try { return !localStorage.getItem('loi.motion') && !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } })() && !U.motionAsked,
+      keepMotion: function () { try { localStorage.setItem('loi.motion', 'full'); } catch (e) {} set({ motionAsked: true }); },
+      calmMotion: function () { try { localStorage.setItem('loi.motion', 'calm'); } catch (e) {} location.reload(); },
       toggleCalm: function () { var on = !document.documentElement.classList.contains('calm'); try { localStorage.setItem('loi.motion', on ? 'calm' : 'full'); } catch (e) {} location.reload(); }, todayGoals: todayGoals, hasTodayGoals: todayGoals.length > 0, heroRun: heroRun, heroIe: heroIe,
       sky: sky, tq: tq, nextQuote: function () { set({ qShift: U.qShift + 1 }); }, toQuotes: go('quotes'),
       climb: climb, badges: badges,
