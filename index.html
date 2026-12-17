@@ -46,10 +46,9 @@ section:has(> [data-ext].fx-on) > svg.fx-fb,div:has(> [data-ext].fx-on) > svg.fx
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .lift,.nv{transition:transform .2s ease,box-shadow .2s ease,background .2s,color .2s,translate .4s cubic-bezier(.2,.8,.2,1)}
-html.fx-cursor,html.fx-cursor *{cursor:none!important}
 html.mapOn .fx-cur{opacity:0!important}html.mapOn body{overflow:hidden}
 html.fx-cursor input,html.fx-cursor textarea,html.fx-cursor [contenteditable=true]{cursor:text!important}
-.fx-cur{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;transition:opacity .25s}
+.fx-cur{display:none!important}
 .fx-cur .b{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#1F2B27;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
 .fx-cur .l{position:absolute;left:0;top:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;transform:translate(-50%,-50%) scale(.4);opacity:0;color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .fx-cur.dark .b{background:#F3EFE5}
