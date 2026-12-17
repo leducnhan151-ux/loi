@@ -27,6 +27,17 @@ mark.w{background:#F6E7C8;color:#7A4A12;padding:0 4px;border-radius:4px;font-sty
 @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(150px) rotate(320deg);opacity:0}}.cf{animation:fall 1.7s ease-out both}
 @keyframes drop{0%{transform:translateY(-46px);opacity:0}60%{transform:translateY(4px);opacity:1}80%{transform:translateY(-3px)}100%{transform:translateY(0)}}.drop{animation:drop .75s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes pop{from{transform:translate(-50%,18px);opacity:0}to{transform:translate(-50%,0);opacity:1}}.toast{animation:pop .35s ease-out both}
+.dayarc .arcNode{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;border:2px solid;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.dayarc .arcNode:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.1)}.dayarc .arcNode:disabled{cursor:default;opacity:1}
+.dayarc .arcPend::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ring);animation:arcPulse 2s ease-out infinite}
+@keyframes arcPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.dayarc .arcTag{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.25;pointer-events:none;padding:3px 10px 4px;border-radius:10px;backdrop-filter:blur(4px)}
+.dayarc .arcTag b{font-size:13px}.dayarc .arcTag small{font-size:11.5px;font-weight:600}
+.dayarc .arcOrb{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);pointer-events:none}
+.dayarc .arcOrb i{position:absolute;inset:0;border-radius:50%;transition:opacity .4s}
+.dayarc .arcSun{background:radial-gradient(circle at 40% 38%,#FFF6C8,#FFC94D 55%,#F59A3A);box-shadow:0 0 0 6px rgba(255,212,110,.25),0 0 28px 8px rgba(255,190,80,.55);animation:arcGlow 3.2s ease-in-out infinite}
+.dayarc .arcMoon{background:#F3EBD3;box-shadow:inset -8px -3px 0 0 #C9BE9C,0 0 24px 6px rgba(243,235,211,.35)}
+@keyframes arcGlow{0%,100%{box-shadow:0 0 0 6px rgba(255,212,110,.25),0 0 28px 8px rgba(255,190,80,.5)}50%{box-shadow:0 0 0 10px rgba(255,212,110,.12),0 0 38px 12px rgba(255,190,80,.6)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.bob{animation:bob 2.4s ease-in-out infinite}
 .topo{background:#F1EEE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cg fill='none' stroke='%231F3A32' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M-20 70 C 80 20, 160 120, 280 70 S 470 20, 580 80'/%3E%3Cpath d='M-20 150 C 90 100, 180 200, 290 150 S 460 100, 580 160'/%3E%3Cpath d='M-20 240 C 70 200, 170 290, 280 240 S 480 190, 580 250'/%3E%3Cpath d='M-20 330 C 100 280, 200 380, 300 330 S 470 280, 580 340'/%3E%3Cpath d='M-20 420 C 80 380, 180 470, 290 420 S 460 370, 580 430'/%3E%3Cpath d='M-20 505 C 90 465, 170 550, 280 505 S 470 460, 580 515'/%3E%3Cellipse cx='420' cy='250' rx='60' ry='26'/%3E%3Cellipse cx='420' cy='250' rx='30' ry='12'/%3E%3C/g%3E%3C/svg%3E") repeat;background-size:560px}
 .shell{display:flex;align-items:flex-start;min-height:100vh}.mainc{flex:1 1 auto;min-width:0;padding:32px 40px 120px;box-sizing:border-box}.side{background:linear-gradient(180deg,#22423A 0%,#1A322B 100%);position:sticky;top:0;z-index:30;height:100vh;width:252px;flex:none;box-sizing:border-box;padding:26px 16px 18px;display:flex;flex-direction:column;gap:26px;overflow-y:auto;scrollbar-width:none}.side::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 170'%3E%3Cpath d='M0 170 L0 110 C 30 96, 46 70, 70 64 C 92 58, 104 92, 128 80 C 150 68, 160 34, 184 30 C 206 26, 222 60, 240 66 L240 170Z' fill='%23ffffff' fill-opacity='.05'/%3E%3Cpath d='M0 170 L0 136 C 40 120, 80 132, 120 118 C 160 104, 200 120, 240 110 L240 170Z' fill='%23ffffff' fill-opacity='.06'/%3E%3Cpath d='M178 34 V14 L194 19 L178 24' fill='%23E8A86B' fill-opacity='.7'/%3E%3C/svg%3E") no-repeat bottom/100% auto;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
@@ -203,7 +214,7 @@ input[type=date]{font-family:inherit}
     </div>
   </section>
   <section aria-label="Bầu trời lúc {{sky.hourLabel}}, {{sky.name}}" style="position: relative; overflow: hidden; border-radius: 28px; min-height: {{heroH}}; box-shadow: 0 18px 40px -22px rgba(31, 43, 39, 0.45); background: {{sky.bot}}">
-    <div data-ext="hero" data-top="{{sky.top}}" data-bot="{{sky.bot}}" data-sun="{{sky.sun}}" data-sunx="{{sky.sunX}}" data-suny="{{sky.sunY}}" data-far="{{sky.far}}" data-mid="{{sky.mid}}" data-near="{{sky.near}}" data-star="{{sky.starOp}}" data-cloud="{{sky.cloud}}" data-cloudop="{{sky.cloudOp}}" aria-hidden="true" style="position: absolute; inset: 0"></div>
+    <div data-ext="hero" data-top="{{sky.top}}" data-bot="{{sky.bot}}" data-sun="{{sky.sun}}" data-sunx="{{sky.sunX}}" data-suny="{{sky.sunY}}" data-far="{{sky.far}}" data-mid="{{sky.mid}}" data-near="{{sky.near}}" data-star="{{sky.starOp}}" data-cloud="{{sky.cloud}}" data-cloudop="{{sky.cloudOp}}" data-orb="0" aria-hidden="true" style="position: absolute; inset: 0"></div>
     <svg class="fx-fb" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
       <defs>
         <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{sky.top}}"></stop><stop offset="1" stop-color="{{sky.bot}}"></stop></linearGradient>
@@ -231,8 +242,6 @@ input[type=date]{font-family:inherit}
       <circle class="star" cx="60" cy="120" r="1.8" fill="#FFFFFF"></circle>
       <circle class="star" cx="430" cy="130" r="1.8" fill="#FFFFFF"></circle>
       </g>
-      <circle cx="{{sky.sunX}}" cy="{{sky.sunY}}" r="95" fill="url(#glowG)"></circle>
-      <circle cx="{{sky.sunX}}" cy="{{sky.sunY}}" r="{{sky.sunR}}" fill="{{sky.sun}}"></circle>
       <g opacity="{{sky.cloudOp}}" fill="{{sky.cloud}}">
         <g class="cloud"><path d="M180 92 a22 22 0 0 1 40 -10 a28 28 0 0 1 52 8 a18 18 0 0 1 6 34 h-96 a16 16 0 0 1 -2 -32 z"></path></g>
         <g class="cloud2"><path d="M640 62 a18 18 0 0 1 32 -8 a24 24 0 0 1 44 6 a15 15 0 0 1 4 28 h-80 a13 13 0 0 1 0 -26 z"></path><path d="M1010 120 a14 14 0 0 1 26 -6 a19 19 0 0 1 34 5 a12 12 0 0 1 3 22 h-62 a11 11 0 0 1 -1 -21 z" opacity="0.8"></path></g>
@@ -246,28 +255,51 @@ input[type=date]{font-family:inherit}
       <path d="M860 252 V224 L882 231 L860 238" fill="#E8A86B" stroke="#E8A86B" stroke-width="2.5" stroke-linejoin="round"></path>
     </svg>
     <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 0% 30%, {{sky.scrim}} 0%, rgba(0, 0, 0, 0) 75%)"></div>
-    <div style="position: relative; padding: 28px 32px 30px; max-width: 640px; display: flex; flex-direction: column; gap: 10px; color: {{sky.ink}}">
+    <div style="position: relative; padding: 24px 32px 18px; display: flex; flex-direction: column; gap: 6px; color: {{sky.ink}}">
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: {{sky.sub}}">{{dayLabel}} · {{sky.hourLabel}}
         <span style="padding: 3px 10px; border-radius: 999px; background: {{sky.modeBg}}; color: {{sky.modeFg}}; font-size: 12px; font-weight: 700">{{sky.mode}}</span>
       </div>
-      <sc-if value="{{isWeekdayToday}}" hint-placeholder-val="{{ true }}">
-        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 42px; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance" data-tx="">Sáng chạy, tối học. Phần còn lại cứ để trống.</h1>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
-          <button type="button" class="lift" onClick="{{heroRun.act}}" disabled="{{heroRun.off}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: {{heroRun.bg}}; color: {{heroRun.fg}}; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45)">{{heroRun.label}}</button>
-          <button type="button" class="lift" onClick="{{heroIe.act}}" disabled="{{heroIe.off}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: {{heroIe.bg}}; color: {{heroIe.fg}}; font-size: 15px; font-weight: 700; box-shadow: 0 6px 16px -8px rgba(0,0,0,.45)">{{heroIe.label}}</button>
-        </div>
-      </sc-if>
-      <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
-        <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 42px; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance" data-tx="">Một ngày trọn vẹn. Hôm nay bạn đã lát <span style="color: {{sky.accent}}">{{stones}} viên đá</span>.</h1>
-      </sc-if>
-      <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px">
-          <span style="font-size: 14px; color: {{sky.sub}}; margin-right: 4px">Năng lượng hôm nay</span>
-          <sc-for list="{{energyOpts}}" as="o" hint-placeholder-count="5">
+      <div class="dayarc" style="position: relative; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 1000 / 280">
+        <svg viewBox="0 0 1000 280" width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible">
+          <defs>
+            <linearGradient id="arcGrad" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="940" y2="0">
+              <stop offset="0" stop-color="#F6A96B"></stop><stop offset="0.4" stop-color="#FFD36E"></stop><stop offset="0.72" stop-color="#F27C4A"></stop><stop offset="1" stop-color="#5B6BC9"></stop>
+            </linearGradient>
+          </defs>
+          <path d="M60 235 A440 190 0 0 1 940 235" fill="none" stroke="{{arc.track}}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"></path>
+          <path d="{{arc.prog}}" fill="none" stroke="url(#arcGrad)" stroke-width="5" stroke-linecap="round"></path>
+          <line x1="30" y1="235" x2="970" y2="235" stroke="{{arc.track}}" stroke-width="1.5"></line>
+        </svg>
+        <sc-for list="{{arc.ticks}}" as="k" hint-placeholder-count="6">
+          <span style="position: absolute; left: {{k.left}}; top: {{k.top}}; transform: translate(-50%,-50%); font-size: 11px; font-weight: 600; letter-spacing: .04em; color: {{sky.sub}}; opacity: {{k.op}}">{{k.label}}</span>
+        </sc-for>
+        <span class="arcOrb" aria-hidden="true" style="left: {{arc.orbLeft}}; top: {{arc.orbTop}}">
+          <i class="arcSun" style="opacity: {{arc.sunOp}}"></i><i class="arcMoon" style="opacity: {{arc.moonOp}}"></i>
+        </span>
+        <button type="button" class="{{arc.run.cls}}" onClick="{{arc.run.act}}" disabled="{{arc.run.off}}" aria-label="{{arc.run.aria}}" style="left: {{arc.run.left}}; top: {{arc.run.top}}; background: {{arc.run.bg}}; color: {{arc.run.fg}}; border-color: {{arc.run.ring}}; --ring: {{arc.run.ring}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{arc.run.icon}}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="arcTag" style="color: {{sky.ink}}; background: {{arc.chip}}"><b>{{arc.run.title}}</b><small style="color: {{sky.sub}}">{{arc.run.sub}}</small></span>
+        </button>
+        <button type="button" class="{{arc.ie.cls}}" onClick="{{arc.ie.act}}" disabled="{{arc.ie.off}}" aria-label="{{arc.ie.aria}}" style="left: {{arc.ie.left}}; top: {{arc.ie.top}}; background: {{arc.ie.bg}}; color: {{arc.ie.fg}}; border-color: {{arc.ie.ring}}; --ring: {{arc.ie.ring}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{arc.ie.icon}}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span class="arcTag" style="color: {{sky.ink}}; background: {{arc.chip}}"><b>{{arc.ie.title}}</b><small style="color: {{sky.sub}}">{{arc.ie.sub}}</small></span>
+        </button>
+        <div style="position: absolute; left: 50%; top: 40%; transform: translateX(-50%); width: 56%; padding: 18px 0 22px; background: {{arc.glow}}; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 40px; line-height: 1.05; letter-spacing: -0.015em; color: {{sky.ink}}">{{arc.title}}</h1>
+          <div style="font-size: 14px; color: {{sky.sub}}">{{arc.sub}}</div>
+          <sc-if value="{{isWeekdayToday}}" hint-placeholder-val="{{ true }}">
+            <div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: {{sky.modeBg}}; color: {{sky.modeFg}}; font-size: 12px; font-weight: 700">{{arc.streak}}</div>
+          </sc-if>
+          <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 2px">
+              <span style="font-size: 13px; color: {{sky.sub}}">Năng lượng</span>
+              <sc-for list="{{energyOpts}}" as="o" hint-placeholder-count="5">
             <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" aria-label="Năng lượng {{o.v}} trên 5" style="width: 44px; height: 44px; border-radius: 50%; font-size: 15px; font-weight: 600; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.v}}</button>
           </sc-for>
+            </div>
+          </sc-if>
         </div>
-      </sc-if>
+      </div>
     </div>
   </section>
 
@@ -1501,7 +1533,7 @@ input[type=date]{font-family:inherit}
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="runtime.js"></script>
-<script src="app.js?v=20261217a"></script>
-<script src="fx.js"></script>
+<script src="app.js?v=20261217b"></script>
+<script src="fx.js?v=20261217b"></script>
 </body>
 </html>
