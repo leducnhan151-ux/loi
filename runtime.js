@@ -103,6 +103,7 @@
     if (v.wrap) {
       el = v.svg ? document.createElementNS(SVGNS, 'g') : document.createElement('sc-b');
       el.__k = v.key; el.__a = {};
+      if (!v.svg) el.setAttribute('role', 'none');
       patchKids(el, v.kids);
       return el;
     }

@@ -20,7 +20,7 @@
   var DSHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
   var DFULL = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
   var SKILLS = ['Nghe', 'Đọc', 'Viết', 'Nói', 'Từ vựng'];
-  var PAL = [['#3A6FC4', '#234E91', '#DFE8F7'], ['#D9622B', '#9A3F15', '#F8E3D7'], ['#2F8A63', '#1D5E42', '#DDEFE6'], ['#B04E9A', '#7E3170', '#F3E0EE'], ['#2C8C8C', '#1C6262', '#D9EEEE'], ['#C4932B', '#7F5A0E', '#F6ECD3']];
+  var PAL = [['#3A6FC4', '#234E91', '#DFE8F7'], ['#BE5220', '#9A3F15', '#F8E3D7'], ['#26795A', '#1D5E42', '#DDEFE6'], ['#B04E9A', '#7E3170', '#F3E0EE'], ['#237777', '#1C6262', '#D9EEEE'], ['#94680F', '#7F5A0E', '#F6ECD3']];
   var BORDER = '#7F8A80';
 
   // ================= dữ liệu mặc định (chỉ nằm trong bộ nhớ cho tới lần sửa đầu tiên) =================
@@ -288,6 +288,46 @@
     if (m.type === 'detail') { set(m.id === 'eng' ? { screen: 'ielts' } : { screen: 'detail', goalId: m.id }); return; }
     if (m.type === 'edit' && MAPACT) { MAPACT.edit(m.id); return; }
     if (m.type === 'add' && MAPACT) { MAPACT.add(); return; }
+  });
+
+
+  // ---------- hộp thoại: đưa con trỏ vào trong, giữ Tab bên trong, Esc để đóng, đóng xong trả con trỏ về chỗ cũ ----------
+  var dlgOpen = false, dlgOpener = null, lastFocus = null;
+  var FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function curDialog() { return document.querySelector('[role="dialog"][aria-modal="true"]'); }
+  document.addEventListener('focusin', function (e) { if (!e.target.closest || !e.target.closest('[role="dialog"]')) lastFocus = e.target; });
+  function manageDialog() {
+    var d = curDialog();
+    if (d && !dlgOpen) {
+      dlgOpen = true; dlgOpener = lastFocus;
+      setTimeout(function () {
+        var dd = curDialog(); if (!dd || dd.contains(document.activeElement)) return;
+        var f = dd.querySelector('input:not([type=hidden]):not([disabled]), textarea') || dd.querySelector(FOCUSABLE);
+        if (f) f.focus();
+      }, 40);
+    } else if (!d && dlgOpen) {
+      dlgOpen = false;
+      var o = dlgOpener; dlgOpener = null;
+      var sig = o ? o.tagName + '|' + (o.textContent || '').trim() + '|' + (o.getAttribute('aria-label') || '') : '';
+      setTimeout(function () {
+        var t = o && document.contains(o) ? o : null;
+        // nút mở có thể đã được vẽ lại (vd. nút Ghi nhanh ẩn khi hộp thoại mở): tìm lại nút giống hệt
+        if (!t && sig) t = [].find.call(document.querySelectorAll('button, a, input'), function (x) { return x.tagName + '|' + (x.textContent || '').trim() + '|' + (x.getAttribute('aria-label') || '') === sig; }) || null;
+        if (!t) t = document.getElementById('noi-dung');
+        if (t) t.focus();
+      }, 30);
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    var d = curDialog(); if (!d) return;
+    if (e.key === 'Escape') { var c = d.querySelector('button[aria-label="Đóng"]'); if (c) { e.preventDefault(); c.click(); } return; }
+    if (e.key !== 'Tab') return;
+    var list = [].filter.call(d.querySelectorAll(FOCUSABLE), function (x) { return x.offsetParent !== null; });
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    if (!d.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
   function boot() {
@@ -666,7 +706,7 @@
     var curStage = Math.min(4, 1 + Math.floor(eng.cur / camp));
     var stages = STAGES.map(function (st) {
       var cs = st.n === curStage, past = st.n < curStage;
-      return Object.assign({}, st, { state: cs ? 'Đang đi' : past ? 'Đã qua' : 'Sắp tới', bg: cs ? '#2D4D80' : 'transparent', border: cs ? '#8FB3EA' : '#3A5684', tagFg: cs ? '#8FB3EA' : '#AFC0DB' });
+      return Object.assign({}, st, { state: cs ? 'Đang đi' : past ? 'Đã qua' : 'Sắp tới', bg: cs ? '#2D4D80' : 'transparent', border: cs ? '#8FB3EA' : '#3A5684', tagFg: cs ? '#C9DBF6' : '#AFC0DB' });
     });
     var bandKeys = ['Nghe', 'Đọc', 'Viết', 'Nói'];
     var hasBands = bandKeys.some(function (k) { return IE.bands[k] && IE.bands[k].now != null; });
@@ -1292,7 +1332,9 @@
       auth: U.auth, authCan: S.mode === 'sb' && !!sbUser, authCantSend: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((U.auth.email || '').trim()) || U.auth.busy,
       authBtn: U.auth.busy ? 'Đang gửi…' : U.auth.sent ? 'Gửi lại link' : 'Gửi link đăng nhập', authHasErr: !!U.auth.err,
       onAuthEmail: function (ev) { U.auth = Object.assign({}, U.auth, { email: ev.target.value, err: '' }); app.onChange(); }, sendLink: sendLink, signOut: signOut,
-      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, modePill: modePill, todayGoals: todayGoals, hasTodayGoals: todayGoals.length > 0, heroRun: heroRun, heroIe: heroIe,
+      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, modePill: modePill, calmOn: document.documentElement.classList.contains('calm'), calmTrack: document.documentElement.classList.contains('calm') ? '#E8A86B' : 'rgba(255, 255, 255, 0.25)', calmKnob: document.documentElement.classList.contains('calm') ? '14px' : '2px',
+      calmBg: document.documentElement.classList.contains('calm') ? 'rgba(232, 168, 107, 0.28)' : 'rgba(255, 255, 255, 0.06)',
+      toggleCalm: function () { var on = !document.documentElement.classList.contains('calm'); try { localStorage.setItem('loi.motion', on ? 'calm' : 'full'); } catch (e) {} location.reload(); }, todayGoals: todayGoals, hasTodayGoals: todayGoals.length > 0, heroRun: heroRun, heroIe: heroIe,
       sky: sky, tq: tq, nextQuote: function () { set({ qShift: U.qShift + 1 }); }, toQuotes: go('quotes'),
       climb: climb, badges: badges,
       qCount: allQ.length, qFilters: qFilters, qList: qList, qEmpty: qList.length === 0, qd: U.qDraft, qCatPick: qCatPick,
@@ -1354,7 +1396,7 @@
   }
 
   // ================= khởi động =================
-  app = { renderVals: renderVals, afterRender: function () { if (window.LoiFX) window.LoiFX.afterRender(); syncMap(); } };
+  app = { renderVals: renderVals, afterRender: function () { if (window.LoiFX) window.LoiFX.afterRender(); syncMap(); manageDialog(); } };
   var tpl = document.getElementById('tpl');
   window.LoiRuntime.mount(document.getElementById('app'), tpl, app);
   boot();
