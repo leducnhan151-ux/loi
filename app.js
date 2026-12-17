@@ -471,7 +471,7 @@
       var mine = cmap[g.id] || [];
       var cur = g.kind === 'done' ? (g.doneFlag ? 1 : 0) : g.kind === 'mile' ? (g.mileDone || 0) : (g.base || 0) + mine.reduce(function (a, c) { return a + gain(g, c); }, 0);
       var target = g.kind === 'done' ? 1 : Math.max(1, g.target || 1);
-      var weekTarget = g.id === 'eng' ? plan.ie : g.id === 'run' ? plan.runs + 1 : (g.weekTarget || 0);
+      var weekTarget = g.id === 'eng' ? plan.ie : g.id === 'run' ? plan.runs + 1 : (g.weekTarget || 3);
       var weekN = mine.filter(function (c) { return weekIsos.indexOf(c.iso) >= 0; }).length;
       var week = Math.min(weekTarget, weekN);
       var pct = Math.min(100, Math.round((cur / target) * 100));
@@ -489,6 +489,30 @@
     var gv = {};
     goals.forEach(function (g) { gv[g.id] = g; });
     var eng = gv.eng;
+
+    // ---------- thẻ núi riêng ở Hôm nay (mọi núi trừ IELTS và Chạy bộ) ----------
+    var todayGoals = goals.filter(function (g) { return g.id !== 'eng' && g.id !== 'run'; }).map(function (g) {
+      var isNum = g.kind === 'num', step = isNum ? (g.step || 1) : 0;
+      var quick = (rec.entries || []).filter(function (x) { return x.goalId === g.id && x.quick; });
+      var todayAmt = quick.reduce(function (a, x) { return a + (x.amount || 0); }, 0);
+      var logged = quick.length > 0;
+      var addLabel = isNum ? '+' + fmt(step) + ' ' + g.unit : '✓ Hôm nay đã làm';
+      return {
+        id: g.id, name: g.short || g.name, color: g.color, ink: g.ink, soft: g.soft,
+        week: g.weekLabel, progress: g.progress, pctLabel: g.pctLabel, bar: Math.max(2, g.pct) + '%',
+        pending: !logged, logged: logged,
+        addLabel: addLabel,
+        doneLabel: isNum ? '✓ Hôm nay +' + fmt(todayAmt) + ' ' + g.unit : '✓ Hôm nay đã làm',
+        add: function () {
+          var id = 'q' + Date.now().toString(36);
+          editDay(todayIso, function (r) { r.entries = (r.entries || []).concat([{ id: id, t: hm(), text: (g.short || g.name) + (isNum ? ' · +' + fmt(step) + ' ' + g.unit : ' · đã làm'), goalId: g.id, amount: step, quick: true }]); });
+          cheer({ color: g.color, title: 'Thêm một bước ' + (g.short || g.name), extra: g.weekTarget ? 'Tuần này ' + Math.min(g.weekTarget, g.week + 1) + '/' + g.weekTarget + '.' : '' });
+        },
+        undo: function () { editDay(todayIso, function (r) { var k = -1; (r.entries || []).forEach(function (x, i) { if (x.goalId === g.id && x.quick) k = i; }); if (k >= 0) r.entries = r.entries.filter(function (x, i) { return i !== k; }); }); },
+        note: function () { openCapture(g.id)(); },
+        open: g.open
+      };
+    });
 
     // ---------- dữ liệu cho Bản đồ sống (màn Bản đồ) ----------
     MAPDATA = {
@@ -740,11 +764,11 @@
     // ---------- sửa mục tiêu ----------
     var G = U.ge;
     var geSetter = function (patch) { set({ ge: Object.assign({}, U.ge, patch) }); };
-    var openNewGoal = function (tier) { return function () { set({ ge: { mode: 'new', id: null, name: '', tier: tier, parent: cg.id, date: '', measure: tier === 'year' ? 'count' : 'done', target: '', unit: '', base: '', why: '', color: (P.goals.length) % PAL.length } }); }; };
+    var openNewGoal = function (tier) { return function () { set({ ge: { mode: 'new', id: null, week: '3', name: '', tier: tier, parent: cg.id, date: '', measure: tier === 'year' ? 'count' : 'done', target: '', unit: '', base: '', why: '', color: (P.goals.length) % PAL.length } }); }; };
     var openEditGoal = function (id) {
       return function () {
         var g = byId[id];
-        set({ ge: { mode: 'edit', id: id, name: g.name, tier: 'year', parent: '', date: g.deadline || '', measure: g.kind === 'done' ? 'done' : 'count', target: g.kind === 'num' ? String(g.target) : '', unit: g.unit || '', base: g.kind === 'num' ? String(g.base || 0) : '', why: g.why || '', color: g.ci || 0, mile: g.kind === 'mile', core: !!g.core } });
+        set({ ge: { mode: 'edit', id: id, week: String(g.weekTarget || 3), name: g.name, tier: 'year', parent: '', date: g.deadline || '', measure: g.kind === 'done' ? 'done' : 'count', target: g.kind === 'num' ? String(g.target) : '', unit: g.unit || '', base: g.kind === 'num' ? String(g.base || 0) : '', why: g.why || '', color: g.ci || 0, mile: g.kind === 'mile', core: !!g.core } });
       };
     };
     MAPACT = { add: openNewGoal('year'), edit: function (id) { if (byId[id]) openEditGoal(id)(); } };
@@ -783,6 +807,7 @@
               ? { kind: 'num', target: target, unit: (e.unit || '').trim() || 'lần', base: Math.max(0, parseFloat(e.base) || 0), step: 1 }
               : { kind: 'done', target: 1, unit: '' });
           }
+          if (e.id !== 'eng' && e.id !== 'run') fields.weekTarget = Math.max(1, Math.min(14, parseInt(e.week, 10) || 3));
           if (e.id === 'eng') np.ielts.exam = e.date || ''; else fields.deadline = e.date || '';
           if (e.mode === 'new') {
             np.goals.push(Object.assign({ id: nid, weekTarget: 0, tag: 'Của bạn', doneFlag: false }, fields));
@@ -832,8 +857,8 @@
       title: G.mode === 'new' ? 'Thêm mục tiêu' : 'Sửa mục tiêu', name: G.name, date: G.date, target: G.target, unit: G.unit, why: G.why, base: G.base,
       showTier: G.mode === 'new', showParent: G.tier !== 'year', isYear: G.tier === 'year', showMeasure: !G.mile, isCount: G.measure === 'count',
       showBase: G.tier === 'year' && G.measure === 'count', baseLabel: 'Đã có từ trước' + ((G.unit || '').trim() ? ' (' + G.unit.trim() + ')' : ''),
-      canDelete: G.mode === 'edit' && !G.core, cantSave: !(G.name && G.name.trim()), accent: geColor[0], accentInk: geColor[1]
-    } : { title: '', name: '', date: '', target: '', unit: '', why: '', base: '', showTier: false, showParent: false, isYear: false, showMeasure: false, isCount: false, showBase: false, baseLabel: '', canDelete: false, cantSave: true, accent: '#1F3A32', accentInk: '#1F3A32' };
+      week: G.week || '3', showWeek: G.tier === 'year' && G.id !== 'eng' && G.id !== 'run', canDelete: G.mode === 'edit' && !G.core, cantSave: !(G.name && G.name.trim()), accent: geColor[0], accentInk: geColor[1]
+    } : { title: '', week: '', showWeek: false, name: '', date: '', target: '', unit: '', why: '', base: '', showTier: false, showParent: false, isYear: false, showMeasure: false, isCount: false, showBase: false, baseLabel: '', canDelete: false, cantSave: true, accent: '#1F3A32', accentInk: '#1F3A32' };
     var segBtn = function (on) { return { bg: on ? '#1F3A32' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1F2B27', border: on ? '#1F3A32' : '#C9CFC3', pressed: on }; };
     var geTierOpts = [['year', 'Năm'], ['month', 'Tháng'], ['week', 'Tuần']].map(function (o) { return Object.assign(segBtn(geTier === o[0]), { label: o[1], pick: function () { geSetter({ tier: o[0] }); } }); });
     var geParentOpts = GOALS.map(function (g) { var on = G && G.parent === g.id; return { label: g.short, pressed: !!on, bg: on ? g.soft : '#FFFFFF', fg: on ? g.ink : '#3F4A45', border: on ? g.color : '#C9CFC3', pick: function () { geSetter({ parent: g.id }); } }; });
@@ -1248,7 +1273,7 @@
       auth: U.auth, authCan: S.mode === 'sb' && !!sbUser, authCantSend: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((U.auth.email || '').trim()) || U.auth.busy,
       authBtn: U.auth.busy ? 'Đang gửi…' : U.auth.sent ? 'Gửi lại link' : 'Gửi link đăng nhập', authHasErr: !!U.auth.err,
       onAuthEmail: function (ev) { U.auth = Object.assign({}, U.auth, { email: ev.target.value, err: '' }); app.onChange(); }, sendLink: sendLink, signOut: signOut,
-      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, modePill: modePill, heroRun: heroRun, heroIe: heroIe,
+      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, modePill: modePill, todayGoals: todayGoals, hasTodayGoals: todayGoals.length > 0, heroRun: heroRun, heroIe: heroIe,
       sky: sky, tq: tq, nextQuote: function () { set({ qShift: U.qShift + 1 }); }, toQuotes: go('quotes'),
       climb: climb, badges: badges,
       qCount: allQ.length, qFilters: qFilters, qList: qList, qEmpty: qList.length === 0, qd: U.qDraft, qCatPick: qCatPick,
@@ -1285,7 +1310,7 @@
       subMonth: subMonth, subWeek: subWeek, monthEmpty: !subMonth.length, weekEmpty: !subWeek.length,
       addYear: openNewGoal('year'), addMonth: openNewGoal('month'), addWeek: openNewGoal('week'),
       geOpen: !!G, gx: gx, geTierOpts: geTierOpts, geParentOpts: geParentOpts, geMeasureOpts: geMeasureOpts, geColorOpts: geColorOpts,
-      geName: geVal('name'), geDate: geVal('date'), geTarget: geVal('target'), geUnit: geVal('unit'), geWhy: geVal('why'), geBase: geVal('base'),
+      geName: geVal('name'), geDate: geVal('date'), geTarget: geVal('target'), geUnit: geVal('unit'), geWhy: geVal('why'), geWeek: geVal('week'), geBase: geVal('base'),
       geClose: function () { set({ ge: null }); }, geSave: geSave, geDelete: geDelete,
       dg: dg, milestones: milestones, recent: recent, recentEmpty: !recent.length,
       reviewTabs: reviewTabs, isWeekTab: !isMonth, isMonthTab: isMonth, revPrev: function () { set({ revOff: off + 1 }); }, revNext: function () { set({ revOff: Math.max(0, off - 1) }); }, revAtNow: off === 0,
