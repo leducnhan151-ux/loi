@@ -1097,7 +1097,7 @@
       modeBg: isWeekend ? '#E8A86B' : (SKY.dark ? '#F3F5F1' : '#1F3A32'), modeFg: isWeekend || SKY.dark ? '#1F2B27' : '#F3F5F1'
     });
     var setEnergy = function (v) { return function () { editDay(todayIso, function (r) { r.energy = r.energy === v ? 0 : v; }); }; };
-    var skyEnergy = [1, 2, 3, 4, 5].map(function (v) { return { v: v, pressed: en === v, border: en === v ? '#E8A86B' : SKY.line, bg: en === v ? '#E8A86B' : 'transparent', fg: en === v ? '#1F2B27' : SKY.ink, pick: setEnergy(v) }; });
+    var skyEnergy = [1, 2, 3, 4, 5].map(function (v) { return { v: v, pressed: en === v, border: en === v ? '#E8A86B' : '#D5D9CF', bg: en === v ? '#E8A86B' : 'transparent', fg: '#1F2B27', pick: setEnergy(v) }; });
     var heroRun = run ? { label: '✓ Đã chạy', act: null, off: true, bg: '#D9622B', fg: '#FFFFFF' }
       : rested ? { label: 'Nghỉ chạy hôm nay', act: null, off: true, bg: 'rgba(255,255,255,0.7)', fg: '#3F4A45' }
         : { label: 'Đã chạy sáng nay ✓', act: logRun, off: false, bg: '#FFFFFF', fg: '#9A3F15' };
@@ -1105,51 +1105,7 @@
       : (isRestPlan || ieRested) ? { label: 'Tối nay nghỉ học', act: null, off: true, bg: 'rgba(255,255,255,0.7)', fg: '#3F4A45' }
         : { label: 'Học xong ' + todayPlan.skill + ' ✓', act: logIelts, off: false, bg: '#FFFFFF', fg: '#234E91' };
 
-    // ---------- vòng cung ngày (5h → 23h) ----------
-    var arcPt = function (h) {
-      var f = Math.max(0, Math.min(1, (h - 5) / 18)), th = Math.PI * (1 - f);
-      return { x: 500 + 440 * Math.cos(th), y: 235 - 190 * Math.sin(th) };
-    };
-    var tH = function (t) { var p = String(t || '').split(':'); return (+p[0] || 0) + (+p[1] || 0) / 60; };
-    var pc = function (p) { return { left: (p.x / 10).toFixed(2) + '%', top: (p.y / 2.8).toFixed(2) + '%' }; };
-    var nowH = hr + nowD.getMinutes() / 60, nowP = arcPt(nowH);
-    var ieOff = isRestPlan || ieRested;
-    var mkNode = function (kind) {
-      var isRun = kind === 'run', done = isRun ? run : ie, off = isRun ? rested : ieOff;
-      var h = done ? tH(isRun ? runT(run.t) : ie.t) : (isRun ? 6.5 : 20.5);
-      var col = isRun ? '#D9622B' : '#3A6FC4', p = pc(arcPt(h));
-      return {
-        left: p.left, top: p.top, act: done || off ? null : (isRun ? logRun : logIelts), off: !!(done || off), cls: !done && !off ? 'arcNode arcPend' : 'arcNode',
-        icon: isRun ? IC_STEPS : IC_BOOK,
-        bg: done ? col : off ? 'rgba(255,255,255,0.55)' : '#FFFFFF', fg: done ? '#FFFFFF' : off ? '#7A847F' : col,
-        ring: off ? 'rgba(0,0,0,0.12)' : col,
-        title: isRun ? 'Chạy sáng' : 'Học ' + (isRestPlan ? 'tối' : todayPlan.skill),
-        sub: done ? (isRun ? '✓ Đã chạy' : '✓ ' + ie.min + ' phút') : off ? 'Nghỉ' : (isRun ? 'Bấm khi xong' : (todayPlan.min || 45) + ' phút · bấm khi xong'),
-        aria: done ? (isRun ? 'Đã chạy sáng nay' : 'Đã học ' + ie.min + ' phút') : off ? 'Hôm nay nghỉ' : (isRun ? 'Ghi đã chạy sáng nay' : 'Ghi đã học xong ' + todayPlan.skill)
-      };
-    };
-    var IC_STEPS = 'M8 3.5c1.9 0 3 2 3 4.6S10 12.5 8 12.5 5 10.7 5 8.1 6.1 3.5 8 3.5zM6 15h4M16 9.5c1.9 0 3 2 3 4.6S18 18.5 16 18.5s-3-1.8-3-4.4 1.1-4.6 3-4.6zM14 21h4';
-    var IC_BOOK = 'M3 5.5h6.5a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H3zM21 5.5h-6.5A2.5 2.5 0 0 0 12 8v11a2 2 0 0 1 2-2h7z';
-    var dayStreak = 0;
-    var held = function (r) { return !!(r.run || r.ie || r.runRest || r.ieRest); };
-    for (var sd = 1; sd <= 400; sd++) { if (held(dayRec(isoOf(addDays(nowD, -sd))))) dayStreak++; else break; }
-    if (run || ie) dayStreak++;
-    var arcLeft = (!run && !rested ? 1 : 0) + (!ie && !ieOff ? 1 : 0);
-    var isNight = nowH >= 18 || nowH < 5;
-    var arc = {
-      run: mkNode('run'), ie: mkNode('ie'),
-      prog: nowH <= 5 ? 'M60 235' : 'M60 235 A440 190 0 0 1 ' + nowP.x.toFixed(1) + ' ' + nowP.y.toFixed(1),
-      orbLeft: pc(nowP).left, orbTop: pc(nowP).top, sunOp: isNight ? 0 : 1, moonOp: isNight ? 1 : 0,
-      ticks: [9, 12, 15, 18].map(function (h) {
-        var f = (h - 5) / 18, th = Math.PI * (1 - f);
-        return { label: h + 'h', left: ((500 + 478 * Math.cos(th)) / 10).toFixed(2) + '%', top: ((235 - 214 * Math.sin(th)) / 2.8).toFixed(2) + '%', op: h > nowH ? 0.45 : 0.85 };
-      }),
-      title: isWeekend ? stones + ' viên đá' : arcLeft === 0 ? (run || ie ? 'Trọn ngày' : 'Ngày nghỉ') : 'Còn ' + arcLeft + ' việc',
-      sub: hint,
-      streak: dayStreak > 0 ? 'Chuỗi ' + dayStreak + ' ngày giữ nhịp' : 'Bắt đầu chuỗi hôm nay',
-      chip: SKY.dark ? 'rgba(12,24,48,0.62)' : 'rgba(255,255,255,0.72)', glow: SKY.dark ? 'radial-gradient(closest-side, rgba(12,24,48,0.6), rgba(12,24,48,0))' : 'radial-gradient(closest-side, rgba(255,255,255,0.62), rgba(255,255,255,0))',
-      track: SKY.dark ? 'rgba(255,255,255,0.28)' : 'rgba(31,43,39,0.22)'
-    };
+    var modePill = isWeekend ? { bg: '#E8A86B', fg: '#1F2B27' } : { bg: '#1F3A32', fg: '#F3F5F1' };
 
     // ---------- câu nói ----------
     var CATS = {
@@ -1292,7 +1248,7 @@
       auth: U.auth, authCan: S.mode === 'sb' && !!sbUser, authCantSend: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((U.auth.email || '').trim()) || U.auth.busy,
       authBtn: U.auth.busy ? 'Đang gửi…' : U.auth.sent ? 'Gửi lại link' : 'Gửi link đăng nhập', authHasErr: !!U.auth.err,
       onAuthEmail: function (ev) { U.auth = Object.assign({}, U.auth, { email: ev.target.value, err: '' }); app.onChange(); }, sendLink: sendLink, signOut: signOut,
-      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, heroH: isWeekend ? '360px' : '330px', arc: arc, heroRun: heroRun, heroIe: heroIe,
+      showFab: !U.open && !U.ge && !U.iem && U.screen !== 'goals', sync: sync, modePill: modePill, heroRun: heroRun, heroIe: heroIe,
       sky: sky, tq: tq, nextQuote: function () { set({ qShift: U.qShift + 1 }); }, toQuotes: go('quotes'),
       climb: climb, badges: badges,
       qCount: allQ.length, qFilters: qFilters, qList: qList, qEmpty: qList.length === 0, qd: U.qDraft, qCatPick: qCatPick,

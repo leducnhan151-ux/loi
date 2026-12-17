@@ -27,17 +27,6 @@ mark.w{background:#F6E7C8;color:#7A4A12;padding:0 4px;border-radius:4px;font-sty
 @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(150px) rotate(320deg);opacity:0}}.cf{animation:fall 1.7s ease-out both}
 @keyframes drop{0%{transform:translateY(-46px);opacity:0}60%{transform:translateY(4px);opacity:1}80%{transform:translateY(-3px)}100%{transform:translateY(0)}}.drop{animation:drop .75s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes pop{from{transform:translate(-50%,18px);opacity:0}to{transform:translate(-50%,0);opacity:1}}.toast{animation:pop .35s ease-out both}
-.dayarc .arcNode{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;border:2px solid;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,.55);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-.dayarc .arcNode:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.1)}.dayarc .arcNode:disabled{cursor:default;opacity:1}
-.dayarc .arcPend::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ring);animation:arcPulse 2s ease-out infinite}
-@keyframes arcPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
-.dayarc .arcTag{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.25;pointer-events:none;padding:3px 10px 4px;border-radius:10px;backdrop-filter:blur(4px)}
-.dayarc .arcTag b{font-size:13px}.dayarc .arcTag small{font-size:11.5px;font-weight:600}
-.dayarc .arcOrb{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);pointer-events:none}
-.dayarc .arcOrb i{position:absolute;inset:0;border-radius:50%;transition:opacity .4s}
-.dayarc .arcSun{background:radial-gradient(circle at 40% 38%,#FFF6C8,#FFC94D 55%,#F59A3A);box-shadow:0 0 0 6px rgba(255,212,110,.25),0 0 28px 8px rgba(255,190,80,.55);animation:arcGlow 3.2s ease-in-out infinite}
-.dayarc .arcMoon{background:#F3EBD3;box-shadow:inset -8px -3px 0 0 #C9BE9C,0 0 24px 6px rgba(243,235,211,.35)}
-@keyframes arcGlow{0%,100%{box-shadow:0 0 0 6px rgba(255,212,110,.25),0 0 28px 8px rgba(255,190,80,.5)}50%{box-shadow:0 0 0 10px rgba(255,212,110,.12),0 0 38px 12px rgba(255,190,80,.6)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.bob{animation:bob 2.4s ease-in-out infinite}
 .topo{background:#F1EEE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cg fill='none' stroke='%231F3A32' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M-20 70 C 80 20, 160 120, 280 70 S 470 20, 580 80'/%3E%3Cpath d='M-20 150 C 90 100, 180 200, 290 150 S 460 100, 580 160'/%3E%3Cpath d='M-20 240 C 70 200, 170 290, 280 240 S 480 190, 580 250'/%3E%3Cpath d='M-20 330 C 100 280, 200 380, 300 330 S 470 280, 580 340'/%3E%3Cpath d='M-20 420 C 80 380, 180 470, 290 420 S 460 370, 580 430'/%3E%3Cpath d='M-20 505 C 90 465, 170 550, 280 505 S 470 460, 580 515'/%3E%3Cellipse cx='420' cy='250' rx='60' ry='26'/%3E%3Cellipse cx='420' cy='250' rx='30' ry='12'/%3E%3C/g%3E%3C/svg%3E") repeat;background-size:560px}
 .shell{display:flex;align-items:flex-start;min-height:100vh}.mainc{flex:1 1 auto;min-width:0;padding:32px 40px 120px;box-sizing:border-box}.side{background:linear-gradient(180deg,#22423A 0%,#1A322B 100%);position:sticky;top:0;z-index:30;height:100vh;width:252px;flex:none;box-sizing:border-box;padding:26px 16px 18px;display:flex;flex-direction:column;gap:26px;overflow-y:auto;scrollbar-width:none}.side::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 170'%3E%3Cpath d='M0 170 L0 110 C 30 96, 46 70, 70 64 C 92 58, 104 92, 128 80 C 150 68, 160 34, 184 30 C 206 26, 222 60, 240 66 L240 170Z' fill='%23ffffff' fill-opacity='.05'/%3E%3Cpath d='M0 170 L0 136 C 40 120, 80 132, 120 118 C 160 104, 200 120, 240 110 L240 170Z' fill='%23ffffff' fill-opacity='.06'/%3E%3Cpath d='M178 34 V14 L194 19 L178 24' fill='%23E8A86B' fill-opacity='.7'/%3E%3C/svg%3E") no-repeat bottom/100% auto;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 45%);mask:linear-gradient(transparent,#000 45%)}
@@ -145,6 +134,9 @@ input[type=date]{font-family:inherit}
 <!-- ========== HÔM NAY · BẦU TRỜI + CÂU NÓI ========== -->
 <sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
 <div class="page" style="display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: -18px; font-size: 14px; font-weight: 600; color: #56625C">{{dayLabel}} · {{sky.hourLabel}}
+    <span style="padding: 3px 10px; border-radius: 999px; background: {{modePill.bg}}; color: {{modePill.fg}}; font-size: 12px; font-weight: 700">{{sky.mode}}</span>
+  </div>
   <section aria-label="Câu nói hôm nay" style="position: relative; overflow: hidden; background: #F4ECDD; border-radius: 24px; padding: 26px 30px; min-height: 190px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; box-shadow: 0 14px 34px -20px rgba(31, 43, 39, 0.45)">
     <svg viewBox="0 0 1200 260" preserveAspectRatio="xMaxYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" aria-hidden="true"><sc-if value="{{tq.s_hoc}}" hint-placeholder-val="{{ true }}">
   <defs><linearGradient id="qsHoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3D3EE"></stop><stop offset="1" stop-color="#F4ECDD"></stop></linearGradient></defs>
@@ -213,95 +205,6 @@ input[type=date]{font-family:inherit}
       </div>
     </div>
   </section>
-  <section aria-label="Bầu trời lúc {{sky.hourLabel}}, {{sky.name}}" style="position: relative; overflow: hidden; border-radius: 28px; min-height: {{heroH}}; box-shadow: 0 18px 40px -22px rgba(31, 43, 39, 0.45); background: {{sky.bot}}">
-    <div data-ext="hero" data-top="{{sky.top}}" data-bot="{{sky.bot}}" data-sun="{{sky.sun}}" data-sunx="{{sky.sunX}}" data-suny="{{sky.sunY}}" data-far="{{sky.far}}" data-mid="{{sky.mid}}" data-near="{{sky.near}}" data-star="{{sky.starOp}}" data-cloud="{{sky.cloud}}" data-cloudop="{{sky.cloudOp}}" data-orb="0" aria-hidden="true" style="position: absolute; inset: 0"></div>
-    <svg class="fx-fb" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
-      <defs>
-        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{sky.top}}"></stop><stop offset="1" stop-color="{{sky.bot}}"></stop></linearGradient>
-        <linearGradient id="hazeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{sky.bot}}" stop-opacity="0"></stop><stop offset="1" stop-color="{{sky.bot}}" stop-opacity="0.55"></stop></linearGradient>
-        <radialGradient id="glowG"><stop offset="0" stop-color="{{sky.sun}}" stop-opacity="0.55"></stop><stop offset="1" stop-color="{{sky.sun}}" stop-opacity="0"></stop></radialGradient>
-      </defs>
-      <rect width="1200" height="300" fill="url(#skyG)"></rect>
-      <g opacity="{{sky.starOp}}">
-      <circle class="star" cx="80" cy="40" r="1.2" fill="#FFFFFF"></circle>
-      <circle class="star" cx="150" cy="90" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="230" cy="30" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="310" cy="70" r="1.2" fill="#FFFFFF"></circle>
-      <circle class="star" cx="390" cy="25" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="470" cy="95" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="540" cy="45" r="1.2" fill="#FFFFFF"></circle>
-      <circle class="star" cx="620" cy="20" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="700" cy="80" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="770" cy="35" r="1.2" fill="#FFFFFF"></circle>
-      <circle class="star" cx="840" cy="110" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="900" cy="25" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="1010" cy="60" r="1.2" fill="#FFFFFF"></circle>
-      <circle class="star" cx="1080" cy="30" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="1140" cy="95" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="1170" cy="50" r="1.2" fill="#FFFFFF"></circle>
-      <circle class="star" cx="60" cy="120" r="1.8" fill="#FFFFFF"></circle>
-      <circle class="star" cx="430" cy="130" r="1.8" fill="#FFFFFF"></circle>
-      </g>
-      <g opacity="{{sky.cloudOp}}" fill="{{sky.cloud}}">
-        <g class="cloud"><path d="M180 92 a22 22 0 0 1 40 -10 a28 28 0 0 1 52 8 a18 18 0 0 1 6 34 h-96 a16 16 0 0 1 -2 -32 z"></path></g>
-        <g class="cloud2"><path d="M640 62 a18 18 0 0 1 32 -8 a24 24 0 0 1 44 6 a15 15 0 0 1 4 28 h-80 a13 13 0 0 1 0 -26 z"></path><path d="M1010 120 a14 14 0 0 1 26 -6 a19 19 0 0 1 34 5 a12 12 0 0 1 3 22 h-62 a11 11 0 0 1 -1 -21 z" opacity="0.8"></path></g>
-      </g>
-      <path d="M0 300 L0 196 C 80 168, 140 150, 210 166 C 280 182, 320 118, 400 110 C 480 102, 520 158, 600 148 C 680 138, 740 88, 820 94 C 900 100, 960 150, 1040 140 C 1110 132, 1160 108, 1200 116 L1200 300 Z" fill="{{sky.far}}"></path>
-      <rect x="0" y="120" width="1200" height="180" fill="url(#hazeG)"></rect>
-      <path d="M0 300 L0 234 C 120 212, 200 194, 300 212 C 400 230, 470 184, 580 194 C 690 204, 760 234, 880 220 C 1000 206, 1080 194, 1200 212 L1200 300 Z" fill="{{sky.mid}}"></path>
-      <g fill="none" stroke="{{sky.bird}}" stroke-width="2" stroke-linecap="round"><path d="M820 96 q 7 -6 14 0 q 7 -6 14 0"></path><path d="M856 80 q 5 -4 10 0 q 5 -4 10 0"></path><path d="M890 102 q 4 -3 8 0 q 4 -3 8 0"></path></g>
-      <path d="M0 300 L0 272 C 200 250, 360 262, 520 256 S 820 236, 1000 252 S 1150 262, 1200 258 L1200 300 Z" fill="{{sky.near}}"></path>
-      <path d="M560 300 C 600 286, 660 284, 700 276 S 800 262, 860 252" fill="none" stroke="#E8A86B" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"></path>
-      <path d="M860 252 V224 L882 231 L860 238" fill="#E8A86B" stroke="#E8A86B" stroke-width="2.5" stroke-linejoin="round"></path>
-    </svg>
-    <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 90% at 0% 30%, {{sky.scrim}} 0%, rgba(0, 0, 0, 0) 75%)"></div>
-    <div style="position: relative; padding: 24px 32px 18px; display: flex; flex-direction: column; gap: 6px; color: {{sky.ink}}">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: {{sky.sub}}">{{dayLabel}} · {{sky.hourLabel}}
-        <span style="padding: 3px 10px; border-radius: 999px; background: {{sky.modeBg}}; color: {{sky.modeFg}}; font-size: 12px; font-weight: 700">{{sky.mode}}</span>
-      </div>
-      <div class="dayarc" style="position: relative; width: 100%; max-width: 960px; margin: 0 auto; aspect-ratio: 1000 / 280">
-        <svg viewBox="0 0 1000 280" width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible">
-          <defs>
-            <linearGradient id="arcGrad" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="940" y2="0">
-              <stop offset="0" stop-color="#F6A96B"></stop><stop offset="0.4" stop-color="#FFD36E"></stop><stop offset="0.72" stop-color="#F27C4A"></stop><stop offset="1" stop-color="#5B6BC9"></stop>
-            </linearGradient>
-          </defs>
-          <path d="M60 235 A440 190 0 0 1 940 235" fill="none" stroke="{{arc.track}}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"></path>
-          <path d="{{arc.prog}}" fill="none" stroke="url(#arcGrad)" stroke-width="5" stroke-linecap="round"></path>
-          <line x1="30" y1="235" x2="970" y2="235" stroke="{{arc.track}}" stroke-width="1.5"></line>
-        </svg>
-        <sc-for list="{{arc.ticks}}" as="k" hint-placeholder-count="6">
-          <span style="position: absolute; left: {{k.left}}; top: {{k.top}}; transform: translate(-50%,-50%); font-size: 11px; font-weight: 600; letter-spacing: .04em; color: {{sky.sub}}; opacity: {{k.op}}">{{k.label}}</span>
-        </sc-for>
-        <span class="arcOrb" aria-hidden="true" style="left: {{arc.orbLeft}}; top: {{arc.orbTop}}">
-          <i class="arcSun" style="opacity: {{arc.sunOp}}"></i><i class="arcMoon" style="opacity: {{arc.moonOp}}"></i>
-        </span>
-        <button type="button" class="{{arc.run.cls}}" onClick="{{arc.run.act}}" disabled="{{arc.run.off}}" aria-label="{{arc.run.aria}}" style="left: {{arc.run.left}}; top: {{arc.run.top}}; background: {{arc.run.bg}}; color: {{arc.run.fg}}; border-color: {{arc.run.ring}}; --ring: {{arc.run.ring}}">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{arc.run.icon}}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <span class="arcTag" style="color: {{sky.ink}}; background: {{arc.chip}}"><b>{{arc.run.title}}</b><small style="color: {{sky.sub}}">{{arc.run.sub}}</small></span>
-        </button>
-        <button type="button" class="{{arc.ie.cls}}" onClick="{{arc.ie.act}}" disabled="{{arc.ie.off}}" aria-label="{{arc.ie.aria}}" style="left: {{arc.ie.left}}; top: {{arc.ie.top}}; background: {{arc.ie.bg}}; color: {{arc.ie.fg}}; border-color: {{arc.ie.ring}}; --ring: {{arc.ie.ring}}">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{arc.ie.icon}}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <span class="arcTag" style="color: {{sky.ink}}; background: {{arc.chip}}"><b>{{arc.ie.title}}</b><small style="color: {{sky.sub}}">{{arc.ie.sub}}</small></span>
-        </button>
-        <div style="position: absolute; left: 50%; top: 40%; transform: translateX(-50%); width: 56%; padding: 18px 0 22px; background: {{arc.glow}}; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px">
-          <h1 class="serif" style="margin: 0; font-weight: 500; font-size: 40px; line-height: 1.05; letter-spacing: -0.015em; color: {{sky.ink}}">{{arc.title}}</h1>
-          <div style="font-size: 14px; color: {{sky.sub}}">{{arc.sub}}</div>
-          <sc-if value="{{isWeekdayToday}}" hint-placeholder-val="{{ true }}">
-            <div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: {{sky.modeBg}}; color: {{sky.modeFg}}; font-size: 12px; font-weight: 700">{{arc.streak}}</div>
-          </sc-if>
-          <sc-if value="{{isWeekendToday}}" hint-placeholder-val="{{ false }}">
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 2px">
-              <span style="font-size: 13px; color: {{sky.sub}}">Năng lượng</span>
-              <sc-for list="{{energyOpts}}" as="o" hint-placeholder-count="5">
-            <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" aria-label="Năng lượng {{o.v}} trên 5" style="width: 44px; height: 44px; border-radius: 50%; font-size: 15px; font-weight: 600; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.v}}</button>
-          </sc-for>
-            </div>
-          </sc-if>
-        </div>
-      </div>
-    </div>
-  </section>
 
 </div>
 </sc-if>
@@ -309,7 +212,7 @@ input[type=date]{font-family:inherit}
 <!-- ========== HÔM NAY · NGÀY THƯỜNG ========== -->
 <sc-if value="{{isWeekdayToday}}" hint-placeholder-val="{{ true }}">
 <div class="page2" style="display: flex; flex-direction: column; gap: 32px">
-  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
     <div style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 
       <!-- Buổi sáng -->
@@ -461,9 +364,9 @@ input[type=date]{font-family:inherit}
         </ul>
       </section>
 
-      <section class="card" style="border-radius: 26px; padding: 22px">
+      <section class="card" style="flex: 1; border-radius: 26px; padding: 22px; display: flex; flex-direction: column">
         <h2 class="serif" data-tx="" style="margin: 0 0 14px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Hành trình đang đi</h2>
-        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 10px">
           <sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
             <button type="button" class="lift" onClick="{{g.open}}" aria-label="{{g.name}}: {{g.pctLabel}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 18px; background: {{g.soft}}; text-align: left; color: #1F2B27">
               <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true" style="flex: none">
@@ -493,11 +396,44 @@ input[type=date]{font-family:inherit}
     </section>
   </sc-if>
 
-  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+    <section style="flex: 1 1 320px; min-width: 0; background: linear-gradient(135deg, #FFEBD6 0%, #FBCB9F 100%); color: #3B1F0E; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+        <div style="font-size: 13px; font-weight: 700; color: #B44D1E; letter-spacing: .03em; text-transform: uppercase">{{weRunTitle}}</div>
+        <span style="padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); font-size: 13px; font-weight: 600; color: #7A3412">Tuần này {{runsWeek}}/{{runsWeekGoal}}</span>
+      </div>
+      <sc-if value="{{runPending}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button type="button" onClick="{{logRun}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #D9622B; color: #FFFFFF; font-size: 15px; font-weight: 700">✓ Đã chạy</button>
+          <button type="button" onClick="{{restRun}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hôm nay nghỉ</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{runDone}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="font-size: 15px; font-weight: 700">✓ {{runDoneLabel}}</div><button type="button" onClick="{{undoRun}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hoàn tác</button></div></sc-if>
+      <sc-if value="{{runRested}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="font-size: 15px; font-weight: 700">Hôm nay nghỉ chạy</div><button type="button" onClick="{{undoRun}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Đổi ý</button></div></sc-if>
+    </section>
+      <section style="flex: 1 1 320px; min-width: 0; background: #1B355E; color: #F2F5FA; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; font-weight: 700; color: #8FB3EA; letter-spacing: .03em; text-transform: uppercase">Buổi tối · {{eng.name}}</div>
+        <div class="serif" style="font-size: 19px; line-height: 1.4">{{todayPlan.skill}}: {{todayPlan.task}}</div>
+        <sc-if value="{{ieltsPending}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <button type="button" onClick="{{logIelts}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #8FB3EA; color: #10223F; font-size: 15px; font-weight: 700">✓ Đã học {{ieltsMinLabel}}</button>
+            <button type="button" onClick="{{restIelts}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #4E6B98; border-radius: 12px; background: transparent; color: #E2E9F5; font-size: 14px">Tối nay nghỉ</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ieltsDone}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; font-weight: 700">✓ {{ieltsDoneLabel}}</div></sc-if>
+        <sc-if value="{{ieltsRested}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; font-weight: 700">Tối nay nghỉ học</div></sc-if>
+      </section>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
     <section style="flex: 3 1 420px; min-width: 0; background: #FFFDF8; border: 1px solid rgba(31, 58, 50, 0.06); box-shadow: 0 1px 2px rgba(31, 58, 50, 0.04), 0 14px 34px -18px rgba(31, 58, 50, 0.22); border-radius: 22px; padding: 24px 28px">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px">
         <h2 class="serif" data-tx="" style="margin: 0; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Dòng thời gian hôm nay</h2>
-        
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+          <span style="font-size: 13px; color: #56625C">Năng lượng</span>
+          <sc-for list="{{energyOpts}}" as="o" hint-placeholder-count="5">
+            <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" aria-label="Năng lượng {{o.v}} trên 5" style="width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 14px; font-weight: 700">{{o.v}}</button>
+          </sc-for>
+        </div>
       </div>
       <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
         <sc-for list="{{timeline}}" as="e" hint-placeholder-count="4">
@@ -523,36 +459,7 @@ input[type=date]{font-family:inherit}
         </li>
       </ol>
     </section>
-
-    <div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-      <section style="background: linear-gradient(135deg, #FFEBD6 0%, #FBCB9F 100%); color: #3B1F0E; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
-          <div style="font-size: 13px; font-weight: 700; color: #B44D1E; letter-spacing: .03em; text-transform: uppercase">{{weRunTitle}}</div>
-          <span style="padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); font-size: 13px; font-weight: 600; color: #7A3412">Tuần này {{runsWeek}}/{{runsWeekGoal}}</span>
-        </div>
-        <sc-if value="{{runPending}}" hint-placeholder-val="{{ true }}">
-          <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            <button type="button" onClick="{{logRun}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #D9622B; color: #FFFFFF; font-size: 15px; font-weight: 700">✓ Đã chạy</button>
-            <button type="button" onClick="{{restRun}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hôm nay nghỉ</button>
-          </div>
-        </sc-if>
-        <sc-if value="{{runDone}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="font-size: 15px; font-weight: 700">✓ {{runDoneLabel}}</div><button type="button" onClick="{{undoRun}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Hoàn tác</button></div></sc-if>
-        <sc-if value="{{runRested}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><div style="font-size: 15px; font-weight: 700">Hôm nay nghỉ chạy</div><button type="button" onClick="{{undoRun}}" style="min-height: 40px; padding: 0 14px; border: 1.5px solid rgba(122, 52, 18, 0.25); border-radius: 12px; background: rgba(255, 255, 255, 0.45); color: #7A3412; font-size: 14px; font-weight: 600">Đổi ý</button></div></sc-if>
-      </section>
-      <section style="background: #1B355E; color: #F2F5FA; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-        <div style="font-size: 13px; font-weight: 700; color: #8FB3EA; letter-spacing: .03em; text-transform: uppercase">Buổi tối · {{eng.name}}</div>
-        <div class="serif" style="font-size: 19px; line-height: 1.4">{{todayPlan.skill}}: {{todayPlan.task}}</div>
-        <sc-if value="{{ieltsPending}}" hint-placeholder-val="{{ true }}">
-          <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            <button type="button" onClick="{{logIelts}}" style="min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: #8FB3EA; color: #10223F; font-size: 15px; font-weight: 700">✓ Đã học {{ieltsMinLabel}}</button>
-            <button type="button" onClick="{{restIelts}}" style="min-height: 44px; padding: 0 14px; border: 1px solid #4E6B98; border-radius: 12px; background: transparent; color: #E2E9F5; font-size: 14px">Tối nay nghỉ</button>
-          </div>
-        </sc-if>
-        <sc-if value="{{ieltsDone}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; font-weight: 700">✓ {{ieltsDoneLabel}}</div></sc-if>
-        <sc-if value="{{ieltsRested}}" hint-placeholder-val="{{ false }}"><div style="font-size: 15px; font-weight: 700">Tối nay nghỉ học</div></sc-if>
-      </section>
-
-      <section class="card" style="border-radius: 22px; padding: 22px">
+      <section class="card" style="flex: 2 1 320px; min-width: 0; border-radius: 22px; padding: 22px">
         <h2 class="serif" data-tx="" style="margin: 0 0 16px; font-weight: 600; font-size: 26px; letter-spacing: -0.01em">Kế hoạch cuối tuần</h2>
         <sc-if value="{{planChecksEmpty}}" hint-placeholder-val="{{ false }}"><div style="font-size: 14.5px; line-height: 1.5; color: #56625C">Chưa chọn việc nào. Chọn ở phần lên kế hoạch, sáng Chủ nhật.</div></sc-if>
         <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
@@ -568,7 +475,6 @@ input[type=date]{font-family:inherit}
           </sc-for>
         </ul>
       </section>
-    </div>
   </div>
 </div>
 </sc-if>
@@ -1533,7 +1439,7 @@ input[type=date]{font-family:inherit}
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script src="runtime.js"></script>
-<script src="app.js?v=20261217b"></script>
+<script src="app.js?v=20261217c"></script>
 <script src="fx.js?v=20261217b"></script>
 </body>
 </html>
